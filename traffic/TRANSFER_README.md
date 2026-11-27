@@ -38,7 +38,7 @@ traffic/
     ├── forecast_debug.csv
     └── summary.json
 
-> 需求任务表 `智慧食堂_全量任务分解.xlsx` 仍在项目根目录，不重复打包。
+> 需求任务清单见项目根目录 `任务清单.md`（原 xlsx 已移除），不重复打包。
 ```
 
 **没有放进去的**：`.venv`（跨操作系统不可移植，到新电脑重建）、`.tmp`、网页文件（已按你的要求删除）、
@@ -118,7 +118,7 @@ python 4_generate_forecast.py --at "2026-11-27 12:00"
 | `traffic/output/forecast_debug.csv` | 调试明细缺失；4 可重建；正式前端本来就不该读它 |
 | `traffic/README.md` / `config/README.md` | 代码仍能跑，但交接知识、demo 标注和验证方法丢失 |
 | `traffic/reference/web_data_forecast_56.json` | 不影响新链路；只是少了旧契约对照 |
-| 项目根目录的任务分解 xlsx | 不影响运行；只是少了需求任务表 |
+| 项目根目录的需求任务清单 | 不影响运行；见根目录 `任务清单.md` |
 | `.venv` | **不应该传**；跨系统会坏，目标电脑重建即可 |
 
 ---

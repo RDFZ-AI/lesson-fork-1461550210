@@ -15,7 +15,7 @@ window_id 规范：{楼层}-{餐次码}-{序号:02d}
 import csv, json, os, collections
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MENU = os.path.join(ROOT, "菜谱/extracted/menu_20261123-20261127.json")
+MENU = os.path.join(ROOT, "data/menu_20261123-20261127.json")
 OUT_MASTER = os.path.join(ROOT, "data/window_master.csv")
 OUT_MAP = os.path.join(ROOT, "data/dish_window.csv")
 

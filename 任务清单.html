@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>三个模块 · 任务清单</title>
+<title>智慧食堂 · 任务清单</title>
 <style>
   :root {
     --ink: #1d2b3a; --muted: #5a6b7d; --line: #dbe3ec;
@@ -48,6 +48,15 @@
   }
   blockquote p { margin: 0; }
   hr { border: none; border-top: 2px solid var(--brand); margin: 34px 0; }
+  ul.tasks { list-style: none; padding-left: 0; margin: 2px 0; }
+  ul.tasks li { position: relative; padding-left: 26px; margin: 5px 0; line-height: 1.75; }
+  ul.tasks li::before {
+    content: "☐"; position: absolute; left: 2px; top: 0;
+    color: var(--brand); font-size: 15px;
+  }
+  ul.tasks li.done { color: #6b7a8c; }
+  ul.tasks li.done::before { content: "☑"; color: #2e7d5b; }
+
   .code-block {
     background: var(--soft); border: 1px solid var(--line); border-radius: 8px;
     padding: 14px 18px; margin: 14px 0; overflow-x: auto;
@@ -82,153 +91,195 @@
 </head>
 <body>
 <div class="page">
-<h1>三个模块 · 任务清单</h1>
-<p>项目：智慧食堂综合管理与健康分析系统<br>范围：只列三个需要完成的模块，不含汇报与交付事项<br>更新：2026-11-19</p>
+<h1>智慧食堂 · 任务清单</h1>
+<blockquote><p>更新：2026-11-28　｜　方案：<strong>客流预测 / 冷链温控 / 营养联动</strong>　｜　仓库：https://github.com/hjyemss/shitang</p></blockquote>
+<h2>0. 一句话</h2>
+<p>三个模块的代码都已跑通，剩下的不是「再写多少功能」，而是<strong>把三块数据接进大屏、补上证据、完成交付</strong>。</p>
 <hr>
-<h2>依赖关系</h2>
-<pre class="code-block"><code>模块一 排队 ──代码复用──▶ 模块二 楼层
-模块三 营养（独立，可同时开工）</code></pre>
-<ul>
-<li><strong>模块一</strong>是基础：检测代码写完，模块二直接拿去做区域划分。</li>
-<li><strong>模块三</strong>和另外两个没关系，<strong>今天就能开始</strong>（不需要摄像头、不需要训练）。</li>
-</ul>
-<p>建议顺序：<strong>模块三先动</strong>（最容易出结果）→ 模块一 → 模块二。</p>
-<hr>
-<h2>模块一 · 排队拥堵监控</h2>
-<p><strong>目标</strong>：证明「摄像头画面 → 检测人 → 数出窗口前人数 → 判定拥挤度」这条链路能跑通。</p>
-<h3>任务</h3>
-<ul>
-<li>□ 找一段公开的人群排队视频，<strong>记录来源链接</strong>（答辩时说明，不能装作自己拍的）</li>
-<li>□ 在 Colab 开笔记本（免费 GPU，<strong>不在本机装 torch</strong>）</li>
-<li>□ 装 ultralytics，加载 <strong>YOLOv8n 预训练模型</strong>（COCO 自带 person 类，<strong>不需要训练</strong>）</li>
-<li>□ 跑整段视频，输出带检测框的视频 + 每帧人数</li>
-<li>□ 记录推理速度（FPS）与运行环境（CPU/GPU、视频分辨率）</li>
-<li>□ 挑 3 帧人工数人头，和模型结果对比，做一张误差表</li>
-<li>□ 把当前人数写成 <code>web/data/queue.json</code>（字段照 <code>web/docs/INTERFACE.md</code>）</li>
-<li>□ 打开大屏排队页，确认柱状图、明细表、告警都跟着变</li>
-</ul>
-<h3>完成标准</h3>
-<ul>
-<li>一段 30 秒带框视频，能看出人在被框选</li>
-<li>一张误差表：人工 20 人时，模型数出 18–22 人</li>
-<li>大屏排队页显示的是这份新数据</li>
-</ul>
-<h3>风险与对策</h3>
+<h2>1. 现状速览</h2>
 <table><thead><tr>
-<th>风险</th>
-<th>对策</th>
+<th>模块</th>
+<th>目录</th>
+<th>已产出</th>
+<th>状态</th>
 </tr></thead><tbody>
 <tr>
-<td>没有摄像头</td>
-<td>用公开视频替代，结论写成「可行性验证」，不写成「准确率」</td>
+<td><strong>客流预测</strong></td>
+<td><code>traffic/</code></td>
+<td>造数 → 5 分钟聚合 → 基线 + Hurdle-Ridge → M/M/1 等待 → <code>output/forecast.json</code></td>
+<td>跑通（参数仍为 demo）</td>
 </tr>
 <tr>
-<td>本机装 torch 会搞崩环境</td>
-<td>一律在 Colab 跑，结果下载回本地</td>
+<td><strong>冷链温控</strong></td>
+<td><code>coldchain/</code></td>
+<td>建库 / 采集（中位数滤波 + 日志轮转）/ Streamlit 大屏</td>
+<td>跑通（等真传感器）</td>
 </tr>
 <tr>
-<td>密集遮挡导致漏检</td>
-<td>只报「拥挤度分级 + 人数区间」，不追求精确到个位</td>
+<td><strong>营养与推荐</strong></td>
+<td><code>data/</code> <code>docs/</code> <code>tools/</code></td>
+<td>菜单结构化、56 窗口映射、六维评分、缺口计算、推荐文案</td>
+<td>跑通</td>
+</tr>
+<tr>
+<td><strong>总控大屏</strong></td>
+<td><code>web/</code> <code>dist/</code></td>
+<td>三屏页面 + 单文件 204KB（零依赖，双击即开）</td>
+<td>已接好，待同步最新 forecast</td>
 </tr>
 </tbody></table>
-<hr>
-<h2>模块二 · 楼层分流建议</h2>
-<p><strong>目标</strong>：把「各区域人数 → 各层等待时间 → 建议去几楼」跑通。</p>
-<h3>任务</h3>
-<ul>
-<li>□ 把画面<strong>切成三块</strong>，分别当作一 / 二 / 三楼</li>
-<li>□ 复用模块一的检测代码，得到每个区域的人数</li>
-<li>□ 写等待时间公式：<code>等待 = 该层人数 ÷ 每分钟打饭人数</code>（2.6 人/分钟）</li>
-<li>□ 写分流规则：等待最短的楼层优先，同时考虑座位使用率</li>
-<li>□ 结果写 <code>web/data/floors.json</code></li>
-<li>□ 大屏楼层页显示：环形图 + 楼层状态表 + 「现在去几楼」建议卡</li>
-</ul>
-<h3>完成标准</h3>
-<ul>
-<li>三个楼层各自的人数、使用率、等待时间都有数</li>
-<li>大屏上能出一句明确的建议（例如「现在请前往三楼」）</li>
-<li>数据来自模块一的真实检测结果，不是手填的</li>
-</ul>
-<h3>风险与对策</h3>
+<p><strong>关键指标</strong>（来源 <code>traffic/REVIEW_AND_NEXT_STEPS.md</code>）</p>
 <table><thead><tr>
-<th>风险</th>
-<th>对策</th>
+<th>模型</th>
+<th>MAE</th>
+<th>加权 MAE</th>
+<th>R²</th>
 </tr></thead><tbody>
 <tr>
-<td>切三块不是真实楼层</td>
-<td>说明这是「多路视频汇总」的简化演示，接口一样</td>
+<td>4 周均值基线</td>
+<td>0.1389</td>
+<td>0.1805</td>
+<td>0.5776</td>
 </tr>
 <tr>
-<td>打饭速度是拍脑袋定的</td>
-<td>写明参数来源假设，并在文档里标「可调」</td>
+<td><strong>Hurdle-Ridge（最终）</strong></td>
+<td><strong>0.1270</strong></td>
+<td><strong>0.1649</strong></td>
+<td><strong>0.6559</strong></td>
 </tr>
 </tbody></table>
+<blockquote><p>比基线好 <strong>8.57%</strong>，没达到原定的 15%。<strong>不要硬凑</strong>——原因写在交接文档里：纯合成泊松数据、没有天气/考试/菜单等外生变量。</p></blockquote>
 <hr>
-<h2>模块三 · 营养健康分析</h2>
-<p><strong>目标</strong>：把「菜品 → 营养数据 → 六维评分 → 建议与周报」跑通。</p>
-<h3>任务</h3>
-<ul>
-<li>□ 向食堂要本周菜单（30–50 道菜）</li>
-<li>□ 查《中国食物成分表》，建<strong>菜品—营养映射表</strong>：热量、蛋白质、脂肪、碳水、膳食纤维、维生素与矿物质</li>
-<li>□ 写六维评分规则（达标线 + 权重），算出 0–100 分</li>
-<li>□ 生成雷达图数据（六维实际值 vs 推荐值）</li>
-<li>□ 写建议模板：得分最低的两个维度 → 对应建议句</li>
-<li>□ （可选）接大模型 API，把营养数据生成人话点评</li>
-<li>□ 写 <code>web/data/nutrition.json</code></li>
-<li>□ 大屏营养页显示：雷达图、趋势、餐次构成、建议卡、推送按钮</li>
+<h2>2. 任务一 · 客流预测</h2>
+<ul class="tasks">
+<li class="done">生成模拟刷卡流水（17,090 条 → 剔除重复与退费后 16,981 条有效）</li>
+<li class="done">按 5 分钟聚合成宽表（103,680 行）</li>
+<li class="done">基线模型（同窗口同星期同时段 4 周均值）</li>
+<li class="done">Hurdle-Ridge 模型 + 时序交叉验证</li>
+<li class="done">到达率 → 等待分钟（M/M/1，ρ ≥ 0.95 或 > 30 分钟封顶）</li>
+<li class="done">输出 <code>forecast.json</code>（6 窗口 × 6 个 5 分钟桶）</li>
+<li class=""><strong>把误差写进答辩材料</strong>（诚实报 +8.57%，并解释为什么）</li>
+<li class="">实测出餐时长 <code>t_avg</code>（每窗口秒表测 20 单取中位数）</li>
+<li class="">拿到真实流水后，替换模拟数据重跑一遍</li>
 </ul>
-<h3>完成标准</h3>
-<ul>
-<li>30 道菜的营养表录完，能查到每道菜的热量与蛋白质</li>
-<li>一餐评估能出六维得分 + 雷达图</li>
-<li>能生成一段人话建议（模板或大模型均可）</li>
+<h2>3. 任务二 · 冷链温控</h2>
+<ul class="tasks">
+<li class="done">建库建表（<code>1_db_setup.py</code>）</li>
+<li class="done">采集脚本：读传感器 → 中位数滤波 → 写 SQLite（<code>2_sensor_reader.py</code>）</li>
+<li class="done">实时大屏（<code>3_coldchain_view.py</code>）</li>
+<li class=""><strong>买 USB 温度传感器</strong>（DS18B20 + USB 转串口 / TEMPer 类），Linux 上 <code>lsusb</code> 能认到</li>
+<li class=""><code>udev</code> 规则固定设备名（重启后 <code>/dev/temp0</code> 不变）</li>
+<li class="">阈值分级：冷藏 <strong>0–4℃</strong>、冷冻 <strong>≤ −18℃</strong>；连续 5 分钟越界才告警（防开门误报）</li>
+<li class="">断线检测：60 秒无新数据判离线</li>
+<li class="">告警通道：企业微信机器人 / 邮件（先本地日志）</li>
+<li class=""><code>systemd</code> 守护（开机自启、崩溃重启）</li>
+<li class="">云端部署 + 断网补传（本地队列缓存）</li>
 </ul>
-<h3>风险与对策</h3>
+<h2>4. 任务三 · 营养与推荐</h2>
+<ul class="tasks">
+<li class="done">菜谱结构化（56 个窗口 × 5 天 × 1,080 条「窗口 × 菜品」）</li>
+<li class="done">菜品营养表 + 菜品→窗口映射（<code>data/dishes.csv</code>、<code>data/dish_window.csv</code>）</li>
+<li class="done">六维评分规则（<code>docs/营养评分规则.md</code>）</li>
+<li class="done">缺口计算（<code>tools/gap.py</code>）</li>
+<li class="done">推荐规则 + 一句话文案（<code>docs/推荐规则.md</code>、<code>tools/recommend.py</code>）</li>
+<li class="">30 道菜的实测营养录入（现在多为估算值）</li>
+<li class="">家长周报定稿 + 推送接口说明（当前只做模拟按钮）</li>
+<li class="">隐私核对：无明文卡号、家长端只给结论不给流水</li>
+</ul>
+<h2>5. 大屏与对接</h2>
+<ul class="tasks">
+<li class="done">三屏：预测 / 冷链 / 营养（<code>web/assets/js/modules/</code>）</li>
+<li class="done">单文件成品 <code>dist/智慧食堂总控大屏.html</code>（204KB，零外链、零依赖）</li>
+<li class="done">数据契约 <code>web/docs/INTERFACE.md</code>（forecast / coldchain / nutrition / recommend）</li>
+<li class="">最新 <code>forecast.json</code> 同步进大屏并重新打包</li>
+<li class="">联动推荐卡接真实 <code>recommend.json</code>（现在有 demo 数据）</li>
+<li class="">缺数据降级 + 数据新鲜度提示</li>
+<li class="">手机宽度（390px）回归一次</li>
+</ul>
+<h2>6. 交付</h2>
+<ul class="tasks">
+<li class=""><code>README.md</code> / <code>PROJECT_INTRO.md</code> 按新方案重写（删掉排队检测与楼层分流的旧描述）</li>
+<li class="">证据归档：MAE 对比表、温度曲线截图、推荐案例、试用记录 → <code>docs/evidence/</code></li>
+<li class="">答辩 5 分钟讲稿 + 8 个预设问题（预测准吗 / 硬件多少钱 / 隐私怎么保证）</li>
+<li class="">旧方案归档：<code>train/</code>（YOLO）已作废，README 注明原因</li>
+</ul>
+<h2>7. 风险与预案</h2>
 <table><thead><tr>
 <th>风险</th>
-<th>对策</th>
+<th>预案</th>
 </tr></thead><tbody>
 <tr>
-<td>拿不到食堂菜单</td>
-<td>先用公开菜品营养数据 + 常见食堂菜凑 30 道，标明是示例</td>
+<td>拿不到一卡通数据</td>
+<td>用公开客流模式 + 食堂粗略统计造模拟数据，页面标注「模拟」</td>
 </tr>
 <tr>
-<td>拿不到餐卡流水</td>
-<td>不需要：做成「选餐评估」，勾选吃了什么即可</td>
+<td>预测不准被质疑</td>
+<td>只讲「相对排序 + 区间」，误差表主动放进答辩材料</td>
 </tr>
 <tr>
-<td>以为要训练生成模型</td>
-<td>不需要：规则模板 + 大模型 API 就够</td>
+<td>传感器读数漂移</td>
+<td>冰水（0℃）与室温两点校准，偏差 >0.5℃ 记录补偿值</td>
+</tr>
+<tr>
+<td>USB 掉线</td>
+<td><code>udev</code> 固定名 + 重连重试 + 60 秒离线判定</td>
+</tr>
+<tr>
+<td>云端不可达</td>
+<td>本地缓存队列，恢复后按时间补传，服务端按 ts 去重</td>
+</tr>
+<tr>
+<td>开门导致误报</td>
+<td>连续 5 分钟越界才预警、15 分钟才严重</td>
+</tr>
+<tr>
+<td>现场没网</td>
+<td>单文件 <code>dist</code> 内联数据，断网也能完整演示</td>
 </tr>
 </tbody></table>
-<hr>
-<h2>三条通用约束</h2>
+<h2>8. 三条铁律</h2>
 <ol>
-<li><strong>数据格式统一</strong>：三个模块都按 <code>web/docs/INTERFACE.md</code> 写 JSON，不许自创字段。</li>
-<li><strong>不改前端逻辑</strong>：页面只认 JSON，改数据不用改代码。</li>
-<li><strong>不在本机装 CV 依赖</strong>：一律 Colab，装坏了会连累已经能跑的大屏环境。</li>
+<li><strong>不装多余的依赖</strong>——本机不装 torch，训练类的事一律去 Colab。</li>
+<li><strong>卡号、密钥、个人信息不进仓库</strong>（<code>.gitignore</code> 已排除 <code>.venv/</code>、<code>*.log</code>、<code>coldchain/*.db</code>、<code>traffic/output/*.csv</code>）。</li>
+<li><strong>改完就重新打包并自测三屏</strong>——演示版本永远保持可打开。</li>
 </ol>
 <hr>
-<h2>优先级建议</h2>
+<h2>附：关键文件在哪</h2>
 <table><thead><tr>
-<th>顺序</th>
-<th>模块</th>
-<th>理由</th>
+<th>想改什么</th>
+<th>打开哪个文件</th>
 </tr></thead><tbody>
 <tr>
-<td>1</td>
-<td>营养</td>
-<td>不依赖任何硬件与摄像头，最容易出成果</td>
+<td>页面文字、页面结构</td>
+<td><code>web/assets/js/pages.js</code>、<code>web/assets/js/modules/*.js</code></td>
 </tr>
 <tr>
-<td>2</td>
-<td>排队</td>
-<td>决定整个项目「有没有 AI」的模块</td>
+<td>配色、布局</td>
+<td><code>web/assets/css/app.css</code></td>
 </tr>
 <tr>
-<td>3</td>
-<td>楼层</td>
-<td>依赖排队的代码，放最后</td>
+<td>数据字段约定</td>
+<td><code>web/docs/INTERFACE.md</code></td>
+</tr>
+<tr>
+<td>预测模型</td>
+<td><code>traffic/2_train_model.py</code>、<code>traffic/config/</code></td>
+</tr>
+<tr>
+<td>等待时间公式</td>
+<td><code>traffic/3_calc_wait.py</code></td>
+</tr>
+<tr>
+<td>温度采集</td>
+<td><code>coldchain/2_sensor_reader.py</code></td>
+</tr>
+<tr>
+<td>营养评分 / 推荐</td>
+<td><code>docs/营养评分规则.md</code>、<code>docs/推荐规则.md</code></td>
+</tr>
+<tr>
+<td>打包成单文件</td>
+<td><code>python3 tools/build_single_file.py</code></td>
 </tr>
 </tbody></table>
 </div>

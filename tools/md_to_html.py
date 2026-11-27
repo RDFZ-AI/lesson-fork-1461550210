@@ -59,6 +59,15 @@ TEMPLATE = """<!DOCTYPE html>
   }}
   blockquote p {{ margin: 0; }}
   hr {{ border: none; border-top: 2px solid var(--brand); margin: 34px 0; }}
+  ul.tasks {{ list-style: none; padding-left: 0; margin: 2px 0; }}
+  ul.tasks li {{ position: relative; padding-left: 26px; margin: 5px 0; line-height: 1.75; }}
+  ul.tasks li::before {{
+    content: "☐"; position: absolute; left: 2px; top: 0;
+    color: var(--brand); font-size: 15px;
+  }}
+  ul.tasks li.done {{ color: #6b7a8c; }}
+  ul.tasks li.done::before {{ content: "☑"; color: #2e7d5b; }}
+
   .code-block {{
     background: var(--soft); border: 1px solid var(--line); border-radius: 8px;
     padding: 14px 18px; margin: 14px 0; overflow-x: auto;
@@ -166,6 +175,19 @@ def convert(md: str) -> str:
                 buf.append(lines[i].strip()[1:].strip())
                 i += 1
             out.append("<blockquote><p>" + inline("<br>".join(buf)) + "</p></blockquote>")
+            continue
+
+        m_task = re.match(r"^[-*]\s+\[([ xX])\]\s+(.*)$", stripped)
+        if m_task:
+            out.append('<ul class="tasks">')
+            while i < n:
+                m = re.match(r"^[-*]\s+\[([ xX])\]\s+(.*)$", lines[i].strip())
+                if not m:
+                    break
+                done = m.group(1).lower() == "x"
+                out.append('<li class="%s">%s</li>' % ("done" if done else "", inline(m.group(2))))
+                i += 1
+            out.append("</ul>")
             continue
 
         if re.match(r"^[-*]\s+", stripped):

@@ -28,7 +28,7 @@ NUTRITION = ROOT / "web" / "data" / "nutrition.json"
 RECOMMEND = ROOT / "web" / "data" / "recommend.json"
 FORECAST = ROOT / "web" / "data" / "forecast.json"
 MASTER = ROOT / "data" / "window_master.csv"
-MENU = ROOT / "菜谱" / "extracted" / "menu_20261123-20261127.json"
+MENU = ROOT / "data" / "menu_20261123-20261127.json"
 
 DAYS = ["2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27"]
 WEEKDAY = {"2026-11-23": "星期一", "2026-11-24": "星期二", "2026-11-25": "星期三",

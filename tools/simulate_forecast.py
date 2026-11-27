@@ -79,7 +79,7 @@ def main():
     with open(os.path.join(ROOT, "data/dishes.csv"), encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
             cat[r["dish"]] = r["category"]
-    menu = json.load(open(os.path.join(ROOT, "菜谱/extracted/menu_20261123-20261127.json"),
+    menu = json.load(open(os.path.join(ROOT, "data/menu_20261123-20261127.json"),
                           encoding="utf-8"))
     # 菜谱里的 window_id 是旧式「一层午餐·档口5」，要用 (楼层, 餐次, 窗口名) 映射到 C04 的 window_id
     key2wid = {}

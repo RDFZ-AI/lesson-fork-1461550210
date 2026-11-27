@@ -12,7 +12,7 @@ J = lambda *p: os.path.join(ROOT, *p)
 DISHES = J("data/dishes.csv")
 ROSTER = J("data/student_roster.csv")
 TRAFFIC = J("web/data/traffic_demo.csv")
-MENU = J("菜谱/extracted/menu_20261123-20261127.json")
+MENU = J("data/menu_20261123-20261127.json")
 
 MICRO = [("va", "va_ug_100g"), ("vc", "vc_mg_100g"), ("ca", "calcium_mg_100g"),
          ("fe", "iron_mg_100g"), ("zn", "zinc_mg_100g")]

@@ -19,7 +19,7 @@ from datetime import datetime, timedelta
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys_join = os.path.join
 
-MENU = sys_join(ROOT, "菜谱/extracted/menu_20261123-20261127.json")
+MENU = sys_join(ROOT, "data/menu_20261123-20261127.json")
 DISHES = sys_join(ROOT, "data/dishes.csv")
 WINDOWS = sys_join(ROOT, "data/window_master.csv")
 OUT_ROSTER = sys_join(ROOT, "data/student_roster.csv")

@@ -4,7 +4,7 @@
 输入：
   web/data/nutrition.json     每人六维缺口（C05/C06）
   web/data/forecast.json      各窗口预测等待（01A 口径，本项目模拟）
-  菜谱/extracted/menu_*.json   当天各窗口在售菜品
+  data/menu_*.json   当天各窗口在售菜品
   data/dishes.csv             每份营养
   web/data/traffic_demo.csv   历史消费（用于「近三天是否吃过」）
 输出：
@@ -22,7 +22,7 @@ from datetime import datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P_NUTRI = os.path.join(ROOT, "web/data/nutrition.json")
 P_FC = os.path.join(ROOT, "web/data/forecast.json")
-P_MENU = os.path.join(ROOT, "菜谱/extracted/menu_20261123-20261127.json")
+P_MENU = os.path.join(ROOT, "data/menu_20261123-20261127.json")
 P_DISH = os.path.join(ROOT, "data/dishes.csv")
 P_TRF = os.path.join(ROOT, "web/data/traffic_demo.csv")
 P_OUT = os.path.join(ROOT, "web/data/recommend.json")
