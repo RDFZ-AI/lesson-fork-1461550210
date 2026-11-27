@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "status": "demo-placeholder",
+    "updated_at": "2026-11-27",
+    "warning": "三组权重 0.30/0.34/0.36 已由用户确认；放饭时间已确认；服务时长、延迟分布、窗口亲和度、午餐总需求仍是 DEMO 占位值，不是实测数据，替换前不得对外引用。",
+    "notes": [
+      "release_time 的语义已确认：11:40/12:05/12:30 是学生放学时刻，到窗口还要加步行/排队延迟；delay_mean_min / delay_sigma_min 描述这段延迟。",
+      "weight 已确认：g1=0.30、g2=0.34、g3=0.36，和=1；如果以后填了 student_count，加载器会按人数重算并要求与 weight 一致。",
+      "delay 目前按「0 处截断的正态分布」建模，单位分钟；实际可能更接近对数正态/伽马，确认后可替换分布函数。",
+      "lunch.end 已确认延长到 13:10（overflow_policy=extend），12:30 组 + 延迟的尾部不再截断在 12:50。",
+      "周末已确认不供餐：breakfast/lunch/dinner 全部关闭；错峰时间表只在周一到周五执行。",
+      "total_demand_per_day 是 demo 标定值，当前取 185.4 人/天（按旧合成参数标定），不是真实午餐人次。"
+    ]
+  },
+  "lunch": {
+    "start": "11:20",
+    "end": "13:10",
+    "end_status": "confirmed_extend_13:10",
+    "overflow_policy": "extend",
+    "allowed_overflow_policies": [
+      "extend",
+      "truncate"
+    ],
+    "total_demand_per_day": 185.4,
+    "total_demand_source": "demo: 现有合成生成器 base=16.5、sigma=24、峰值 12:00、18 个 5 分钟桶的日积分 11.2386 × 16.5 ≈ 185.4 人（day_factor=1 口径），不是真实就餐人数。"
+  },
+  "release_groups": [
+    {
+      "id": "g1",
+      "name": "初一+初二",
+      "grades": [
+        "初一",
+        "初二"
+      ],
+      "release_time": "11:40",
+      "weight": 0.3,
+      "student_count": null,
+      "delay_mean_min": 4.0,
+      "delay_sigma_min": 7.0,
+      "delay_distribution": "normal_truncated_at_zero",
+      "notes": "权重已确认；delay 仍是 demo/placeholder。"
+    },
+    {
+      "id": "g2",
+      "name": "初三+高三",
+      "grades": [
+        "初三",
+        "高三"
+      ],
+      "release_time": "12:05",
+      "weight": 0.34,
+      "student_count": null,
+      "delay_mean_min": 5.0,
+      "delay_sigma_min": 7.0,
+      "delay_distribution": "normal_truncated_at_zero",
+      "notes": "权重已确认；delay 仍是 demo/placeholder。"
+    },
+    {
+      "id": "g3",
+      "name": "高一+高二",
+      "grades": [
+        "高一",
+        "高二"
+      ],
+      "release_time": "12:30",
+      "weight": 0.36,
+      "student_count": null,
+      "delay_mean_min": 6.0,
+      "delay_sigma_min": 7.0,
+      "delay_distribution": "normal_truncated_at_zero",
+      "notes": "权重已确认；delay 仍是 demo/placeholder；午餐已延长到 13:10。"
+    }
+  ],
+  "weekend": {
+    "breakfast": false,
+    "lunch": false,
+    "dinner": false,
+    "note": "用户确认：错峰只周一到周五，周末不供餐。如果以后只停午餐，把 breakfast/dinner 改为 true。"
+  },
+  "loss_weighting": {
+    "enabled": true,
+    "final_model": "weighted",
+    "scheme": "demo_time_phase",
+    "weights": {
+      "lunch_release_phase": 2.0,
+      "lunch_other": 1.5,
+      "breakfast_dinner_other": 1.0
+    },
+    "note": "demo 训练超参数，不是业务实测权重；用户已选择最终 forecast 使用加权模型。"
+  }
+}

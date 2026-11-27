@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colab 逐格代码</title>
+<style>
+  :root {
+    --ink: #1d2b3a; --muted: #5a6b7d; --line: #dbe3ec;
+    --brand: #17395c; --accent: #2b7a9e; --bg: #ffffff; --soft: #f6f9fc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #eef2f7; color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+                 "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 15.5px; line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 900px; margin: 0 auto; background: var(--bg);
+    padding: 56px 64px 72px; box-shadow: 0 2px 24px rgba(16, 40, 66, .10);
+  }
+  h1 {
+    font-size: 30px; line-height: 1.35; margin: 0 0 10px; color: var(--brand);
+    letter-spacing: .5px;
+  }
+  h1 + p { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
+  h1 + p + p { color: var(--muted); font-size: 14px; margin: 2px 0 0; }
+  h2 {
+    font-size: 20px; color: var(--brand); margin: 40px 0 14px;
+    padding-left: 12px; border-left: 4px solid var(--accent);
+    border-bottom: 1px solid var(--line); padding-bottom: 8px;
+  }
+  h3 { font-size: 16.5px; color: var(--accent); margin: 26px 0 10px; }
+  p { margin: 12px 0; text-align: justify; }
+  strong { color: var(--brand); }
+  code {
+    background: var(--soft); border: 1px solid var(--line); border-radius: 4px;
+    padding: 1px 5px; font-size: 13.5px;
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  ul, ol { margin: 10px 0 10px 0; padding-left: 26px; }
+  li { margin: 6px 0; }
+  blockquote {
+    margin: 16px 0; padding: 12px 18px; background: var(--soft);
+    border-left: 3px solid var(--accent); color: #2f4358; border-radius: 0 6px 6px 0;
+  }
+  blockquote p { margin: 0; }
+  hr { border: none; border-top: 2px solid var(--brand); margin: 34px 0; }
+  .code-block {
+    background: var(--soft); border: 1px solid var(--line); border-radius: 8px;
+    padding: 14px 18px; margin: 14px 0; overflow-x: auto;
+    font-size: 13.5px; line-height: 1.75; color: #24405c;
+  }
+  .code-block code {
+    background: none; border: none; padding: 0;
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  table {
+    width: 100%; border-collapse: collapse; margin: 16px 0 20px; font-size: 14.5px;
+  }
+  th {
+    background: var(--brand); color: #fff; text-align: left; font-weight: 600;
+    padding: 9px 12px; border: 1px solid var(--brand); white-space: nowrap;
+  }
+  td { padding: 9px 12px; border: 1px solid var(--line); vertical-align: top; }
+  tbody tr:nth-child(even) { background: var(--soft); }
+  td:first-child { font-weight: 600; color: var(--brand); }
+  th:last-child, td:last-child { min-width: 76px; }
+  @media print {
+    body { background: #fff; font-size: 11.5pt; }
+    .page { box-shadow: none; padding: 0; max-width: none; }
+    h2 { page-break-after: avoid; }
+    table, tr { page-break-inside: avoid; }
+  }
+  @media (max-width: 720px) {
+    .page { padding: 28px 20px 40px; }
+    h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Colab 逐格代码（复制粘贴用）</h1>
+<blockquote><p>用法：每格代码粘进一个「代码单元格」，按 <strong>Shift + Enter</strong> 运行，看输出再进下一格。<br>新建单元格：鼠标移到格子下方，点 <strong>+ 代码</strong>。</p></blockquote>
+<hr>
+<h2>先做两件事</h2>
+<ol>
+<li>右上角点 <strong>连接</strong>（或「Connect」）</li>
+<li>菜单 <strong>运行时 → 更改运行时类型 → T4 GPU → 保存</strong></li>
+</ol>
+<hr>
+<h2>第 1 格 · 看有没有 GPU</h2>
+<pre class="code-block"><code>!nvidia-smi</code></pre>
+<p><strong>要看到</strong>：一张表，里面有 <code>Tesla T4</code>。</p>
+<p>如果报 <code>command not found</code>：GPU 没开，回上面第 2 步。</p>
+<hr>
+<h2>第 2 格 · 装依赖（约 1 分钟）</h2>
+<pre class="code-block"><code>!pip install ultralytics roboflow -q</code></pre>
+<p><strong>要看到</strong>：没有红色报错，最后一两行是 <code>Successfully installed ...</code>。</p>
+<hr>
+<h2>第 3 格 · 测试环境</h2>
+<pre class="code-block"><code>import ultralytics, roboflow, torch
+print("ultralytics", ultralytics.__version__)
+print("torch", torch.__version__)
+print("CUDA 可用:", torch.cuda.is_available())</code></pre>
+<p><strong>要看到</strong>：<code>CUDA 可用: True</code>。</p>
+<p>如果 <code>False</code>，说明 GPU 没接上，回第 1 格重来。</p>
+<hr>
+<h2>第 4 格 · 下载数据集</h2>
+<p><strong>先把这两处换成你自己的</strong>：</p>
+<ul>
+<li><code>YOUR_API_KEY</code> → Roboflow 后台 Settings → Roboflow API 里的 Private API Key</li>
+<li><code>workspace</code> / <code>project</code> → 从 Roboflow 数据集页面复制（它给的示例代码里有）</li>
+</ul>
+<pre class="code-block"><code>from roboflow import Roboflow
+rf = Roboflow(api_key="YOUR_API_KEY")
+dataset = rf.workspace("WORKSPACE_ID").project("PROJECT_ID").version(1).download("yolov8")
+print(dataset.location)</code></pre>
+<p><strong>要看到</strong>：一个路径，例如 <code>/content/crowdhuman-1</code>。</p>
+<p><strong>最省事的做法</strong>：在 Roboflow 页面点 <strong>Download Dataset → YOLOv8 → 勾 Show download code</strong>，它会给一段<strong>已经填好 api_key 和项目名</strong>的代码，直接整段粘进来，末尾加一行 <code>print(dataset.location)</code> 就行。</p>
+<hr>
+<h2>第 5 格 · 检查数据（关键，别跳过）</h2>
+<pre class="code-block"><code>import yaml, glob
+d = dataset.location
+cfg = yaml.safe_load(open(f"{d}/data.yaml"))
+print("yaml 内容：")
+print(open(f"{d}/data.yaml").read())
+print("训练集张数:", len(glob.glob(f"{d}/train/images/*")))
+print("验证集张数:", len(glob.glob(f"{d}/valid/images/*")))</code></pre>
+<p><strong>要满足三条</strong>：</p>
+<ul>
+<li><code>names</code> 里<strong>只有一个类</strong>，且是 person</li>
+<li>训练集 ≥ 2000 张</li>
+<li>验证集 > 0</li>
+</ul>
+<p>不满足 → 数据集选错了，回 Roboflow 换一个纯人检测的项目。</p>
+<hr>
+<h2>第 6 格 · 开始训练（40–60 分钟）</h2>
+<pre class="code-block"><code>from ultralytics import YOLO
+model = YOLO("yolov8n.pt")
+model.train(
+    data=f"{dataset.location}/data.yaml",
+    epochs=50,
+    imgsz=640,
+    batch=16,
+    patience=15,
+    name="person_run",
+)</code></pre>
+<p><strong>要看到</strong>：<code>Epoch 1/50</code> 开始滚动，每轮打印 box_loss、mAP50 等。</p>
+<p><strong>期间不要关这个标签页</strong>。</p>
+<p>报 <code>CUDA out of memory</code> → 把这行改成 <code>batch=8, imgsz=512</code> 重跑。</p>
+<hr>
+<h2>第 7 格 · 看训练效果</h2>
+<pre class="code-block"><code>from IPython.display import Image, display
+display(Image("/content/runs/detect/person_run/results.png"))
+display(Image("/content/runs/detect/person_run/confusion_matrix.png"))</code></pre>
+<p><strong>要看到</strong>：mAP50 曲线往上走，最终 > 0.75；混淆矩阵里 person 那格颜色深。</p>
+<hr>
+<h2>第 8 格 · 用模型数人</h2>
+<pre class="code-block"><code>m = model.val()
+print("mAP50:", round(m.box.map50, 3))
+print("mAP50-95:", round(m.box.map, 3))
+
+import cv2, glob as g
+files = g.glob("/content/runs/detect/val/*.jpg")[:3]
+for f in files:
+    frame = cv2.imread(f)
+    res = model(frame, classes=[0], conf=0.35, verbose=False)[0]
+    print(f, "→ 人数:", len(res.boxes))</code></pre>
+<p><strong>要看到</strong>：mAP 数字 + 每张图的人数。</p>
+<hr>
+<h2>第 9 格 · 存权重到 Drive（断了也不丢）</h2>
+<pre class="code-block"><code>from google.colab import drive
+drive.mount("/content/drive")
+import shutil, os
+os.makedirs("/content/drive/MyDrive/canteen", exist_ok=True)
+shutil.copy("/content/runs/detect/person_run/weights/best.pt",
+            "/content/drive/MyDrive/canteen/best.pt")
+print("已保存到 Drive/canteen/best.pt")</code></pre>
+<p><strong>要看到</strong>：<code>已保存</code>，并让你点授权（会弹窗）。</p>
+<hr>
+<h2>今天就到这</h2>
+<p>做完这 9 格，你手上有：</p>
+<ul>
+<li><code>best.pt</code>（模型文件）</li>
+<li>mAP50 数字</li>
+<li>一张 results.png</li>
+<li>一段能数人的代码</li>
+</ul>
+<p><strong>把这些发给我</strong>，我帮你判断模型能不能用，以及怎么接进大屏。</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Streamlit 原生控件的主题：与「调度中心」深色大屏保持一致
+# 页面主色板由 main_dashboard.py 里的注入式 CSS 控制，这里只管原生组件（下拉框、按钮、单选）
+[theme]
+base = "dark"
+primaryColor = "#38bdf8"
+backgroundColor = "#060b14"
+secondaryBackgroundColor = "#0d1b2e"
+textColor = "#e8f0fb"
+font = "sans serif"

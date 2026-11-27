@@ -1,0 +1,6 @@
+# 任务一：客流预测
+# 只依赖 pandas + numpy；模型用纯 numpy 实现，不需要 scikit-learn / LightGBM。
+# 安装：python -m pip install -r traffic/requirements.txt
+
+pandas>=2.0
+numpy>=1.24

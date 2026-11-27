@@ -1,0 +1,55 @@
+{
+  "generated_at": "2026-11-27 12:00:00",
+  "granularity_min": 5,
+  "horizon": 6,
+  "method": "people_weighted_mean_wait",
+  "points": [
+    {
+      "ts": "12:05",
+      "people_total": 0,
+      "weighted_wait_min": 0.0,
+      "max_wait_min": 0.0,
+      "congested_windows": 0
+    },
+    {
+      "ts": "12:10",
+      "people_total": 20,
+      "weighted_wait_min": 11.7,
+      "max_wait_min": 30.0,
+      "congested_windows": 2
+    },
+    {
+      "ts": "12:15",
+      "people_total": 19,
+      "weighted_wait_min": 10.7,
+      "max_wait_min": 30.0,
+      "congested_windows": 2
+    },
+    {
+      "ts": "12:20",
+      "people_total": 11,
+      "weighted_wait_min": 1.1,
+      "max_wait_min": 3.3,
+      "congested_windows": 0
+    },
+    {
+      "ts": "12:25",
+      "people_total": 2,
+      "weighted_wait_min": 0.5,
+      "max_wait_min": 0.8,
+      "congested_windows": 0
+    },
+    {
+      "ts": "12:30",
+      "people_total": 0,
+      "weighted_wait_min": 0.0,
+      "max_wait_min": 0.0,
+      "congested_windows": 0
+    }
+  ],
+  "overall": {
+    "people_total": 52,
+    "weighted_wait_min": 8.7,
+    "max_wait_min": 30.0
+  }
+}

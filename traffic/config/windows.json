@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "status": "demo-placeholder",
+    "updated_at": "2026-11-27",
+    "warning": "本文件所有窗口名称、类别、平均服务秒数、年级亲和度均为 DEMO 占位值，不是实测业务数据；替换前不得对外引用。",
+    "notes": [
+      "avg_service_seconds 是 M/M/1 里的 t_avg，只影响「人数 -> 等待」，绝不参与人数预测。",
+      "servers=1 表示当前按「一个窗口一个服务台」的 M/M/1 计算；若实际是多服务台，必须改 M/M/c，不能直接套本公式。",
+      "grade_affinity 的键必须与 grades.json 的 release_groups[].id 一致；每个年级组在 6 个窗口上的亲和度之和必须为 1。",
+      "category 用于评估/消融和 debug；最终 378 维模型不纳入 window_category one-hot（与 window_id 共线），当前 demo 取 fast / noodle / set_meal / snack。"
+    ]
+  },
+  "windows": [
+    {
+      "id": "1",
+      "name": "1号窗口",
+      "category": "fast",
+      "avg_service_seconds": 50.0,
+      "servers": 1,
+      "grade_affinity": {
+        "g1": 0.2,
+        "g2": 0.15,
+        "g3": 0.18
+      }
+    },
+    {
+      "id": "2",
+      "name": "2号窗口",
+      "category": "noodle",
+      "avg_service_seconds": 110.0,
+      "servers": 1,
+      "grade_affinity": {
+        "g1": 0.15,
+        "g2": 0.12,
+        "g3": 0.13
+      }
+    },
+    {
+      "id": "3",
+      "name": "3号窗口",
+      "category": "set_meal",
+      "avg_service_seconds": 80.0,
+      "servers": 1,
+      "grade_affinity": {
+        "g1": 0.15,
+        "g2": 0.18,
+        "g3": 0.17
+      }
+    },
+    {
+      "id": "4",
+      "name": "4号窗口",
+      "category": "fast",
+      "avg_service_seconds": 45.0,
+      "servers": 1,
+      "grade_affinity": {
+        "g1": 0.2,
+        "g2": 0.2,
+        "g3": 0.17
+      }
+    },
+    {
+      "id": "5",
+      "name": "5号窗口",
+      "category": "snack",
+      "avg_service_seconds": 40.0,
+      "servers": 1,
+      "grade_affinity": {
+        "g1": 0.15,
+        "g2": 0.15,
+        "g3": 0.15
+      }
+    },
+    {
+      "id": "6",
+      "name": "6号窗口",
+      "category": "noodle",
+      "avg_service_seconds": 100.0,
+      "servers": 1,
+      "grade_affinity": {
+        "g1": 0.15,
+        "g2": 0.2,
+        "g3": 0.2
+      }
+    }
+  ]
+}

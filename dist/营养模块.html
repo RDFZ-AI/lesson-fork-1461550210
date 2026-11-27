@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 单文件构建产物：由 tools/build_single_file.py 生成，请勿手改 -->
+  <title>03 · 学生营养 | 智慧食堂</title>
+<style>
+/* ============================================================
+   03 · 学生营养 —— 独立站样式
+   与总控大屏共用一套颜色变量（图表库 charts.js 依赖它们），
+   但版式不同：横向顶栏 + 单人卡片流，不再有侧边栏。
+   ============================================================ */
+
+:root {
+  --bg: #060b14;
+  --bg-grid: rgba(90, 150, 220, 0.06);
+  --panel: #0a1424;
+  --panel2: #0e1c30;
+  --panel3: #12233a;
+  --line: rgba(120, 170, 255, 0.14);
+  --line2: rgba(120, 170, 255, 0.26);
+  --text: #e8f0fb;
+  --muted: #9db2cf;
+  --dim: #6b83a4;
+  --accent: #34d399;
+  --accent2: #38bdf8;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --danger: #fb5c72;
+  --grid: rgba(120, 170, 255, 0.10);
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  --radius: 14px;
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 12% -10%, rgba(52, 211, 153, 0.10), transparent 45%),
+    radial-gradient(circle at 88% 0%, rgba(56, 189, 248, 0.10), transparent 42%),
+    linear-gradient(var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
+  min-height: 100vh;
+}
+
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------------------------------------------------------------- 顶栏 */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 14px 28px;
+  background: rgba(6, 11, 20, 0.86);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+}
+
+.brand { display: flex; align-items: center; gap: 12px; flex: none; }
+.brand .code {
+  width: 38px; height: 38px;
+  display: grid; place-items: center;
+  border-radius: 11px;
+  background: linear-gradient(140deg, rgba(52, 211, 153, 0.28), rgba(56, 189, 248, 0.16));
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #b9f5d8;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+.brand .title { font-size: 16px; font-weight: 700; letter-spacing: 0.6px; }
+.brand .sub { font-size: 11px; color: var(--dim); letter-spacing: 1.6px; text-transform: uppercase; }
+
+.tabs { display: flex; gap: 6px; margin-left: 10px; flex: 1; }
+.tabs button {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tabs button:hover { color: var(--text); background: rgba(120, 170, 255, 0.07); }
+.tabs button[aria-selected="true"] {
+  color: #0b1a14;
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.tabs button svg { width: 15px; height: 15px; }
+
+.topright { display: flex; align-items: center; gap: 14px; flex: none; }
+.backlink {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 13px;
+  border: 1px solid var(--line2);
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.backlink:hover { color: var(--text); border-color: var(--accent); text-decoration: none; }
+.stamp { font-size: 11.5px; color: var(--dim); white-space: nowrap; }
+
+/* ---------------------------------------------------------------- 版心 */
+main { max-width: 1280px; margin: 0 auto; padding: 22px 28px 60px; }
+
+.hero {
+  position: relative;
+  padding: 22px 26px;
+  margin-bottom: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--line2);
+  background:
+    radial-gradient(circle at 88% 20%, rgba(52, 211, 153, 0.16), transparent 52%),
+    linear-gradient(135deg, #0b1a2c, #0a1526 60%, #08131f);
+  box-shadow: var(--shadow);
+  display: flex;
+  gap: 26px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.hero .tag {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 2.4px;
+  color: var(--accent);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  border-radius: 999px;
+  padding: 2px 10px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+.hero h1 { margin: 0 0 6px; font-size: 25px; letter-spacing: 0.5px; }
+.hero p { margin: 0; color: var(--muted); font-size: 13px; max-width: 640px; }
+.hero .stats { display: flex; gap: 10px; flex-wrap: wrap; }
+.hero .stat {
+  min-width: 96px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(8, 17, 30, 0.75);
+  border: 1px solid var(--line);
+}
+.hero .stat .k { font-size: 10.5px; letter-spacing: 1.4px; color: var(--dim); text-transform: uppercase; }
+.hero .stat .v { font-size: 20px; font-weight: 700; margin-top: 2px; }
+.hero .stat .v small { font-size: 11px; color: var(--muted); font-weight: 400; margin-left: 3px; }
+
+/* ---------------------------------------------------------------- 卡片 */
+.grid { display: grid; gap: 16px; }
+.grid.c2 { grid-template-columns: 1.15fr 1fr; }
+.grid.c3 { grid-template-columns: repeat(3, 1fr); }
+.grid.c4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1080px) {
+  .grid.c2, .grid.c3, .grid.c4 { grid-template-columns: 1fr; }
+  .topbar { flex-wrap: wrap; }
+  .tabs { order: 3; width: 100%; overflow-x: auto; }
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(14, 28, 48, 0.92), rgba(10, 20, 36, 0.92));
+  padding: 16px 18px;
+  min-width: 0;
+}
+.card > h2 {
+  margin: 0 0 4px;
+  font-size: 14.5px;
+  letter-spacing: 0.3px;
+  display: flex; align-items: center; gap: 8px;
+}
+.card > h2 .right { margin-left: auto; font-size: 10.5px; color: var(--dim); letter-spacing: 1.6px; }
+.card > .hint { margin: 0 0 14px; font-size: 12px; color: var(--dim); }
+.card.tight { padding: 14px 16px; }
+
+.kpi {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 16px;
+  background: linear-gradient(180deg, rgba(14, 28, 48, 0.9), rgba(9, 18, 32, 0.9));
+}
+.kpi .k { font-size: 11.5px; color: var(--muted); display: flex; align-items: center; gap: 7px; }
+.kpi .k svg { width: 14px; height: 14px; opacity: 0.85; }
+.kpi .v { font-size: 26px; font-weight: 700; line-height: 1.25; margin-top: 4px; }
+.kpi .v small { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 4px; }
+.kpi .s { font-size: 11.5px; color: var(--dim); margin-top: 2px; }
+.kpi.ok { border-color: rgba(52, 211, 153, 0.32); }
+.kpi.warn { border-color: rgba(251, 191, 36, 0.32); }
+.kpi.bad { border-color: rgba(251, 92, 114, 0.34); }
+
+/* ---------------------------------------------------------- 推荐主卡 */
+.pick .who { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+select {
+  appearance: none;
+  background: var(--panel3);
+  color: var(--text);
+  border: 1px solid var(--line2);
+  border-radius: 9px;
+  padding: 7px 11px;
+  font-size: 13px;
+  font-family: inherit;
+  min-width: 240px;
+}
+.pick .who .ctx { font-size: 12px; color: var(--dim); }
+
+.pick .headline { display: flex; gap: 22px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 6px; }
+.pick .go { font-size: 30px; font-weight: 800; letter-spacing: 0.5px; }
+.pick .dish { font-size: 19px; font-weight: 700; color: #b9f5d8; }
+.pick .wid { font-size: 12px; color: var(--dim); }
+.pick .wait { margin-left: auto; text-align: right; }
+.pick .wait b { font-size: 40px; font-weight: 800; color: var(--accent); line-height: 1; }
+.pick .wait span { display: block; font-size: 11.5px; color: var(--muted); }
+
+.chain { list-style: none; margin: 14px 0 0; padding: 0; }
+.chain li {
+  position: relative;
+  padding: 8px 0 8px 26px;
+  font-size: 13px;
+  color: var(--text);
+  border-top: 1px dashed rgba(120, 170, 255, 0.12);
+}
+.chain li:first-child { border-top: none; }
+.chain li::before {
+  content: attr(data-i);
+  position: absolute;
+  left: 0; top: 9px;
+  width: 17px; height: 17px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 10px;
+  color: #0b1a14;
+  background: var(--accent);
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------- 表格 */
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid rgba(120, 170, 255, 0.09); }
+th {
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  color: var(--dim);
+  font-weight: 500;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: rgba(120, 170, 255, 0.05); }
+.table-wrap { max-height: 620px; overflow: auto; border-radius: 10px; }
+.table-wrap::-webkit-scrollbar { width: 8px; height: 8px; }
+.table-wrap::-webkit-scrollbar-thumb { background: rgba(120, 170, 255, 0.22); border-radius: 8px; }
+
+.badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  border: 1px solid var(--line2);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.badge.ok { color: var(--ok); border-color: rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.10); }
+.badge.warn { color: var(--warn); border-color: rgba(251, 191, 36, 0.45); background: rgba(251, 191, 36, 0.10); }
+.badge.bad { color: var(--danger); border-color: rgba(251, 92, 114, 0.45); background: rgba(251, 92, 114, 0.10); }
+
+.grade { font-weight: 700; }
+.grade.A { color: var(--ok); }
+.grade.B { color: #7dd3fc; }
+.grade.C { color: var(--warn); }
+.grade.D { color: var(--danger); }
+
+.note {
+  margin-top: 14px;
+  padding: 12px 15px;
+  border-radius: 11px;
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  background: rgba(56, 189, 248, 0.06);
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+.note b { color: var(--text); }
+.note code {
+  background: rgba(120, 170, 255, 0.12);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 11.5px;
+}
+
+.search {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--panel3);
+  border: 1px solid var(--line2);
+  border-radius: 9px;
+  padding: 6px 11px;
+  min-width: 230px;
+}
+.search input {
+  flex: 1; min-width: 0;
+  background: transparent; border: none; outline: none;
+  color: var(--text); font-size: 13px; font-family: inherit;
+}
+.search svg { width: 14px; height: 14px; color: var(--dim); }
+
+.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.row.between { justify-content: space-between; }
+.mt { margin-top: 16px; }
+.muted { color: var(--muted); }
+.dim { color: var(--dim); }
+.mono { font-variant-numeric: tabular-nums; }
+
+.view { display: none; }
+.view.on { display: block; }
+
+footer {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 6px 28px 40px;
+  font-size: 11.5px;
+  color: var(--dim);
+  display: flex; gap: 18px; flex-wrap: wrap;
+}
+
+svg.chart { width: 100%; height: auto; display: block; }
+.bar-row { margin-bottom: 8px; }
+.bar-row .bar-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+.bar-row .bar { height: 7px; border-radius: 99px; background: rgba(120, 170, 255, 0.12); overflow: hidden; }
+.bar-row .bar i { display: block; height: 100%; border-radius: 99px; background: var(--tone, var(--accent)); }
+
+/* ================= 登录页 ================= */
+.whoami { display: inline-flex; align-items: center; gap: 8px; margin-right: 10px; font-size: 12px; }
+.whoami:empty { display: none; }
+.whoami .wtag { color: var(--text); background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+.whoami .wlink { background: none; border: 0; color: var(--accent2); font-size: 12px; cursor: pointer; padding: 0; }
+.whoami .wlink:hover { text-decoration: underline; }
+
+.login { display: flex; justify-content: center; padding: 6vh 20px 4vh; }
+.login-card { width: 100%; max-width: 420px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 30px 32px 24px; box-shadow: 0 24px 70px rgba(0,0,0,.45); }
+.login-card .lg-code { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 11px; background: rgba(47,208,160,.14); color: var(--accent); font-weight: 700; letter-spacing: .04em; }
+.login-card h1 { font-size: 21px; margin: 14px 0 6px; color: var(--text); }
+.login-card .lg-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 20px; line-height: 1.7; }
+.login-card label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+.login-card input { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel3); color: var(--text); font-size: 14px; font-family: inherit; }
+.login-card input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47,208,160,.14); }
+.lg-err { min-height: 18px; font-size: 12px; color: var(--danger); margin-bottom: 8px; }
+.btn.wide { width: 100%; justify-content: center; }
+.lg-hint { margin-top: 16px; font-size: 11.5px; color: var(--dim); line-height: 1.8; }
+.lg-hint b { color: var(--text); }
+.lg-alt { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--dim); }
+.lg-alt a { color: var(--accent2); }
+
+/* ================= 周报（白底，A4 打印） ================= */
+.report-bar { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; flex-wrap: wrap; }
+.report-bar .r-sel { min-width: 240px; }
+.report-bar .r-note { font-size: 12px; color: var(--muted); margin-left: auto; }
+
+.report {
+  --text: #111; --muted: #555; --dim: #777; --panel: #fff; --panel2: #fff; --panel3: #f6f7f9;
+  --grid: #e5e7eb; --line: #d9dde3; --accent: #0b74c4; --accent2: #0f766e;
+  --ok: #15803d; --warn: #b45309; --danger: #b91c1c;
+  background: #fff; color: var(--text); max-width: 900px; margin: 0 auto;
+  padding: 36px 42px 30px; border-radius: 12px; box-shadow: 0 22px 60px rgba(0,0,0,.42);
+  font-size: 13px; line-height: 1.65;
+}
+.report .r-head { border-bottom: 2px solid var(--text); padding-bottom: 12px; margin-bottom: 18px; }
+.report .r-brand { font-size: 11.5px; letter-spacing: .2em; color: var(--muted); }
+.report .r-title { font-size: 26px; font-weight: 700; margin: 6px 0 10px; }
+.report .r-meta { display: flex; gap: 22px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
+.report .r-meta b { color: var(--text); font-weight: 600; }
+.report .r-score { display: flex; align-items: center; gap: 20px; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 6px; background: var(--panel3); }
+.report .r-num { font-size: 40px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.report .r-score.ok .r-num { color: var(--ok); }
+.report .r-score.mid .r-num { color: var(--accent2); }
+.report .r-score.low .r-num { color: var(--warn); }
+.report .r-score.bad .r-num { color: var(--danger); }
+.report .r-lv { display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
+.report .r-lv span { font-size: 11.5px; color: var(--muted); }
+.report .r-sum { flex: 1; font-size: 12.5px; line-height: 1.75; color: var(--muted); }
+.report h3 { font-size: 14px; margin: 20px 0 8px; padding-left: 8px; border-left: 3px solid var(--accent); }
+.report .r-tb { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.report .r-tb th, .report .r-tb td { border-bottom: 1px solid var(--grid); padding: 6px 8px; text-align: left; vertical-align: top; }
+.report .r-tb th { background: var(--panel3); font-weight: 600; font-size: 11.5px; color: var(--muted); }
+.report .r-tb .num { text-align: right; font-variant-numeric: tabular-nums; }
+.report .r-two { display: flex; gap: 18px; align-items: center; }
+.report .r-two .r-tb { flex: 1; }
+.report .r-chart { flex: 0 0 290px; text-align: center; }
+.report .rs { font-size: 11px; padding: 1px 7px; border-radius: 9px; border: 1px solid currentColor; }
+.report .rs.ok { color: var(--ok); } .report .rs.mid { color: var(--accent2); }
+.report .rs.low { color: var(--warn); } .report .rs.bad { color: var(--danger); }
+.report .r-p { font-size: 12.5px; line-height: 1.8; color: var(--muted); margin: 6px 0; }
+.report .r-soft { color: var(--dim); font-size: 12px; }
+.report .r-foot { margin-top: 22px; padding-top: 10px; border-top: 1px solid var(--grid); font-size: 11px; color: var(--dim); line-height: 1.7; }
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  html, body { background: #fff !important; }
+  .topbar, footer, .report-bar, #tabs { display: none !important; }
+  main { padding: 0 !important; }
+  .report { box-shadow: none; border-radius: 0; max-width: none; padding: 0; font-size: 12.5px; }
+  .report .r-two { break-inside: avoid; }
+  .report h3 { break-after: avoid; }
+}
+
+/* ================= 按钮 ================= */
+.btn {
+  display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+  padding: 9px 16px; border-radius: 9px; border: 1px solid transparent;
+  background: linear-gradient(180deg, var(--accent), #22a884); color: #04231b;
+  font-size: 13px; font-weight: 600; font-family: inherit;
+  transition: transform .12s ease, filter .12s ease;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: translateY(1px); }
+.btn.ghost { background: transparent; border-color: var(--line); color: var(--text); }
+.btn.ghost:hover { border-color: var(--accent2); color: var(--accent2); }
+.btn svg { flex: 0 0 auto; }
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="code">03</div>
+    <div>
+      <div class="title">学生营养</div>
+      <div class="sub">Nutrition &amp; Recommend</div>
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs" aria-label="模块导航"></nav>
+
+  <div class="topright">
+    <span class="stamp" id="stamp">数据更新 --</span>
+    <span class="whoami" id="whoami"></span>
+    <a class="backlink" href="智慧食堂总控大屏.html" title="返回总控大屏">总控大屏 →</a>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<footer>
+  <span>数据来源：菜谱 PDF（5 份）→ 菜品营养库 408 道 → 一卡通流水 → 六维评分 → 缺口 → 推荐</span>
+  <span>本模块独立部署，只依赖 <code>nutrition.json</code> / <code>recommend.json</code></span>
+</footer>
+
+<script>
+/* ============================================================
+   图标库：统一 24×24 线性 SVG（stroke=currentColor）
+   用 icon(name, size) 取字符串，插入 innerHTML 即可
+   —— 不依赖任何图标字体 / CDN，断网也能正常显示
+   ============================================================ */
+(function (global) {
+  const P = {
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    layers: '<path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+    leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    alert: '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+    database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
+    server: '<rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01"/><path d="M6 17h.01"/>',
+    wifi: '<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/>',
+    cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/>',
+    bell: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+    trend: '<path d="m3 17 6-6 4 4 8-8"/><path d="M17 7h4v4"/>',
+    pie: '<path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/>',
+    seat: '<path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 11a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2Z"/><path d="M5 17v3M19 17v3"/>',
+    wallet: '<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/><path d="M18 12h.01"/>',
+    send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+    refresh: '<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/>',
+    check: '<path d="m20 6-11 11-5-5"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>',
+    calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    filter: '<path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3Z"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/>',
+    plug: '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
+    code: '<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
+    book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+    arrow: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 16v-5"/><path d="M12 8h.01"/>',
+    flame: '<path d="M12 22c4 0 7-2.7 7-6.5 0-3.2-2.2-5.4-3.6-7.3C14.2 6.4 13 4.6 13 2c-2.5 1.8-4 4.3-4 6.5 0 1.4.5 2.5.5 2.5S8 10.4 7 9c-.7 1.3-2 3.2-2 6.5C5 19.3 8 22 12 22Z"/>',
+    meal: '<path d="M3 2v7a3 3 0 0 0 6 0V2"/><path d="M6 9v13"/><path d="M18 2c-1.5 2-2 4-2 7s.5 3 2 3 2-.5 2-3-.5-5-2-7Z"/><path d="M18 12v10"/>',
+    plus: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8"/><path d="M8 12h8"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'
+  };
+
+  // 数据里用的一些别名（data/*.json 里的 icon 字段）
+  const ALIAS = { people: 'users', queue: 'users', nutrition: 'leaf', overview: 'grid', floors: 'layers', wallet2: 'wallet', puzzle: 'plug' };
+
+  global.ICONS = Object.assign({}, P);
+
+  /**
+   * 取一个 SVG 图标字符串
+   * @param {string} name  图标名（见上表）
+   * @param {number} size  像素尺寸
+   * @param {string} cls   附加 class
+   */
+  global.icon = function (name, size, cls) {
+    const key = ALIAS[name] || name;
+    const path = P[key] || P.info;
+    const s = size || 16;
+    return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" ' +
+      'stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ' +
+      'class="' + (cls || '') + '" aria-hidden="true">' + path + '</svg>';
+  };
+})(window);
+
+</script>
+<script>
+/* ============================================================
+   轻量图表库：纯手写 SVG，不依赖 echarts / plotly / CDN
+   —— 单文件即可离线演示，答辩现场断网也不怕
+   —— 颜色全部走 CSS 变量，深浅主题切换自动跟随
+   —— 每个图都支持 opt.width 指定画布宽度：
+       半宽面板传 560，整屏通栏传 1180，字号才不会缩成蚂蚁
+   ============================================================ */
+(function (global) {
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  }
+  function fmt(v, digits) {
+    if (v === null || v === undefined || isNaN(v)) return '--';
+    const d = digits === undefined ? 0 : digits;
+    return Number(v).toFixed(d).replace(/\.0+$/, '');
+  }
+  function fmtInt(v) {
+    return String(Math.round(Number(v) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  // 让刻度落在整数上：返回 { max, step }
+  function niceScale(maxValue, ticks) {
+    ticks = ticks || 4;
+    const raw = Math.max(maxValue, 1) / ticks;
+    const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const norm = raw / mag;
+    // 档位太粗会让 2030 被拉到 4000 顶（线贴底），补 1.5 / 3 / 4 / 6 / 8 几档
+    const step = (norm <= 1 ? 1 : norm <= 1.5 ? 1.5 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 :
+      norm <= 3 ? 3 : norm <= 4 ? 4 : norm <= 5 ? 5 : norm <= 6 ? 6 : norm <= 8 ? 8 : 10) * mag;
+    return { max: step * ticks, step: step };
+  }
+
+  function svgWrap(w, h, body) {
+    return '<svg class="chart" viewBox="0 0 ' + w + ' ' + h +
+      '" preserveAspectRatio="xMidYMid meet" role="img" style="max-height:' + (h * 1.9).toFixed(0) + 'px">' +
+      body + '</svg>';
+  }
+
+  /* --------------------------------------------------------- 折线 / 面积 */
+  function line(opt) {
+    const labels = opt.labels || [];
+    const series = opt.series || [];
+    const W = opt.width || 760;
+    const h = opt.height || 230;
+    const pad = { l: 40, r: 16, t: 18, b: 28 };
+    const n = labels.length;
+    const all = series.reduce((a, s) => a.concat(s.values || []), []);
+    const scale = niceScale(Math.max.apply(null, all.concat([1])) * 1.15, 4);
+    const yMax = opt.yMax || scale.max;
+    const innerW = W - pad.l - pad.r;
+    const innerH = h - pad.t - pad.b;
+    const x = i => pad.l + (n <= 1 ? innerW / 2 : (i * innerW) / (n - 1));
+    const y = v => pad.t + innerH - (Math.max(0, v) / yMax) * innerH;
+
+    let g = '';
+    for (let k = 0; k <= 4; k++) {
+      const vy = pad.t + (innerH * k) / 4;
+      g += '<line x1="' + pad.l + '" y1="' + vy + '" x2="' + (W - pad.r) + '" y2="' + vy + '" stroke="var(--grid)"/>';
+      g += '<text x="' + (pad.l - 8) + '" y="' + (vy + 4) + '" text-anchor="end" font-size="11" fill="var(--dim)">' +
+        fmtInt(yMax - (yMax * k) / 4) + '</text>';
+    }
+
+    series.forEach((s, si) => {
+      const pts = (s.values || []).map((v, i) => [x(i), y(v)]);
+      if (!pts.length) return;
+      const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+      if (s.area !== false) {
+        const gid = 'grad' + si + '_' + Math.random().toString(36).slice(2, 7);
+        g += '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="' + (s.color || 'var(--accent)') + '" stop-opacity="0.30"/>' +
+          '<stop offset="100%" stop-color="' + (s.color || 'var(--accent)') + '" stop-opacity="0"/>' +
+          '</linearGradient></defs>';
+        g += '<path d="' + d + ' L' + pts[pts.length - 1][0].toFixed(1) + ' ' + (pad.t + innerH) +
+          ' L' + pts[0][0].toFixed(1) + ' ' + (pad.t + innerH) + ' Z" fill="url(#' + gid + ')"/>';
+      }
+      g += '<path d="' + d + '" fill="none" stroke="' + (s.color || 'var(--accent)') +
+        '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+      const last = pts[pts.length - 1];
+      g += '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="2.8" fill="' +
+        (s.color || 'var(--accent)') + '"/>';
+    });
+
+    if (opt.threshold && opt.threshold.value !== undefined) {
+      const ty = y(opt.threshold.value);
+      g += '<line x1="' + pad.l + '" y1="' + ty + '" x2="' + (W - pad.r) + '" y2="' + ty +
+        '" stroke="var(--danger)" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.85"/>';
+      g += '<text x="' + (pad.l + 6) + '" y="' + (ty - 6) + '" text-anchor="start" font-size="11" fill="var(--danger)">' +
+        esc(opt.threshold.label || '阈值') + '</text>';
+    }
+
+    (opt.markers || []).forEach(m => {
+      if (m.index === undefined || !labels[m.index]) return;
+      const mx = x(m.index), my = y(m.value);
+      g += '<circle cx="' + mx + '" cy="' + my + '" r="3.6" fill="var(--warn)" stroke="var(--panel)" stroke-width="1.5"/>';
+      g += '<text x="' + mx + '" y="' + (my - 11) + '" text-anchor="middle" font-size="11" fill="var(--warn)">' +
+        esc(m.label) + '</text>';
+    });
+
+    const step = Math.ceil(n / 8);
+    labels.forEach((lb, i) => {
+      if (i % step !== 0 && i !== n - 1) return;
+      g += '<text x="' + x(i) + '" y="' + (h - 9) + '" text-anchor="middle" font-size="11" fill="var(--dim)">' +
+        esc(lb) + '</text>';
+    });
+
+    return svgWrap(W, h, g);
+  }
+
+  /* --------------------------------------------------------- 柱状 + 阈值线 */
+  function bars(opt) {
+    const items = opt.items || [];
+    const W = opt.width || 760;
+    const h = opt.height || 240;
+    const pad = { l: 40, r: 16, t: 22, b: 34 };
+    const innerW = W - pad.l - pad.r;
+    const innerH = h - pad.t - pad.b;
+    const scale = niceScale(Math.max.apply(null, items.map(i => i.value).concat([1])) * 1.22, 4);
+    const yMax = opt.yMax || scale.max;
+    const band = innerW / Math.max(items.length, 1);
+    const bw = Math.min(band * 0.5, 52);
+    const y = v => pad.t + innerH - (Math.max(0, v) / yMax) * innerH;
+
+    let g = '';
+    for (let k = 0; k <= 4; k++) {
+      const vy = pad.t + (innerH * k) / 4;
+      g += '<line x1="' + pad.l + '" y1="' + vy + '" x2="' + (W - pad.r) + '" y2="' + vy + '" stroke="var(--grid)"/>';
+      g += '<text x="' + (pad.l - 8) + '" y="' + (vy + 4) + '" text-anchor="end" font-size="11" fill="var(--dim)">' +
+        fmtInt(yMax - (yMax * k) / 4) + '</text>';
+    }
+
+    items.forEach((it, i) => {
+      const cx = pad.l + band * i + band / 2;
+      const bh = Math.max(2, pad.t + innerH - y(it.value));
+      g += '<rect x="' + (cx - bw / 2) + '" y="' + y(it.value) + '" width="' + bw + '" height="' + bh +
+        '" rx="4" fill="' + (it.tone || 'var(--accent)') + '" opacity="0.92"/>';
+      g += '<text x="' + cx + '" y="' + (y(it.value) - 8) + '" text-anchor="middle" font-size="11.5" fill="var(--text)">' +
+        fmtInt(it.value) + (it.unit || '') + '</text>';
+      g += '<text x="' + cx + '" y="' + (h - 11) + '" text-anchor="middle" font-size="11" fill="var(--dim)">' +
+        esc(it.label) + '</text>';
+    });
+
+    if (opt.threshold && opt.threshold.value !== undefined) {
+      const ty = y(opt.threshold.value);
+      g += '<line x1="' + pad.l + '" y1="' + ty + '" x2="' + (W - pad.r) + '" y2="' + ty +
+        '" stroke="var(--danger)" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.85"/>';
+      g += '<text x="' + (W - pad.r) + '" y="' + (ty - 6) + '" text-anchor="end" font-size="11" fill="var(--danger)">' +
+        esc(opt.threshold.label || '阈值') + '</text>';
+    }
+    return svgWrap(W, h, g);
+  }
+
+  /* --------------------------------------------------------- 环形图 */
+  function donut(opt) {
+    const items = (opt.items || []).filter(i => i.value > 0);
+    const size = opt.size || 250;
+    const cx = size / 2, cy = size / 2;
+    const R = size / 2 - 8;
+    const r = R * 0.64;
+    const total = items.reduce((a, b) => a + b.value, 0) || 1;
+    const colors = ['var(--accent)', 'var(--ok)', 'var(--warn)', 'var(--accent2)', 'var(--danger)'];
+    let ang = -Math.PI / 2;
+    let g = '';
+
+    const arc = (a0, a1, ro, ri) => {
+      const p = (a, rad) => [cx + rad * Math.cos(a), cy + rad * Math.sin(a)];
+      const large = a1 - a0 > Math.PI ? 1 : 0;
+      const s1 = p(a0, ro), e1 = p(a1, ro), s2 = p(a1, ri), e2 = p(a0, ri);
+      return 'M' + s1[0].toFixed(2) + ' ' + s1[1].toFixed(2) +
+        ' A' + ro + ' ' + ro + ' 0 ' + large + ' 1 ' + e1[0].toFixed(2) + ' ' + e1[1].toFixed(2) +
+        ' L' + s2[0].toFixed(2) + ' ' + s2[1].toFixed(2) +
+        ' A' + ri + ' ' + ri + ' 0 ' + large + ' 0 ' + e2[0].toFixed(2) + ' ' + e2[1].toFixed(2) + ' Z';
+    };
+
+    items.forEach((it, i) => {
+      const a0 = ang, a1 = ang + (it.value / total) * Math.PI * 2;
+      ang = a1;
+      const color = it.color || colors[i % colors.length];
+      const pad = 0.012;
+      g += '<path d="' + arc(a0 + pad, Math.max(a0 + pad, a1 - pad), R, r) + '" fill="' + color + '" opacity="0.95"/>';
+      const mid = (a0 + a1) / 2;
+      const pct = (it.value / total) * 100;
+      if (pct >= 6) {
+        const lx = cx + ((R + r) / 2) * Math.cos(mid);
+        const ly = cy + ((R + r) / 2) * Math.sin(mid);
+        g += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="middle" font-size="12" ' +
+          'fill="#fff" font-weight="600">' + pct.toFixed(1) + '%</text>';
+      }
+    });
+
+    g += '<text x="' + cx + '" y="' + (cy - 3) + '" text-anchor="middle" font-size="21" font-weight="700" fill="var(--text)">' +
+      esc(opt.centerValue !== undefined ? opt.centerValue : fmtInt(total)) + '</text>';
+    g += '<text x="' + cx + '" y="' + (cy + 16) + '" text-anchor="middle" font-size="11" fill="var(--dim)">' +
+      esc(opt.centerLabel || '总计') + '</text>';
+
+    const legend = items.map((it, i) =>
+      '<span><i style="background:' + (it.color || colors[i % colors.length]) + '"></i>' + esc(it.label) + '</span>').join('');
+
+    return '<div style="display:flex;justify-content:center;align-items:center;gap:20px;flex-wrap:wrap">' +
+      '<svg viewBox="0 0 ' + size + ' ' + size + '" style="width:' + size + 'px;max-width:100%;height:auto" role="img">' +
+      g + '</svg><div class="legend" style="flex-direction:column;gap:9px">' + legend + '</div></div>';
+  }
+
+  /* --------------------------------------------------------- 雷达图 */
+  function radar(opt) {
+    const axes = opt.axes || [];
+    const n = Math.max(axes.length, 3);
+    const size = opt.size || 300;
+    const cx = size / 2, cy = size / 2 + 2;
+    const R = size / 2 - 46;
+    const max = opt.max || 100;
+    const pt = (i, v) => {
+      const a = -Math.PI / 2 + (i * Math.PI * 2) / n;
+      const rr = (v / max) * R;
+      return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)];
+    };
+    let g = '';
+
+    [0.25, 0.5, 0.75, 1].forEach(k => {
+      const pts = [];
+      for (let i = 0; i < n; i++) pts.push(pt(i, max * k));
+      g += '<polygon points="' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') +
+        '" fill="none" stroke="var(--grid)"/>';
+    });
+    for (let i = 0; i < n; i++) {
+      const p = pt(i, max);
+      g += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) +
+        '" stroke="var(--grid)"/>';
+    }
+
+    if (opt.baseline) {
+      const pts = opt.baseline.map((v, i) => pt(i, v));
+      g += '<polygon points="' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') +
+        '" fill="none" stroke="var(--dim)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.7"/>';
+    }
+
+    const poly = axes.map((a, i) => pt(i, a.value));
+    g += '<polygon points="' + poly.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') +
+      '" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>';
+    poly.forEach(p => { g += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3" fill="var(--accent)"/>'; });
+
+    axes.forEach((a, i) => {
+      const ang = -Math.PI / 2 + (i * Math.PI * 2) / n;
+      const lx = cx + (R + 24) * Math.cos(ang);
+      const ly = cy + (R + 24) * Math.sin(ang);
+      const anchor = Math.abs(Math.cos(ang)) < 0.25 ? 'middle' : (Math.cos(ang) > 0 ? 'start' : 'end');
+      g += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 3).toFixed(1) + '" text-anchor="' + anchor +
+        '" font-size="11" fill="var(--muted)">' + esc(a.label) + '</text>';
+      g += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 17).toFixed(1) + '" text-anchor="' + anchor +
+        '" font-size="10" fill="var(--dim)">' + fmtInt(a.value) + '</text>';
+    });
+
+    return '<svg class="chart" viewBox="0 0 ' + size + ' ' + size + '" style="max-height:330px" ' +
+      'preserveAspectRatio="xMidYMid meet" role="img">' + g + '</svg>';
+  }
+
+  /* --------------------------------------------------------- 堆叠面积图 */
+  function stacked(opt) {
+    const labels = opt.labels || [];
+    const series = opt.series || [];
+    const W = opt.width || 1180;
+    const h = opt.height || 240;
+    const pad = { l: 40, r: 16, t: 16, b: 28 };
+    const n = labels.length;
+    const innerW = W - pad.l - pad.r;
+    const innerH = h - pad.t - pad.b;
+    const totals = labels.map((_, i) => series.reduce((a, s) => a + (s.values[i] || 0), 0));
+    const scale = niceScale(Math.max.apply(null, totals.concat([1])), 3);
+    const yMax = scale.max;
+    const x = i => pad.l + (n <= 1 ? innerW / 2 : (i * innerW) / (n - 1));
+    const y = v => pad.t + innerH - (v / yMax) * innerH;
+    let g = '';
+
+    for (let k = 0; k <= 3; k++) {
+      const vy = pad.t + (innerH * k) / 3;
+      g += '<line x1="' + pad.l + '" y1="' + vy + '" x2="' + (W - pad.r) + '" y2="' + vy + '" stroke="var(--grid)"/>';
+      g += '<text x="' + (pad.l - 8) + '" y="' + (vy + 4) + '" text-anchor="end" font-size="11" fill="var(--dim)">' +
+        fmtInt(yMax - (yMax * k) / 3) + '</text>';
+    }
+
+    const base = labels.map(() => 0);
+    series.forEach((s, si) => {
+      const color = s.color || ['var(--accent)', 'var(--ok)', 'var(--warn)', 'var(--accent2)'][si % 4];
+      const top = labels.map((_, i) => base[i] + (s.values[i] || 0));
+      const up = labels.map((_, i) => x(i) + ',' + y(top[i]).toFixed(1)).join(' ');
+      const down = labels.map((_, i) => x(n - 1 - i) + ',' + y(base[n - 1 - i]).toFixed(1)).join(' ');
+      g += '<polygon points="' + up + ' ' + down + '" fill="' + color + '" opacity="0.5"/>';
+      for (let i = 0; i < n; i++) base[i] = top[i];
+    });
+
+    const step = Math.ceil(n / 9);
+    labels.forEach((lb, i) => {
+      if (i % step !== 0 && i !== n - 1) return;
+      g += '<text x="' + x(i) + '" y="' + (h - 9) + '" text-anchor="middle" font-size="11" fill="var(--dim)">' +
+        esc(lb) + '</text>';
+    });
+
+    return svgWrap(W, h, g);
+  }
+
+  /* --------------------------------------------------------- 柱 + 折线组合 */
+  function combo(opt) {
+    const labels = opt.labels || [];
+    const W = opt.width || 760;
+    const barsS = opt.bars || { values: [] };
+    const lineS = opt.line || { values: [] };
+    const h = opt.height || 230;
+    const pad = { l: 44, r: 44, t: 20, b: 30 };
+    const innerW = W - pad.l - pad.r;
+    const innerH = h - pad.t - pad.b;
+    const band = innerW / Math.max(labels.length, 1);
+    const bw = Math.min(band * 0.52, 40);
+    const s1 = niceScale(Math.max.apply(null, barsS.values.concat([1])) * 1.15, 3);
+    const s2 = niceScale(Math.max.apply(null, lineS.values.concat([1])) * 1.15, 3);
+    const y = v => pad.t + innerH - (v / s1.max) * innerH;
+    const y2 = v => pad.t + innerH - (v / s2.max) * innerH;
+    let g = '';
+
+    for (let k = 0; k <= 3; k++) {
+      const vy = pad.t + (innerH * k) / 3;
+      g += '<line x1="' + pad.l + '" y1="' + vy + '" x2="' + (W - pad.r) + '" y2="' + vy + '" stroke="var(--grid)"/>';
+      g += '<text x="' + (pad.l - 8) + '" y="' + (vy + 4) + '" text-anchor="end" font-size="11" fill="var(--dim)">' +
+        fmtInt(s1.max - (s1.max * k) / 3) + '</text>';
+      g += '<text x="' + (W - pad.r + 8) + '" y="' + (vy + 4) + '" font-size="11" fill="var(--dim)">' +
+        fmtInt(s2.max - (s2.max * k) / 3) + '</text>';
+    }
+
+    labels.forEach((lb, i) => {
+      const cx = pad.l + band * i + band / 2;
+      const v = barsS.values[i] || 0;
+      g += '<rect x="' + (cx - bw / 2) + '" y="' + y(v) + '" width="' + bw + '" height="' +
+        Math.max(2, pad.t + innerH - y(v)) + '" rx="3" fill="var(--accent)" opacity="0.85"/>';
+      g += '<text x="' + cx + '" y="' + (h - 10) + '" text-anchor="middle" font-size="10.5" fill="var(--dim)">' + esc(lb) + '</text>';
+    });
+
+    const pts = labels.map((_, i) => [pad.l + band * i + band / 2, y2(lineS.values[i] || 0)]);
+    g += '<path d="' + pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ') +
+      '" fill="none" stroke="var(--ok)" stroke-width="2" stroke-linejoin="round"/>';
+    pts.forEach(p => { g += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.8" fill="var(--ok)"/>'; });
+
+    return svgWrap(W, h, g);
+  }
+
+  /* --------------------------------------------------------- 进度条 */
+  function progress(opt) {
+    const pct = Math.max(0, Math.min(100, opt.value || 0));
+    const tone = opt.tone || 'var(--accent)';
+    return '<div class="bar-row"><div class="bar-top"><span>' + esc(opt.label || '') + '</span><b>' +
+      fmt(pct, 1) + '%</b></div><div class="bar"><i style="--tone:' + tone + ';width:' + pct + '%"></i></div></div>';
+  }
+
+  global.Charts = { line, bars, donut, radar, stacked, combo, progress, fmt, fmtInt, esc, niceScale };
+})(window);
+
+</script>
+<script>
+/* 由 tools/sync_nutrition_site.py 生成，请勿手改 */
+window.__NUTRI__ = {"nutrition":{"hero":null,"meta":{"week":"2026-W48","generated_at":"2026-11-26 13:06","students":12,"rules":"docs/营养评分规则.md v1.0","meal_ratio":{"早餐":0.25,"午餐":0.35,"晚餐":0.35,"其他":0.05},"source":"traffic_demo.csv + dishes.csv","missing_dishes":{}},"students":[{"label":"高二(3)班 · 王小明","id":"S001","name":"王小明","class_name":"高二(3)班","card_no":"S2023001","week":"2026-W48","grade":"高二","sex":"男","score":70.7,"grade_letter":"B","kpis":[{"icon":"nutrition","label":"日均热量","value":"1737","unit":"kcal","tone":"bad","delta":"推荐 2500 kcal","source":"点餐记录"},{"icon":"shield","label":"蛋白质达标率","value":"108%","unit":"","tone":"ok","delta":"目标 75 g/日","source":"点餐记录"},{"icon":"wallet","label":"本周餐费","value":"¥168","unit":"","tone":"ok","delta":"共 32 笔","source":"一卡通"},{"icon":"target","label":"综合营养得分","value":"71","unit":"分","tone":"ok","delta":"B·良好","source":"六维加权"}],"radar":{"axes":["能量","蛋白质","脂肪","碳水化合物","膳食纤维","维生素矿物质"],"actual":[58.9,100.0,79.7,87.7,17.9,62.8],"standard":[100,100,100,100,100,100]},"advice":[{"name":"维生素A","score":15.7,"tip":"选胡萝卜、菠菜、南瓜这类深色菜，一周三次"},{"name":"膳食纤维","score":16.1,"tip":"每天一份深色蔬菜 + 一份水果，别只吃精米白面"}],"trend":{"categories":["11/23","11/24","11/25","11/26","11/27"],"kcal":[1585,2030,1708,1623,1737],"protein":[84.4,96.5,88.8,63.7,73.1]},"meals":[{"name":"早餐","value":19.0,"tone":"ok"},{"name":"午餐","value":38.8,"tone":"accent"},{"name":"晚餐","value":42.2,"tone":"ok"}],"records":[{"time":"11-26 12:39","meal":"午餐","window_id":"一层午餐·档口3","dish":"薯香梅花丁","kcal":"255","amount":"¥3.3"},{"time":"11-26 17:27","meal":"晚餐","window_id":"一层晚餐·档口6","dish":"肉片炒葱头、白菜豆泡","kcal":"305","amount":"¥13.0"},{"time":"11-26 17:33","meal":"晚餐","window_id":"一层晚餐·档口11","dish":"夜宵小炒","kcal":"286","amount":"¥10.1"},{"time":"11-26 17:44","meal":"晚餐","window_id":"一层晚餐·档口4","dish":"米饭小","kcal":"116","amount":"¥1.0"},{"time":"11-27 07:47","meal":"早餐","window_id":"一层早餐·档口6","dish":"小笼包","kcal":"464","amount":"¥6.0"},{"time":"11-27 11:45","meal":"午餐","window_id":"一层午餐·档口3","dish":"青丝肉丸子","kcal":"208","amount":"¥7.4"},{"time":"11-27 12:19","meal":"午餐","window_id":"一层午餐·档口4","dish":"肉片炖海带","kcal":"199","amount":"¥7.4"},{"time":"11-27 12:26","meal":"午餐","window_id":"一层午餐·档口1","dish":"米饭大","kcal":"232","amount":"¥1.5"},{"time":"11-27 17:37","meal":"晚餐","window_id":"一层晚餐·档口4","dish":"米饭小、米饭大","kcal":"348","amount":"¥2.5"},{"time":"11-27 18:17","meal":"晚餐","window_id":"一层晚餐·档口11","dish":"夜宵小炒","kcal":"286","amount":"¥10.1"}],"pushes":[{"day":"11/27","channel":"家长微信·周报","status":"待推送"}],"days_with_data":5,"intake_avg":{"kcal":1736.6,"protein":81.3,"fat":67.7,"carb":203.7,"fiber":4.8,"va":128.5,"vc":43.9,"ca":181.3,"fe":19.9,"zn":11.7},"gaps":[{"dim":"维生素A","amount":691.5,"unit":"μgRAE","relative":0.8433},{"dim":"膳食纤维","amount":25.2,"unit":"g","relative":0.8387},{"dim":"钙","amount":818.7,"unit":"mg","relative":0.8187}],"rank":1},{"label":"高一(2)班 · 周思远","id":"S006","name":"周思远","class_name":"高一(2)班","card_no":"S2023006","week":"2026-W48","grade":"高一","sex":"男","score":67.1,"grade_letter":"C","kpis":[{"icon":"nutrition","label":"日均热量","value":"2092","unit":"kcal","tone":"warn","delta":"推荐 2500 kcal","source":"点餐记录"},{"icon":"shield","label":"蛋白质达标率","value":"139%","unit":"","tone":"ok","delta":"目标 75 g/日","source":"点餐记录"},{"icon":"wallet","label":"本周餐费","value":"¥174","unit":"","tone":"ok","delta":"共 33 笔","source":"一卡通"},{"icon":"target","label":"综合营养得分","value":"67","unit":"分","tone":"warn","delta":"C·待改善","source":"六维加权"}],"radar":{"axes":["能量","蛋白质","脂肪","碳水化合物","膳食纤维","维生素矿物质"],"actual":[87.4,100.0,40.8,43.7,15.8,73.2],"standard":[100,100,100,100,100,100]},"advice":[{"name":"膳食纤维","score":14.2,"tip":"每天一份深色蔬菜 + 一份水果，别只吃精米白面"},{"name":"钙","score":19.5,"tip":"每天一杯奶或一块豆制品，钙是最容易漏的一项"}],"trend":{"categories":["11/23","11/24","11/25","11/26","11/27"],"kcal":[1911,1628,1793,2632,2498],"protein":[120.0,121.5,63.7,113.8,101.0]},"meals":[{"name":"早餐","value":18.9,"tone":"ok"},{"name":"午餐","value":49.3,"tone":"accent"},{"name":"晚餐","value":31.8,"tone":"ok"}],"records":[{"time":"11-26 12:21","meal":"午餐","window_id":"一层午餐·档口1","dish":"米饭大","kcal":"232","amount":"¥1.5"},{"time":"11-26 17:12","meal":"晚餐","window_id":"一层晚餐·档口8","dish":"荠菜水饺","kcal":"637","amount":"¥4.2"},{"time":"11-26 17:31","meal":"晚餐","window_id":"一层晚餐·档口5","dish":"肉炒青椒土豆","kcal":"236","amount":"¥7.9"},{"time":"11-26 18:05","meal":"晚餐","window_id":"一层晚餐·档口4","dish":"米饭大","kcal":"232","amount":"¥1.5"},{"time":"11-27 11:51","meal":"午餐","window_id":"三层午餐·档口11","dish":"牛肉面、鸡腿面","kcal":"568","amount":"¥7.8"},{"time":"11-27 12:05","meal":"午餐","window_id":"三层午餐·档口4","dish":"奥尔良烤鸡、淄博小烧烤","kcal":"510","amount":"¥7.0"},{"time":"11-27 12:40","meal":"午餐","window_id":"三层午餐·档口1","dish":"宫保鸡丁","kcal":"378","amount":"¥9.5"},{"time":"11-27 17:23","meal":"晚餐","window_id":"一层晚餐·档口11","dish":"夜宵小炒","kcal":"286","amount":"¥10.1"},{"time":"11-27 18:00","meal":"晚餐","window_id":"一层晚餐·档口10","dish":"鸡腿米线、番茄牛肉米线","kcal":"640","amount":"¥8.7"},{"time":"11-27 18:15","meal":"晚餐","window_id":"一层晚餐·档口4","dish":"米饭小","kcal":"116","amount":"¥1.0"}],"pushes":[{"day":"11/27","channel":"家长微信·周报","status":"待推送"}],"days_with_data":5,"intake_avg":{"kcal":2092.4,"protein":104.0,"fat":104.2,"carb":187.9,"fiber":4.3,"va":199.8,"vc":31.2,"ca":194.8,"fe":24.6,"zn":14.7},"gaps":[{"dim":"膳食纤维","amount":25.7,"unit":"g","relative":0.858},{"dim":"钙","amount":805.2,"unit":"mg","relative":0.8052},{"dim":"维生素A","amount":620.2,"unit":"μgRAE","relative":0.7564}],"rank":2},{"label":"高三(2)班 · 许安琪","id":"S010","name":"许安琪","class_name":"高三(2)班","card_no":"S2023010","week":"2026-W48","grade":"高三","sex":"女","score":65.1,"grade_letter":"C","kpis":[{"icon":"nutrition","label":"日均热量","value":"1664","unit":"kcal","tone":"warn","delta":"推荐 2000 kcal","source":"点餐记录"},{"icon":"shield","label":"蛋白质达标率","value":"101%","unit":"","tone":"ok","delta":"目标 60 g/日","source":"点餐记录"},{"icon":"wallet","label":"本周餐费","value":"¥128","unit":"","tone":"ok","delta":"共 23 笔","source":"一卡通"},{"icon":"target","label":"综合营养得分","value":"65","unit":"分","tone":"warn","delta":"C·待改善","source":"六维加权"}],"radar":{"axes":["能量","蛋白质","脂肪","碳水化合物","膳食纤维","维生素矿物质"],"actual":[86.4,100.0,62.9,84.8,15.9,49.3],"standard":[100,100,100,100,100,100]},"advice":[{"name":"维生素A","score":13.1,"tip":"选胡萝卜、菠菜、南瓜这类深色菜，一周三次"},{"name":"膳食纤维","score":14.3,"tip":"每天一份深色蔬菜 + 一份水果，别只吃精米白面"}],"trend":{"categories":["11/23","11/24","11/25","11/26","11/27"],"kcal":[1731,1274,2171,2216,928],"protein":[68.3,34.6,65.5,97.9,37.2]},"meals":[{"name":"早餐","value":20.6,"tone":"ok"},{"name":"午餐","value":37.4,"tone":"accent"},{"name":"晚餐","value":42.0,"tone":"ok"}],"records":[{"time":"11-25 17:34","meal":"晚餐","window_id":"一层晚餐·档口11","dish":"夜宵小炒","kcal":"286","amount":"¥10.1"},{"time":"11-25 17:38","meal":"晚餐","window_id":"一层晚餐·档口10","dish":"番茄牛肉米线、鸡腿米线","kcal":"640","amount":"¥8.7"},{"time":"11-25 17:50","meal":"晚餐","window_id":"一层晚餐·档口4","dish":"米饭大、米饭小","kcal":"348","amount":"¥2.5"},{"time":"11-26 07:11","meal":"早餐","window_id":"一层早餐·档口5","dish":"油条","kcal":"318","amount":"¥2.5"},{"time":"11-26 11:57","meal":"午餐","window_id":"二层午餐·档口5","dish":"红烧排骨","kcal":"379","amount":"¥9.0"},{"time":"11-26 12:11","meal":"午餐","window_id":"二层午餐·档口13","dish":"萝卜汆丸子、西红柿鸡蛋","kcal":"303","amount":"¥10.0"},{"time":"11-26 17:35","meal":"晚餐","window_id":"一层晚餐·档口7","dish":"咖哩牛肉、烤鸭腿","kcal":"466","amount":"¥11.4"},{"time":"11-26 17:38","meal":"晚餐","window_id":"一层晚餐·档口4","dish":"米饭大","kcal":"464","amount":"¥3.0"},{"time":"11-26 17:56","meal":"晚餐","window_id":"一层晚餐·档口11","dish":"夜宵小炒","kcal":"286","amount":"¥10.1"},{"time":"11-27 07:17","meal":"早餐","window_id":"一层早餐·档口6","dish":"小笼包","kcal":"928","amount":"¥12.0"}],"pushes":[{"day":"11/27","channel":"家长微信·周报","status":"待推送"}],"days_with_data":5,"intake_avg":{"kcal":1664.0,"protein":60.7,"fat":72.6,"carb":192.2,"fiber":3.6,"va":92.1,"vc":20.8,"ca":180.2,"fe":18.1,"zn":9.1},"gaps":[{"dim":"维生素A","amount":607.9,"unit":"μgRAE","relative":0.8685},{"dim":"膳食纤维","amount":21.4,"unit":"g","relative":0.8568},{"dim":"钙","amount":819.8,"unit":"mg","relative":0.8198}],"rank":3},{"label":"高三(1)班 · 郑一诺","id":"S008","name":"郑一诺","class_name":"高三(1)班","card_no":"S2023008","week":"2026-W48","grade":"高三","sex":"女","score":63.6,"grade_letter":"C","kpis":[{"icon":"nutrition","label":"日均热量","value":"2424","unit":"kcal","tone":"warn","delta":"推荐 2000 kcal","source":"点餐记录"},{"icon":"shield","label":"蛋白质达标率","value":"150%","unit":"","tone":"ok","delta":"目标 60 g/日","source":"点餐记录"},{"icon":"wallet","label":"本周餐费","value":"¥227","unit":"","tone":"ok","delta":"共 35 笔","source":"一卡通"},{"icon":"target","label":"综合营养得分","value":"64","unit":"分","tone":"warn","delta":"C·待改善","source":"六维加权"}],"radar":{"axes":["能量","蛋白质","脂肪","碳水化合物","膳食纤维","维生素矿物质"],"actual":[77.6,100.0,41.0,44.8,21.8,76.1],"standard":[100,100,100,100,100,100]},"advice":[{"name":"维生素C","score":15.0,"tip":"加点青椒、菜花，或饭后一个水果"},{"name":"膳食纤维","score":19.6,"tip":"每天一份深色蔬菜 + 一份水果，别只吃精米白面"}],"trend":{"categories":["11/23","11/24","11/25","11/26","11/27"],"kcal":[2599,2567,2506,2878,1570],"protein":[131.8,99.2,129.5,144.1,89.2]},"meals":[{"name":"早餐","value":14.7,"tone":"ok"},{"name":"午餐","value":52.2,"tone":"accent"},{"name":"晚餐","value":33.1,"tone":"ok"}],"records":[{"time":"11-26 11:41","meal":"午餐","window_id":"二层午餐·档口14","dish":"糯米蒸排骨、培根土豆泥","kcal":"792","amount":"¥19.6"},{"time":"11-26 12:01","meal":"午餐","window_id":"二层午餐·档口9","dish":"豆豉鲮鱼油麦菜、番茄焗饭","kcal":"541","amount":"¥15.3"},{"time":"11-26 12:03","meal":"午餐","window_id":"二层午餐·档口1","dish":"红烧牛肉刀削面","kcal":"281","amount":"¥3.5"},{"time":"11-26 17:16","meal":"晚餐","window_id":"一层晚餐·档口4","dish":"米饭小","kcal":"232","amount":"¥2.0"},{"time":"11-26 18:09","meal":"晚餐","window_id":"一层晚餐·档口10","dish":"番茄牛肉米线","kcal":"307","amount":"¥4.5"},{"time":"11-27 07:01","meal":"早餐","window_id":"一层早餐·档口8","dish":"面包","kcal":"250","amount":"¥2.5"},{"time":"11-27 12:02","meal":"午餐","window_id":"一层午餐·档口4","dish":"水煮鸭血","kcal":"355","amount":"¥9.5"},{"time":"11-27 12:12","meal":"午餐","window_id":"一层午餐·档口5","dish":"西红柿鸡蛋盖饭","kcal":"316","amount":"¥4.5"},{"time":"11-27 12:19","meal":"午餐","window_id":"一层午餐·档口2","dish":"清蒸鱼、毛血旺","kcal":"533","amount":"¥20.7"},{"time":"11-27 12:23","meal":"午餐","window_id":"一层午餐·档口1","dish":"米饭小","kcal":"116","amount":"¥1.0"}],"pushes":[{"day":"11/27","channel":"家长微信·周报","status":"待推送"}],"days_with_data":5,"intake_avg":{"kcal":2424.0,"protein":118.8,"fat":120.5,"carb":219.3,"fiber":4.9,"va":242.1,"vc":15.0,"ca":251.9,"fe":26.8,"zn":15.7},"gaps":[{"dim":"维生素C","amount":85.0,"unit":"mg","relative":0.8496},{"dim":"膳食纤维","amount":20.1,"unit":"g","relative":0.804},{"dim":"钙","amount":748.1,"unit":"mg","relative":0.7481}],"rank":4},{"label":"高二(3)班 · 李佳怡","id":"S002","name":"李佳怡","class_name":"高二(3)班","card_no":"S2023002","week":"2026-W48","grade":"高二","sex":"女","score":63.3,"grade_letter":"C","kpis":[{"icon":"nutrition","label":"日均热量","value":"2408","unit":"kcal","tone":"warn","delta":"推荐 2000 kcal","source":"点餐记录"},{"icon":"shield","label":"蛋白质达标率","value":"150%","unit":"","tone":"ok","delta":"目标 60 g/日","source":"点餐记录"},{"icon":"wallet","label":"本周餐费","value":"¥228","unit":"","tone":"ok","delta":"共 38 笔","source":"一卡通"},{"icon":"target","label":"综合营养得分","value":"63","unit":"分","tone":"warn","delta":"C·待改善","source":"六维加权"}],"radar":{"axes":["能量","蛋白质","脂肪","碳水化合物","膳食纤维","维生素矿物质"],"actual":[79.2,100.0,46.9,52.7,26.1,74.9],"standard":[100,100,100,100,100,100]},"advice":[{"name":"维生素C","score":18.9,"tip":"加点青椒、菜花，或饭后一个水果"},{"name":"膳食纤维","score":23.5,"tip":"每天一份深色蔬菜 + 一份水果，别只吃精米白面"}],"trend":{"categories":["11/23","11/24","11/25","11/26","11/27"],"kcal":[3117,3780,1987,1233,1923],"protein":[124.5,176.0,115.1,54.9,109.9]},"meals":[{"name":"早餐","value":12.0,"tone":"ok"},{"name":"午餐","value":46.4,"tone":"accent"},{"name":"晚餐","value":41.6,"tone":"ok"}],"records":[{"time":"11-26 12:01","meal":"午餐","window_id":"二层午餐·档口5","dish":"醋烹豆芽","kcal":"67","amount":"¥4.5"},{"time":"11-26 12:07","meal":"午餐","window_id":"二层午餐·档口9","dish":"豆豉鲮鱼油麦菜","kcal":"199","amount":"¥10.6"},{"time":"11-26 12:28","meal":"午餐","window_id":"二层午餐·档口8","dish":"水果披萨","kcal":"641","amount":"¥4.5"},{"time":"11-27 11:51","meal":"午餐","window_id":"一层午餐·炸食一号","dish":"骨肉相连","kcal":"309","amount":"¥10.1"},{"time":"11-27 11:51","meal":"午餐","window_id":"一层午餐·档口4","dish":"耗油牛肉","kcal":"191","amount":"¥8.5"},{"time":"11-27 11:55","meal":"午餐","window_id":"一层午餐·档口7","dish":"肉炒菜花","kcal":"236","amount":"¥10.1"},{"time":"11-27 12:16","meal":"午餐","window_id":"一层午餐·档口1","dish":"米饭大","kcal":"232","amount":"¥1.5"},{"time":"11-27 17:14","meal":"晚餐","window_id":"一层晚餐·档口5","dish":"玉米排骨","kcal":"401","amount":"¥9.0"},{"time":"11-27 17:19","meal":"晚餐","window_id":"一层晚餐·档口8","dish":"猪肉芥菜馄饨","kcal":"438","amount":"¥4.7"},{"time":"11-27 18:09","meal":"晚餐","window_id":"一层晚餐·档口4","dish":"米饭小","kcal":"116","amount":"¥1.0"}],"pushes":[{"day":"11/27","channel":"家长微信·周报","status":"待推送"}],"days_with_data":5,"intake_avg":{"kcal":2408.0,"protein":116.1,"fat":115.8,"carb":229.8,"fiber":5.9,"va":244.9,"vc":18.9,"ca":240.5,"fe":25.9,"zn":15.3},"gaps":[{"dim":"维生素C","amount":81.1,"unit":"mg","relative":0.8107},{"dim":"膳食纤维","amount":19.1,"unit":"g","relative":0.7648},{"dim":"钙","amount":759.5,"unit":"mg","relative":0.7595}],"rank":5},{"label":"高二(3)班 · 陈子豪","id":"S003","name":"陈子豪","class_name":"高二(3)班","card_no":"S2023003","week":"2026-W48","grade":"高二","sex":"男","score":63.3,"grade_letter":"C","kpis":[{"icon":"nutrition","label":"日均热量","value":"1936","unit":"kcal","tone":"warn","delta":"推荐 2500 kcal","source":"点餐记录"},{"icon":"shield","label":"蛋白质达标率","value":"98%","unit":"","tone":"ok","delta":"目标 75 g/日","source":"点餐记录"},{"icon":"wallet","label":"本周餐费","value":"¥169","unit":"","tone":"ok","delta":"共 32 笔","source":"一卡通"},{"icon":"target","label":"综合营养得分","value":"63","unit":"分","tone":"warn","delta":"C·待改善","source":"六维加权"}],"radar":{"axes":["能量","蛋白质","脂肪","碳水化合物","膳食纤维","维生素矿物质"],"actual":[74.9,100.0,63.8,86.5,24.9,63.3],"standard":[100,100,100,100,100,100]},"advice":[{"name":"维生素A","score":18.2,"tip":"选胡萝卜、菠菜、南瓜这类深色菜，一周三次"},{"name":"钙","score":21.7,"tip":"每天一杯奶或一块豆制品，钙是最容易漏的一项"}],"trend":{"categories":["11/23","11/24","11/25","11/26","11/27"],"kcal":[2719,1227,2328,2328,1078],"protein":[120.5,49.8,105.0,55.7,36.2]},"meals":[{"name":"早餐","value":18.2,"tone":"ok"},{"name":"午餐","value":52.1,"tone":"accent"},{"name":"晚餐","value":29.7,"tone":"ok"}],"records":[{"time":"11-26 11:50","meal":"午餐","window_id":"一层午餐·炸食一号","dish":"骨肉相连","kcal":"309","amount":"¥10.1"},{"time":"11-26 12:29","meal":"午餐","window_id":"一层午餐·档口10","dish":"炒方便面、咖哩炒饭","kcal":"610","amount":"¥8.3"},{"time":"11-26 17:44","meal":"晚餐","window_id":"一层晚餐·档口12","dish":"香蕉、苹果","kcal":"221","amount":"¥4.2"},{"time":"11-26 17:58","meal":"晚餐","window_id":"一层晚餐·档口2","dish":"拉面","kcal":"242","amount":"¥3.3"},{"time":"11-26 18:09","meal":"晚餐","window_id":"一层晚餐·档口4","dish":"米饭大","kcal":"232","amount":"¥1.5"},{"time":"11-27 07:10","meal":"早餐","window_id":"一层早餐·档口6","dish":"小笼包","kcal":"464","amount":"¥6.0"},{"time":"11-27 07:13","meal":"早餐","window_id":"一层早餐·档口7","dish":"咸菜","kcal":"27","amount":"¥4.0"},{"time":"11-27 11:45","meal":"午餐","window_id":"二层午餐·档口7","dish":"炸薯条","kcal":"212","amount":"¥4.0"},{"time":"11-27 11:49","meal":"午餐","window_id":"二层午餐·档口16","dish":"蒜蓉快菜","kcal":"124","amount":"¥4.0"},{"time":"11-27 12:07","meal":"午餐","window_id":"二层午餐·档口6","dish":"炒烤鸭丁","kcal":"251","amount":"¥3.3"}],"pushes":[{"day":"11/27","channel":"家长微信·周报","status":"待推送"}],"days_with_data":5,"intake_avg":{"kcal":1936.0,"protein":73.4,"fat":84.0,"carb":225.7,"fiber":6.7,"va":148.9,"vc":41.7,"ca":216.5,"fe":20.6,"zn":10.6},"gaps":[{"dim":"维生素A","amount":671.1,"unit":"μgRAE","relative":0.8185},{"dim":"钙","amount":783.5,"unit":"mg","relative":0.7835},{"dim":"膳食纤维","amount":23.3,"unit":"g","relative":0.776}],"rank":6},{"label":"高一(2)班 · 吴偲玥","id":"S007","name":"吴偲玥","class_name":"高一(2)班","card_no":"S2023007","week":"2026-W48","grade":"高一","sex":"女","score":63.3,"grade_letter":"C","kpis":[{"icon":"nutrition","label":"日均热量","value":"1967","unit":"kcal","tone":"ok","delta":"推荐 2000 kcal","source":"点餐记录"},{"icon":"shield","label":"蛋白质达标率","value":"127%","unit":"","tone":"ok","delta":"目标 60 g/日","source":"点餐记录"},{"icon":"wallet","label":"本周餐费","value":"¥153","unit":"","tone":"ok","delta":"共 31 笔","source":"一卡通"},{"icon":"target","label":"综合营养得分","value":"63","unit":"分","tone":"warn","delta":"C·待改善","source":"六维加权"}],"radar":{"axes":["能量","蛋白质","脂肪","碳水化合物","膳食纤维","维生素矿物质"],"actual":[100.0,100.0,22.2,42.1,18.9,61.5],"standard":[100,100,100,100,100,100]},"advice":[{"name":"膳食纤维","score":17.0,"tip":"每天一份深色蔬菜 + 一份水果，别只吃精米白面"},{"name":"钙","score":19.5,"tip":"每天一杯奶或一块豆制品，钙是最容易漏的一项"}],"trend":{"categories":["11/23","11/24","11/25","11/26","11/27"],"kcal":[2778,1731,2032,1865,1431],"protein":[126.3,40.8,115.5,55.2,44.4]},"meals":[{"name":"早餐","value":7.9,"tone":"ok"},{"name":"午餐","value":56.8,"tone":"accent"},{"name":"晚餐","value":35.2,"tone":"ok"}],"records":[{"time":"11-26 11:50","meal":"午餐","window_id":"一层午餐·档口5","dish":"宫保鸡丁盖饭","kcal":"428","amount":"¥4.0"},{"time":"11-26 12:04","meal":"午餐","window_id":"一层午餐·档口9","dish":"麻辣烫","kcal":"453","amount":"¥3.5"},{"time":"11-26 12:09","meal":"午餐","window_id":"一层午餐·档口6","dish":"鱼香肉丝","kcal":"340","amount":"¥7.9"},{"time":"11-26 12:37","meal":"午餐","window_id":"一层午餐·档口1","dish":"米饭小","kcal":"116","amount":"¥1.0"},{"time":"11-26 17:56","meal":"晚餐","window_id":"一层晚餐·档口2","dish":"拉面","kcal":"242","amount":"¥3.3"},{"time":"11-26 18:07","meal":"晚餐","window_id":"一层晚餐·档口11","dish":"夜宵小炒","kcal":"286","amount":"¥10.1"},{"time":"11-27 07:39","meal":"早餐","window_id":"一层早餐·档口8","dish":"蛋糕","kcal":"284","amount":"¥2.2"},{"time":"11-27 07:49","meal":"早餐","window_id":"一层早餐·档口4","dish":"鸡蛋烧饼","kcal":"282","amount":"¥2.0"},{"time":"11-27 17:11","meal":"晚餐","window_id":"一层晚餐·档口4","dish":"米饭大","kcal":"464","amount":"¥3.0"},{"time":"11-27 17:44","meal":"晚餐","window_id":"一层晚餐·档口7","dish":"玉米排骨","kcal":"401","amount":"¥9.0"}],"pushes":[{"day":"11/27","channel":"家长微信·周报","status":"待推送"}],"days_with_data":5,"intake_avg":{"kcal":1967.4,"protein":76.4,"fat":108.1,"carb":174.7,"fiber":4.3,"va":278.7,"vc":27.5,"ca":194.8,"fe":21.1,"zn":9.5},"gaps":[{"dim":"膳食纤维","amount":20.7,"unit":"g","relative":0.8296},{"dim":"钙","amount":805.2,"unit":"mg","relative":0.8052},{"dim":"维生素C","amount":72.5,"unit":"mg","relative":0.7246}],"rank":7},{"label":"高二(1)班 · 何若溪","id":"S012","name":"何若溪","class_name":"高二(1)班","card_no":"S2023012","week":"2026-W48","grade":"高二","sex":"女","score":63.0,"grade_letter":"C","kpis":[{"icon":"nutrition","label":"日均热量","value":"2449","unit":"kcal","tone":"warn","delta":"推荐 2000 kcal","source":"点餐记录"},{"icon":"shield","label":"蛋白质达标率","value":"150%","unit":"","tone":"ok","delta":"目标 60 g/日","source":"点餐记录"},{"icon":"wallet","label":"本周餐费","value":"¥239","unit":"","tone":"ok","delta":"共 35 笔","source":"一卡通"},{"icon":"target","label":"综合营养得分","value":"63","unit":"分","tone":"warn","delta":"C·待改善","source":"六维加权"}],"radar":{"axes":["能量","蛋白质","脂肪","碳水化合物","膳食纤维","维生素矿物质"],"actual":[75.1,100.0,38.8,50.8,23.3,82.2],"standard":[100,100,100,100,100,100]},"advice":[{"name":"膳食纤维","score":21.0,"tip":"每天一份深色蔬菜 + 一份水果，别只吃精米白面"},{"name":"钙","score":22.3,"tip":"每天一杯奶或一块豆制品，钙是最容易漏的一项"}],"trend":{"categories":["11/23","11/24","11/25","11/26","11/27"],"kcal":[2531,2345,1533,2809,3029],"protein":[139.1,73.4,88.8,154.0,84.8]},"meals":[{"name":"早餐","value":16.4,"tone":"ok"},{"name":"午餐","value":44.4,"tone":"accent"},{"name":"晚餐","value":39.2,"tone":"ok"}],"records":[{"time":"11-26 18:16","meal":"晚餐","window_id":"一层晚餐·档口4","dish":"米饭大","kcal":"232","amount":"¥1.5"},{"time":"11-27 07:35","meal":"早餐","window_id":"一层早餐·档口1","dish":"馄饨","kcal":"431","amount":"¥7.0"},{"time":"11-27 07:40","meal":"早餐","window_id":"一层早餐·档口2","dish":"黑米粥","kcal":"119","amount":"¥3.3"},{"time":"11-27 11:46","meal":"午餐","window_id":"一层午餐·档口9","dish":"麻辣烫","kcal":"453","amount":"¥3.5"},{"time":"11-27 11:47","meal":"午餐","window_id":"一层午餐·档口10","dish":"火腿炒饭","kcal":"438","amount":"¥3.5"},{"time":"11-27 12:01","meal":"午餐","window_id":"一层午餐·面食一号","dish":"牛肉拉面小、牛肉拉面大","kcal":"596","amount":"¥7.5"},{"time":"11-27 12:23","meal":"午餐","window_id":"一层午餐·档口1","dish":"米饭大","kcal":"232","amount":"¥1.5"},{"time":"11-27 17:29","meal":"晚餐","window_id":"一层晚餐·档口11","dish":"夜宵小炒","kcal":"286","amount":"¥10.1"},{"time":"11-27 17:48","meal":"晚餐","window_id":"一层晚餐·档口2","dish":"拉面","kcal":"242","amount":"¥3.3"},{"time":"11-27 18:12","meal":"晚餐","window_id":"一层晚餐·档口4","dish":"米饭大","kcal":"232","amount":"¥1.5"}],"pushes":[{"day":"11/27","channel":"家长微信·周报","status":"待推送"}],"days_with_data":5,"intake_avg":{"kcal":2449.4,"protein":108.0,"fat":123.3,"carb":230.9,"fiber":5.2,"va":168.0,"vc":45.2,"ca":223.3,"fe":28.1,"zn":16.3},"gaps":[{"dim":"膳食纤维","amount":19.8,"unit":"g","relative":0.7904},{"dim":"钙","amount":776.7,"unit":"mg","relative":0.7767},{"dim":"维生素A","amount":532.0,"unit":"μgRAE","relative":0.76}],"rank":8},{"label":"高三(1)班 · 冯启航","id":"S009","name":"冯启航","class_name":"高三(1)班","card_no":"S2023009","week":"2026-W48","grade":"高三","sex":"男","score":61.8,"grade_letter":"C","kpis":[{"icon":"nutrition","label":"日均热量","value":"1666","unit":"kcal","tone":"bad","delta":"推荐 2500 kcal","source":"点餐记录"},{"icon":"shield","label":"蛋白质达标率","value":"69%","unit":"","tone":"warn","delta":"目标 75 g/日","source":"点餐记录"},{"icon":"wallet","label":"本周餐费","value":"¥111","unit":"","tone":"ok","delta":"共 29 笔","source":"一卡通"},{"icon":"target","label":"综合营养得分","value":"62","unit":"分","tone":"warn","delta":"C·待改善","source":"六维加权"}],"radar":{"axes":["能量","蛋白质","脂肪","碳水化合物","膳食纤维","维生素矿物质"],"actual":[53.3,76.7,73.0,100.0,25.0,54.4],"standard":[100,100,100,100,100,100]},"advice":[{"name":"维生素A","score":9.9,"tip":"选胡萝卜、菠菜、南瓜这类深色菜，一周三次"},{"name":"膳食纤维","score":22.5,"tip":"每天一份深色蔬菜 + 一份水果，别只吃精米白面"}],"trend":{"categories":["11/23","11/24","11/25","11/26","11/27"],"kcal":[1438,1826,2176,1091,1798],"protein":[35.8,55.8,70.6,46.1,50.4]},"meals":[{"name":"早餐","value":14.2,"tone":"ok"},{"name":"午餐","value":58.1,"tone":"accent"},{"name":"晚餐","value":27.7,"tone":"ok"}],"records":[{"time":"11-26 07:07","meal":"早餐","window_id":"一层早餐·档口4","dish":"馅饼、鸡蛋烧饼","kcal":"519","amount":"¥4.0"},{"time":"11-26 11:49","meal":"午餐","window_id":"二层午餐·档口10","dish":"香酥鸡腿肉套餐","kcal":"377","amount":"¥3.3"},{"time":"11-26 11:56","meal":"午餐","window_id":"二层午餐·档口5","dish":"醋烹豆芽","kcal":"67","amount":"¥4.5"},{"time":"11-26 11:57","meal":"午餐","window_id":"二层午餐·档口6","dish":"土豆焗什锦","kcal":"128","amount":"¥3.3"},{"time":"11-27 07:11","meal":"早餐","window_id":"一层早餐·档口7","dish":"炝炒绿豆芽、素炒圆白菜","kcal":"176","amount":"¥8.0"},{"time":"11-27 12:03","meal":"午餐","window_id":"一层午餐·炸食一号","dish":"多多鸡块","kcal":"298","amount":"¥3.8"},{"time":"11-27 12:04","meal":"午餐","window_id":"一层午餐·档口1","dish":"米饭小","kcal":"232","amount":"¥2.0"},{"time":"11-27 12:29","meal":"午餐","window_id":"一层午餐·档口10","dish":"咖哩炒饭","kcal":"374","amount":"¥4.5"},{"time":"11-27 17:30","meal":"晚餐","window_id":"一层晚餐·档口12","dish":"苹果","kcal":"81","amount":"¥2.0"},{"time":"11-27 17:41","meal":"晚餐","window_id":"一层晚餐·档口8","dish":"荠菜水饺","kcal":"637","amount":"¥4.2"}],"pushes":[{"day":"11/27","channel":"家长微信·周报","status":"待推送"}],"days_with_data":5,"intake_avg":{"kcal":1665.8,"protein":51.7,"fat":68.0,"carb":216.3,"fiber":6.7,"va":81.1,"vc":57.7,"ca":234.2,"fe":16.0,"zn":7.4},"gaps":[{"dim":"维生素A","amount":738.9,"unit":"μgRAE","relative":0.9011},{"dim":"膳食纤维","amount":23.3,"unit":"g","relative":0.7753},{"dim":"钙","amount":765.8,"unit":"mg","relative":0.7658}],"rank":9},{"label":"高一(1)班 · 赵雨欣","id":"S004","name":"赵雨欣","class_name":"高一(1)班","card_no":"S2023004","week":"2026-W48","grade":"高一","sex":"女","score":61.4,"grade_letter":"C","kpis":[{"icon":"nutrition","label":"日均热量","value":"2425","unit":"kcal","tone":"warn","delta":"推荐 2000 kcal","source":"点餐记录"},{"icon":"shield","label":"蛋白质达标率","value":"150%","unit":"","tone":"ok","delta":"目标 60 g/日","source":"点餐记录"},{"icon":"wallet","label":"本周餐费","value":"¥214","unit":"","tone":"ok","delta":"共 36 笔","source":"一卡通"},{"icon":"target","label":"综合营养得分","value":"61","unit":"分","tone":"warn","delta":"C·待改善","source":"六维加权"}],"radar":{"axes":["能量","蛋白质","脂肪","碳水化合物","膳食纤维","维生素矿物质"],"actual":[77.5,100.0,46.0,52.6,19.7,72.1],"standard":[100,100,100,100,100,100]},"advice":[{"name":"维生素C","score":17.0,"tip":"加点青椒、菜花，或饭后一个水果"},{"name":"膳食纤维","score":17.8,"tip":"每天一份深色蔬菜 + 一份水果，别只吃精米白面"}],"trend":{"categories":["11/23","11/24","11/25","11/26","11/27"],"kcal":[3126,1289,2941,2615,2155],"protein":[147.1,48.2,116.8,128.0,120.5]},"meals":[{"name":"早餐","value":18.4,"tone":"ok"},{"name":"午餐","value":44.0,"tone":"accent"},{"name":"晚餐","value":37.6,"tone":"ok"}],"records":[{"time":"11-26 17:26","meal":"晚餐","window_id":"一层晚餐·档口3","dish":"刀削面","kcal":"245","amount":"¥4.0"},{"time":"11-26 17:44","meal":"晚餐","window_id":"一层晚餐·档口6","dish":"肉片炒葱头","kcal":"236","amount":"¥9.0"},{"time":"11-26 18:20","meal":"晚餐","window_id":"一层晚餐·档口4","dish":"米饭小","kcal":"232","amount":"¥2.0"},{"time":"11-27 11:43","meal":"午餐","window_id":"一层午餐·档口4","dish":"小炖肉、耗油牛肉","kcal":"390","amount":"¥15.9"},{"time":"11-27 12:01","meal":"午餐","window_id":"一层午餐·档口6","dish":"茄香虾球","kcal":"185","amount":"¥10.6"},{"time":"11-27 12:20","meal":"午餐","window_id":"一层午餐·炸食一号","dish":"炸翅根","kcal":"296","amount":"¥3.8"},{"time":"11-27 12:31","meal":"午餐","window_id":"一层午餐·档口1","dish":"米饭小","kcal":"116","amount":"¥1.0"},{"time":"11-27 17:23","meal":"晚餐","window_id":"一层晚餐·档口2","dish":"拉面","kcal":"242","amount":"¥3.3"},{"time":"11-27 17:33","meal":"晚餐","window_id":"一层晚餐·档口10","dish":"鸡腿米线、番茄牛肉米线","kcal":"640","amount":"¥8.7"},{"time":"11-27 17:52","meal":"晚餐","window_id":"一层晚餐·档口11","dish":"夜宵小炒","kcal":"286","amount":"¥10.1"}],"pushes":[{"day":"11/27","channel":"家长微信·周报","status":"待推送"}],"days_with_data":5,"intake_avg":{"kcal":2425.2,"protein":112.1,"fat":117.2,"carb":231.2,"fiber":4.4,"va":127.8,"vc":17.0,"ca":254.1,"fe":26.7,"zn":15.2},"gaps":[{"dim":"维生素C","amount":83.0,"unit":"mg","relative":0.8303},{"dim":"膳食纤维","amount":20.6,"unit":"g","relative":0.8224},{"dim":"维生素A","amount":572.2,"unit":"μgRAE","relative":0.8175}],"rank":10},{"label":"高三(2)班 · 林嘉树","id":"S011","name":"林嘉树","class_name":"高三(2)班","card_no":"S2023011","week":"2026-W48","grade":"高三","sex":"男","score":45.5,"grade_letter":"D","kpis":[{"icon":"nutrition","label":"日均热量","value":"1188","unit":"kcal","tone":"bad","delta":"推荐 2500 kcal","source":"点餐记录"},{"icon":"shield","label":"蛋白质达标率","value":"73%","unit":"","tone":"warn","delta":"目标 75 g/日","source":"点餐记录"},{"icon":"wallet","label":"本周餐费","value":"¥107","unit":"","tone":"ok","delta":"共 21 笔","source":"一卡通"},{"icon":"target","label":"综合营养得分","value":"46","unit":"分","tone":"bad","delta":"D·需干预","source":"六维加权"}],"radar":{"axes":["能量","蛋白质","脂肪","碳水化合物","膳食纤维","维生素矿物质"],"actual":[15.0,81.5,50.2,58.7,9.5,42.2],"standard":[100,100,100,100,100,100]},"advice":[{"name":"膳食纤维","score":8.5,"tip":"每天一份深色蔬菜 + 一份水果，别只吃精米白面"},{"name":"维生素C","score":12.4,"tip":"加点青椒、菜花，或饭后一个水果"}],"trend":{"categories":["11/23","11/24","11/25","11/26","11/27"],"kcal":[1807,1231,986,669,1245],"protein":[75.0,70.0,24.9,50.8,54.5]},"meals":[{"name":"早餐","value":13.2,"tone":"ok"},{"name":"午餐","value":54.1,"tone":"accent"},{"name":"晚餐","value":32.7,"tone":"ok"}],"records":[{"time":"11-25 17:14","meal":"晚餐","window_id":"一层晚餐·档口2","dish":"拉面","kcal":"242","amount":"¥3.3"},{"time":"11-25 17:45","meal":"晚餐","window_id":"一层晚餐·档口4","dish":"米饭小","kcal":"232","amount":"¥2.0"},{"time":"11-26 07:32","meal":"早餐","window_id":"一层早餐·档口4","dish":"馅饼","kcal":"237","amount":"¥2.0"},{"time":"11-26 11:41","meal":"午餐","window_id":"三层午餐·档口1","dish":"椒盐虾","kcal":"185","amount":"¥8.5"},{"time":"11-26 12:13","meal":"午餐","window_id":"三层午餐·档口2","dish":"红烧肉豆皮节","kcal":"247","amount":"¥9.5"},{"time":"11-27 11:49","meal":"午餐","window_id":"三层午餐·档口7","dish":"木须肉","kcal":"265","amount":"¥7.4"},{"time":"11-27 12:10","meal":"午餐","window_id":"三层午餐·档口2","dish":"鸡蛋西红柿、蒜茸菜心","kcal":"218","amount":"¥6.5"},{"time":"11-27 17:14","meal":"晚餐","window_id":"一层晚餐·档口5","dish":"玉米排骨","kcal":"401","amount":"¥9.0"},{"time":"11-27 17:52","meal":"晚餐","window_id":"一层晚餐·档口3","dish":"刀削面","kcal":"245","amount":"¥4.0"},{"time":"11-27 17:58","meal":"晚餐","window_id":"一层晚餐·档口4","dish":"米饭小","kcal":"116","amount":"¥1.0"}],"pushes":[{"day":"11/27","channel":"家长微信·周报","status":"待推送"},{"day":"11/27","channel":"企业微信·学生端","status":"已读"}],"days_with_data":5,"intake_avg":{"kcal":1187.6,"protein":55.0,"fat":56.0,"carb":117.8,"fiber":2.6,"va":161.1,"vc":12.4,"ca":157.1,"fe":13.0,"zn":8.7},"gaps":[{"dim":"膳食纤维","amount":27.4,"unit":"g","relative":0.9147},{"dim":"维生素C","amount":87.6,"unit":"mg","relative":0.8764},{"dim":"钙","amount":842.9,"unit":"mg","relative":0.8429}],"rank":11},{"label":"高一(1)班 · 孙浩然","id":"S005","name":"孙浩然","class_name":"高一(1)班","card_no":"S2023005","week":"2026-W48","grade":"高一","sex":"男","score":40.7,"grade_letter":"D","kpis":[{"icon":"nutrition","label":"日均热量","value":"988","unit":"kcal","tone":"bad","delta":"推荐 2500 kcal","source":"点餐记录"},{"icon":"shield","label":"蛋白质达标率","value":"47%","unit":"","tone":"warn","delta":"目标 75 g/日","source":"点餐记录"},{"icon":"wallet","label":"本周餐费","value":"¥69","unit":"","tone":"ok","delta":"共 17 笔","source":"一卡通"},{"icon":"target","label":"综合营养得分","value":"41","unit":"分","tone":"bad","delta":"D·需干预","source":"六维加权"}],"radar":{"axes":["能量","蛋白质","脂肪","碳水化合物","膳食纤维","维生素矿物质"],"actual":[0.0,52.3,100.0,100.0,8.4,26.0],"standard":[100,100,100,100,100,100]},"advice":[{"name":"维生素C","score":2.4,"tip":"加点青椒、菜花，或饭后一个水果"},{"name":"维生素A","score":3.1,"tip":"选胡萝卜、菠菜、南瓜这类深色菜，一周三次"}],"trend":{"categories":["11/23","11/24","11/25","11/26","11/27"],"kcal":[1329,515,1183,675,1240],"protein":[49.7,30.8,28.9,33.1,34.1]},"meals":[{"name":"早餐","value":20.9,"tone":"ok"},{"name":"午餐","value":52.8,"tone":"accent"},{"name":"晚餐","value":26.3,"tone":"ok"}],"records":[{"time":"11-25 17:11","meal":"晚餐","window_id":"一层晚餐·档口2","dish":"拉面","kcal":"242","amount":"¥3.3"},{"time":"11-25 17:37","meal":"晚餐","window_id":"一层晚餐·档口3","dish":"刀削面","kcal":"245","amount":"¥4.0"},{"time":"11-25 18:13","meal":"晚餐","window_id":"一层晚餐·档口4","dish":"米饭大","kcal":"232","amount":"¥1.5"},{"time":"11-26 07:26","meal":"早餐","window_id":"一层早餐·档口4","dish":"鸡蛋烧饼","kcal":"282","amount":"¥2.0"},{"time":"11-26 11:48","meal":"午餐","window_id":"一层午餐·档口6","dish":"西红柿炖牛肉","kcal":"161","amount":"¥9.5"},{"time":"11-26 11:50","meal":"午餐","window_id":"一层午餐·档口1","dish":"米饭大","kcal":"232","amount":"¥1.5"},{"time":"11-27 07:49","meal":"早餐","window_id":"一层早餐·档口4","dish":"芹菜火腿饼","kcal":"289","amount":"¥2.7"},{"time":"11-27 11:58","meal":"午餐","window_id":"一层午餐·档口3","dish":"薯香梅花丁","kcal":"255","amount":"¥3.3"},{"time":"11-27 12:31","meal":"午餐","window_id":"一层午餐·档口1","dish":"米饭小","kcal":"116","amount":"¥1.0"},{"time":"11-27 18:13","meal":"晚餐","window_id":"一层晚餐·档口4","dish":"米饭小、米饭大","kcal":"580","amount":"¥4.0"}],"pushes":[{"day":"11/27","channel":"家长微信·周报","status":"待推送"},{"day":"11/27","channel":"企业微信·学生端","status":"已读"}],"days_with_data":5,"intake_avg":{"kcal":988.4,"protein":35.3,"fat":30.2,"carb":145.6,"fiber":2.3,"va":25.4,"vc":2.4,"ca":64.0,"fe":10.6,"zn":5.7},"gaps":[{"dim":"维生素C","amount":97.6,"unit":"mg","relative":0.9757},{"dim":"维生素A","amount":794.6,"unit":"μgRAE","relative":0.969},{"dim":"钙","amount":936.0,"unit":"mg","relative":0.936}],"rank":12}]},"recommend":{"generated_at":"2026-11-26 19:16","day":"2026-11-27","meal":"午餐","now":"11:50","contract":"student/gap{维度,差额}/target{窗口,菜品}/wait_min/reason[]","students":[{"student":{"id":"S001","name":"王小明","class_name":"高二(3)班","card_no":"S2023001"},"gap":{"dim":"维生素A","amount":691.5,"unit":"μgRAE"},"target":{"window_id":"1F-L-06","window_name":"档口4","floor":"一层","dish":"清炒西蓝花"},"wait_min":1.9,"reason":["王小明本周的维生素A只达到目标的 16%（缺 691.5μgRAE），是最该补的一项","推荐 一层 档口4 的清炒西蓝花：每份含 1270μgRAE，这一顿就能把缺口补足","现在 11:50，这里排队约 6 人，预计 2 分钟（通畅）","对比最慢的 三层 档口6（10 分钟），这一趟少等 8 分钟","这道菜你近三天没吃过，换个口味正好"],"score":0.902},{"student":{"id":"S006","name":"周思远","class_name":"高一(2)班","card_no":"S2023006"},"gap":{"dim":"膳食纤维","amount":25.7,"unit":"g"},"target":{"window_id":"1F-L-10","window_name":"档口8","floor":"一层","dish":"水饺"},"wait_min":3.3,"reason":["周思远本周的膳食纤维只达到目标的 14%（缺 25.7g），是最该补的一项","推荐 一层 档口8 的水饺：每份含 2.9g，能补上缺口的 11%","现在 11:50，这里排队约 8 人，预计 3 分钟（一般）","对比最慢的 三层 档口6（10 分钟），这一趟少等 7 分钟","这道菜你近三天没吃过，换个口味正好"],"score":0.879},{"student":{"id":"S010","name":"许安琪","class_name":"高三(2)班","card_no":"S2023010"},"gap":{"dim":"维生素A","amount":607.9,"unit":"μgRAE"},"target":{"window_id":"1F-L-06","window_name":"档口4","floor":"一层","dish":"清炒西蓝花"},"wait_min":1.9,"reason":["许安琪本周的维生素A只达到目标的 13%（缺 607.9μgRAE），是最该补的一项","推荐 一层 档口4 的清炒西蓝花：每份含 1270μgRAE，这一顿就能把缺口补足","现在 11:50，这里排队约 6 人，预计 2 分钟（通畅）","对比最慢的 三层 档口6（10 分钟），这一趟少等 8 分钟","这道菜你近三天没吃过，换个口味正好"],"score":0.9},{"student":{"id":"S008","name":"郑一诺","class_name":"高三(1)班","card_no":"S2023008"},"gap":{"dim":"维生素C","amount":85.0,"unit":"mg"},"target":{"window_id":"1F-L-06","window_name":"档口4","floor":"一层","dish":"清炒西蓝花"},"wait_min":1.9,"reason":["郑一诺本周的维生素C只达到目标的 15%（缺 85.0mg），是最该补的一项","推荐 一层 档口4 的清炒西蓝花：每份含 54mg，能补上缺口的 63%","现在 11:50，这里排队约 6 人，预计 2 分钟（通畅）","对比最慢的 三层 档口6（10 分钟），这一趟少等 8 分钟","这道菜你近三天没吃过，换个口味正好"],"score":0.822},{"student":{"id":"S002","name":"李佳怡","class_name":"高二(3)班","card_no":"S2023002"},"gap":{"dim":"维生素C","amount":81.1,"unit":"mg"},"target":{"window_id":"1F-L-06","window_name":"档口4","floor":"一层","dish":"清炒西蓝花"},"wait_min":1.9,"reason":["李佳怡本周的维生素C只达到目标的 19%（缺 81.1mg），是最该补的一项","推荐 一层 档口4 的清炒西蓝花：每份含 54mg，能补上缺口的 66%","现在 11:50，这里排队约 6 人，预计 2 分钟（通畅）","对比最慢的 三层 档口6（10 分钟），这一趟少等 8 分钟","这道菜你近三天没吃过，换个口味正好"],"score":0.804},{"student":{"id":"S003","name":"陈子豪","class_name":"高二(3)班","card_no":"S2023003"},"gap":{"dim":"维生素A","amount":671.1,"unit":"μgRAE"},"target":{"window_id":"2F-L-06","window_name":"档口8","floor":"二层","dish":"清炒西兰花"},"wait_min":2.3,"reason":["陈子豪本周的维生素A只达到目标的 18%（缺 671.1μgRAE），是最该补的一项","推荐 二层 档口8 的清炒西兰花：每份含 1270μgRAE，这一顿就能把缺口补足","现在 11:50，这里排队约 13 人，预计 2 分钟（通畅）","对比最慢的 三层 档口6（10 分钟），这一趟少等 8 分钟","这道菜你近三天没吃过，换个口味正好"],"score":0.891},{"student":{"id":"S007","name":"吴偲玥","class_name":"高一(2)班","card_no":"S2023007"},"gap":{"dim":"膳食纤维","amount":20.7,"unit":"g"},"target":{"window_id":"1F-L-10","window_name":"档口8","floor":"一层","dish":"水饺"},"wait_min":3.3,"reason":["吴偲玥本周的膳食纤维只达到目标的 17%（缺 20.7g），是最该补的一项","推荐 一层 档口8 的水饺：每份含 2.9g，能补上缺口的 14%","现在 11:50，这里排队约 8 人，预计 3 分钟（一般）","对比最慢的 三层 档口6（10 分钟），这一趟少等 7 分钟","这道菜你近三天没吃过，换个口味正好"],"score":0.866},{"student":{"id":"S012","name":"何若溪","class_name":"高二(1)班","card_no":"S2023012"},"gap":{"dim":"膳食纤维","amount":19.8,"unit":"g"},"target":{"window_id":"1F-L-10","window_name":"档口8","floor":"一层","dish":"水饺"},"wait_min":3.3,"reason":["何若溪本周的膳食纤维只达到目标的 21%（缺 19.8g），是最该补的一项","推荐 一层 档口8 的水饺：每份含 2.9g，能补上缺口的 15%","现在 11:50，这里排队约 8 人，预计 3 分钟（一般）","对比最慢的 三层 档口6（10 分钟），这一趟少等 7 分钟","这道菜你近三天没吃过，换个口味正好"],"score":0.892},{"student":{"id":"S009","name":"冯启航","class_name":"高三(1)班","card_no":"S2023009"},"gap":{"dim":"维生素A","amount":738.9,"unit":"μgRAE"},"target":{"window_id":"1F-L-06","window_name":"档口4","floor":"一层","dish":"清炒西蓝花"},"wait_min":1.9,"reason":["冯启航本周的维生素A只达到目标的 10%（缺 738.9μgRAE），是最该补的一项","推荐 一层 档口4 的清炒西蓝花：每份含 1270μgRAE，这一顿就能把缺口补足","现在 11:50，这里排队约 6 人，预计 2 分钟（通畅）","对比最慢的 三层 档口6（10 分钟），这一趟少等 8 分钟","这道菜你近三天没吃过，换个口味正好"],"score":0.9},{"student":{"id":"S004","name":"赵雨欣","class_name":"高一(1)班","card_no":"S2023004"},"gap":{"dim":"维生素C","amount":83.0,"unit":"mg"},"target":{"window_id":"2F-L-06","window_name":"档口8","floor":"二层","dish":"清炒西兰花"},"wait_min":2.3,"reason":["赵雨欣本周的维生素C只达到目标的 17%（缺 83.0mg），是最该补的一项","推荐 二层 档口8 的清炒西兰花：每份含 54mg，能补上缺口的 65%","现在 11:50，这里排队约 13 人，预计 2 分钟（通畅）","对比最慢的 三层 档口6（10 分钟），这一趟少等 8 分钟","这道菜你近三天没吃过，换个口味正好"],"score":0.836},{"student":{"id":"S011","name":"林嘉树","class_name":"高三(2)班","card_no":"S2023011"},"gap":{"dim":"膳食纤维","amount":27.4,"unit":"g"},"target":{"window_id":"2F-L-05","window_name":"档口7","floor":"二层","dish":"芝士焗玉米"},"wait_min":0.9,"reason":["林嘉树本周的膳食纤维只达到目标的 9%（缺 27.4g），是最该补的一项","推荐 二层 档口7 的芝士焗玉米：每份含 2.8g，能补上缺口的 10%","现在 11:50，这里排队约 7 人，预计 1 分钟（通畅）","对比最慢的 三层 档口6（10 分钟），这一趟少等 10 分钟","这道菜你近三天没吃过，换个口味正好"],"score":0.871},{"student":{"id":"S005","name":"孙浩然","class_name":"高一(1)班","card_no":"S2023005"},"gap":{"dim":"维生素C","amount":97.6,"unit":"mg"},"target":{"window_id":"1F-L-04","window_name":"档口2","floor":"一层","dish":"清炒油菜"},"wait_min":3.7,"reason":["孙浩然本周的维生素C只达到目标的 2%（缺 97.6mg），是最该补的一项","推荐 一层 档口2 的清炒油菜：每份含 39mg，能补上缺口的 40%","现在 11:50，这里排队约 7 人，预计 4 分钟（一般）","对比最慢的 三层 档口6（10 分钟），这一趟少等 7 分钟","这道菜你近三天没吃过，换个口味正好"],"score":0.778}]},"dishes":[{"d":"小笼包","c":"面点","g":200.0,"k":464.0,"p":18.6,"f":11.9,"ch":72.7,"fb":1.9,"n":15.0,"w":1.0,"s":"食谱计算法·高"},{"d":"米饭大","c":"主食/饭面","g":200.0,"k":232.0,"p":5.2,"f":0.6,"ch":51.8,"fb":0.6,"n":15.0,"w":3.0,"s":"食谱计算法·高"},{"d":"毛血旺","c":"荤菜","g":150.0,"k":317.0,"p":15.4,"f":23.8,"ch":10.8,"fb":0.5,"n":15.0,"w":3.0,"s":"食谱计算法·高"},{"d":"牛肉面","c":"主食/饭面","g":200.0,"k":251.0,"p":12.1,"f":9.6,"ch":29.5,"fb":0.5,"n":15.0,"w":3.0,"s":"食谱计算法·高"},{"d":"鸡腿面","c":"主食/饭面","g":200.0,"k":317.0,"p":11.4,"f":17.1,"ch":29.7,"fb":0.5,"n":15.0,"w":3.0,"s":"食谱计算法·高"},{"d":"肉酱面","c":"主食/饭面","g":200.0,"k":351.0,"p":13.5,"f":18.6,"ch":32.5,"fb":0.6,"n":15.0,"w":3.0,"s":"食谱计算法·高"},{"d":"米饭小","c":"主食/饭面","g":100.0,"k":116.0,"p":2.6,"f":0.3,"ch":25.9,"fb":0.3,"n":10.0,"w":2.0,"s":"食谱计算法·高"},{"d":"清汤汆丸子","c":"汤粥/带馅","g":300.0,"k":396.0,"p":10.5,"f":32.3,"ch":15.9,"fb":0.2,"n":10.0,"w":2.0,"s":"食谱计算法·高"},{"d":"卤蛋","c":"蛋类","g":60.0,"k":86.0,"p":7.3,"f":4.7,"ch":3.8,"fb":0.0,"n":10.0,"w":2.0,"s":"食谱计算法·高"},{"d":"番茄滑肉汤","c":"汤粥/带馅","g":300.0,"k":310.0,"p":14.5,"f":23.2,"ch":11.2,"fb":0.6,"n":10.0,"w":5.0,"s":"食谱计算法·高"},{"d":"麻婆豆腐","c":"素菜","g":120.0,"k":197.0,"p":8.1,"f":12.8,"ch":6.2,"fb":0.5,"n":9.0,"w":9.0,"s":"食谱计算法·高"},{"d":"可乐鸡翅","c":"炸烤类","g":100.0,"k":185.0,"p":13.0,"f":8.5,"ch":14.1,"fb":0.0,"n":8.0,"w":4.0,"s":"食谱计算法·高"},{"d":"木须肉","c":"荤菜","g":150.0,"k":265.0,"p":15.0,"f":21.0,"ch":4.5,"fb":0.8,"n":8.0,"w":8.0,"s":"食谱计算法·高"},{"d":"奥尔良烤肉套餐","c":"主食/饭面","g":200.0,"k":347.0,"p":33.0,"f":19.9,"ch":8.9,"fb":0.0,"n":8.0,"w":2.0,"s":"食谱计算法·中"},{"d":"东坡方肉","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":8.0,"w":5.0,"s":"食谱计算法·中"},{"d":"水煮牛肉","c":"荤菜","g":150.0,"k":340.0,"p":19.3,"f":25.5,"ch":9.0,"fb":0.6,"n":7.0,"w":4.0,"s":"食谱计算法·高"},{"d":"黑椒肥牛","c":"荤菜","g":150.0,"k":467.0,"p":21.2,"f":41.1,"ch":3.2,"fb":0.0,"n":7.0,"w":4.0,"s":"食谱计算法·中"},{"d":"宫保鸡丁","c":"荤菜","g":150.0,"k":378.0,"p":22.7,"f":26.2,"ch":13.2,"fb":1.0,"n":7.0,"w":7.0,"s":"食谱计算法·高"},{"d":"素炒圆白菜","c":"素菜","g":120.0,"k":92.0,"p":1.6,"f":7.5,"ch":5.0,"fb":1.1,"n":6.0,"w":2.0,"s":"食谱计算法·高"},{"d":"素炒油菜","c":"素菜","g":120.0,"k":93.0,"p":2.0,"f":7.8,"ch":4.1,"fb":1.2,"n":6.0,"w":2.0,"s":"食谱计算法·高"},{"d":"鸡肉蘑菇披萨","c":"主食/饭面","g":200.0,"k":377.0,"p":26.4,"f":28.2,"ch":4.3,"fb":0.0,"n":6.0,"w":3.0,"s":"食谱计算法·中"},{"d":"番茄焗饭","c":"主食/饭面","g":200.0,"k":342.0,"p":8.9,"f":17.1,"ch":38.7,"fb":0.8,"n":6.0,"w":3.0,"s":"食谱计算法·高"},{"d":"红烧肉套餐","c":"主食/饭面","g":200.0,"k":329.0,"p":27.1,"f":18.1,"ch":14.6,"fb":0.0,"n":6.0,"w":2.0,"s":"食谱计算法·中"},{"d":"香酥鸡肉套餐","c":"主食/饭面","g":200.0,"k":377.0,"p":26.4,"f":28.2,"ch":4.3,"fb":0.0,"n":6.0,"w":2.0,"s":"食谱计算法·中"},{"d":"咖喱鸡肉饭","c":"主食/饭面","g":200.0,"k":377.0,"p":26.4,"f":28.2,"ch":4.3,"fb":0.0,"n":6.0,"w":3.0,"s":"食谱计算法·中"},{"d":"豆腐脑","c":"汤粥/带馅","g":300.0,"k":218.0,"p":11.8,"f":10.5,"ch":7.3,"fb":0.7,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"鸡汤米线","c":"主食/饭面","g":200.0,"k":136.0,"p":9.0,"f":10.2,"ch":2.1,"fb":0.0,"n":5.0,"w":1.0,"s":"食谱计算法·中"},{"d":"馄饨","c":"汤粥/带馅","g":350.0,"k":431.0,"p":18.0,"f":10.7,"ch":67.6,"fb":1.9,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"豆浆","c":"饮品","g":300.0,"k":93.0,"p":9.0,"f":4.8,"ch":3.6,"fb":3.3,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"绿豆粥","c":"汤粥/带馅","g":350.0,"k":111.0,"p":7.6,"f":0.3,"ch":21.7,"fb":2.2,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"黑米粥","c":"汤粥/带馅","g":350.0,"k":119.0,"p":3.3,"f":0.9,"ch":25.3,"fb":1.4,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"小米粥","c":"汤粥/带馅","g":350.0,"k":126.0,"p":3.2,"f":1.1,"ch":26.3,"fb":0.6,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"鸡蛋","c":"蛋类","g":60.0,"k":86.0,"p":8.0,"f":5.3,"ch":1.7,"fb":0.0,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"肉包子","c":"面点","g":120.0,"k":288.0,"p":11.6,"f":7.2,"ch":45.6,"fb":1.2,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"素包子","c":"面点","g":110.0,"k":313.0,"p":6.6,"f":9.7,"ch":51.1,"fb":1.4,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"肉笼","c":"面点","g":150.0,"k":358.0,"p":14.4,"f":8.9,"ch":56.8,"fb":1.6,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"枣卷","c":"面点","g":80.0,"k":240.0,"p":6.1,"f":0.8,"ch":53.7,"fb":2.0,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"玉米","c":"素菜","g":120.0,"k":134.0,"p":4.8,"f":1.4,"ch":27.4,"fb":3.5,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"糯米烧麦","c":"汤粥/带馅","g":150.0,"k":497.0,"p":11.9,"f":17.2,"ch":74.5,"fb":1.1,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"烤肠","c":"炸烤类","g":100.0,"k":261.0,"p":12.4,"f":17.3,"ch":13.9,"fb":0.0,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"水煎包","c":"面点","g":80.0,"k":240.0,"p":6.6,"f":11.4,"ch":28.7,"fb":0.8,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"杂粮煎饼","c":"面点","g":80.0,"k":248.0,"p":6.3,"f":11.5,"ch":30.8,"fb":1.2,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"太阳饼","c":"面点","g":80.0,"k":326.0,"p":5.8,"f":13.9,"ch":45.5,"fb":1.0,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"咸菜","c":"素菜","g":60.0,"k":27.0,"p":0.9,"f":0.1,"ch":4.8,"fb":0.9,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"炝炒土豆丝","c":"素菜","g":120.0,"k":161.0,"p":2.8,"f":7.5,"ch":21.4,"fb":1.2,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"炝炒绿豆芽","c":"素菜","g":120.0,"k":84.0,"p":2.3,"f":7.3,"ch":3.2,"fb":0.9,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"蛋糕","c":"面点","g":80.0,"k":284.0,"p":6.7,"f":10.5,"ch":41.3,"fb":0.7,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"面包","c":"面点","g":80.0,"k":250.0,"p":6.6,"f":4.1,"ch":46.9,"fb":0.4,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"骨肉相连","c":"荤菜","g":100.0,"k":309.0,"p":12.8,"f":24.5,"ch":9.7,"fb":0.3,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"多多鸡块","c":"炸烤类","g":100.0,"k":298.0,"p":14.4,"f":19.6,"ch":16.4,"fb":0.4,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"鸡米花","c":"荤菜","g":100.0,"k":298.0,"p":14.4,"f":19.6,"ch":16.4,"fb":0.4,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"鸡排","c":"炸烤类","g":100.0,"k":278.0,"p":15.0,"f":17.7,"ch":15.0,"fb":0.4,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"炸翅根","c":"炸烤类","g":100.0,"k":296.0,"p":14.4,"f":21.1,"ch":12.4,"fb":0.3,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"牛肉拉面小","c":"主食/饭面","g":200.0,"k":298.0,"p":11.7,"f":13.4,"ch":33.0,"fb":0.6,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"牛肉拉面大","c":"主食/饭面","g":200.0,"k":298.0,"p":11.0,"f":13.3,"ch":33.9,"fb":0.6,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"清蒸鱼","c":"荤菜","g":150.0,"k":216.0,"p":23.4,"f":13.2,"ch":0.9,"fb":0.0,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"薯条","c":"炸烤类","g":100.0,"k":212.0,"p":2.2,"f":16.3,"ch":14.7,"fb":0.9,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"薯香梅花丁","c":"素菜","g":120.0,"k":255.0,"p":12.3,"f":17.8,"ch":11.5,"fb":0.4,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"小炖肉","c":"荤菜","g":150.0,"k":199.0,"p":21.4,"f":10.9,"ch":3.8,"fb":0.0,"n":5.0,"w":1.0,"s":"食谱计算法·中"},{"d":"酱香棒骨盖饭","c":"主食/饭面","g":200.0,"k":473.0,"p":20.6,"f":35.6,"ch":17.5,"fb":0.2,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"宫保鸡丁盖饭","c":"主食/饭面","g":200.0,"k":428.0,"p":17.6,"f":24.6,"ch":34.6,"fb":1.0,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"西红柿鸡蛋盖饭","c":"主食/饭面","g":200.0,"k":316.0,"p":22.0,"f":21.3,"ch":8.9,"fb":0.0,"n":5.0,"w":1.0,"s":"食谱计算法·中"},{"d":"水饺","c":"汤粥/带馅","g":250.0,"k":637.0,"p":20.2,"f":24.8,"ch":85.9,"fb":2.9,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"秘制鸭翅根","c":"荤菜","g":150.0,"k":355.0,"p":19.2,"f":29.3,"ch":3.5,"fb":0.0,"n":5.0,"w":1.0,"s":"食谱计算法·中"},{"d":"麻辣烫","c":"主食/饭面","g":200.0,"k":453.0,"p":6.2,"f":32.3,"ch":34.9,"fb":1.4,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"炒方便面","c":"素菜","g":120.0,"k":236.0,"p":5.2,"f":15.7,"ch":18.7,"fb":0.4,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"炒饼","c":"面点","g":80.0,"k":266.0,"p":5.6,"f":11.9,"ch":35.2,"fb":1.1,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"香肠炒饭","c":"主食/饭面","g":200.0,"k":496.0,"p":12.8,"f":33.2,"ch":36.9,"fb":0.4,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"火腿炒饭","c":"主食/饭面","g":200.0,"k":438.0,"p":10.0,"f":28.5,"ch":35.8,"fb":0.4,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"咖哩炒饭","c":"主食/饭面","g":200.0,"k":374.0,"p":6.4,"f":21.8,"ch":38.3,"fb":0.6,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"白菜水饺","c":"汤粥/带馅","g":250.0,"k":637.0,"p":20.2,"f":24.8,"ch":85.9,"fb":2.9,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"红烧牛肉刀削面","c":"主食/饭面","g":200.0,"k":281.0,"p":27.0,"f":13.0,"ch":14.2,"fb":0.0,"n":5.0,"w":1.0,"s":"食谱计算法·中"},{"d":"洛阳牛肉汤","c":"汤粥/带馅","g":300.0,"k":242.0,"p":11.0,"f":19.4,"ch":5.8,"fb":0.0,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"烧饼","c":"面点","g":80.0,"k":257.0,"p":7.4,"f":3.8,"ch":49.7,"fb":1.4,"n":5.0,"w":1.0,"s":"食谱计算法·中"},{"d":"单加牛肉","c":"荤菜","g":150.0,"k":191.0,"p":25.0,"f":8.1,"ch":4.7,"fb":0.0,"n":5.0,"w":1.0,"s":"食谱计算法·中"},{"d":"牛肉香葱披萨","c":"主食/饭面","g":200.0,"k":254.0,"p":33.3,"f":10.8,"ch":6.3,"fb":0.0,"n":5.0,"w":3.0,"s":"食谱计算法·中"},{"d":"炸薯条","c":"炸烤类","g":100.0,"k":212.0,"p":2.2,"f":16.3,"ch":14.7,"fb":0.9,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"蚝油生菜","c":"素菜","g":120.0,"k":114.0,"p":1.6,"f":9.9,"ch":4.9,"fb":0.7,"n":5.0,"w":4.0,"s":"食谱计算法·高"},{"d":"水果时蔬披萨","c":"主食/饭面","g":200.0,"k":612.0,"p":17.1,"f":23.1,"ch":86.1,"fb":2.3,"n":5.0,"w":2.0,"s":"食谱计算法·高"},{"d":"蒜香烤翅","c":"炸烤类","g":100.0,"k":244.0,"p":13.9,"f":17.2,"ch":8.4,"fb":0.0,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"隆江猪脚饭","c":"主食/饭面","g":200.0,"k":446.0,"p":16.8,"f":27.5,"ch":32.9,"fb":0.3,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"四点金","c":"素菜","g":120.0,"k":290.0,"p":21.7,"f":20.0,"ch":5.8,"fb":0.0,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"四点蹄","c":"荤菜","g":150.0,"k":371.0,"p":27.8,"f":25.6,"ch":7.2,"fb":0.0,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"拉面","c":"主食/饭面","g":200.0,"k":242.0,"p":6.6,"f":9.1,"ch":33.9,"fb":0.6,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"刀削面","c":"主食/饭面","g":200.0,"k":245.0,"p":6.7,"f":9.1,"ch":34.7,"fb":0.6,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"猪肉芥菜馄饨","c":"汤粥/带馅","g":350.0,"k":438.0,"p":18.5,"f":10.8,"ch":68.7,"fb":2.2,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"荠菜水饺","c":"汤粥/带馅","g":250.0,"k":637.0,"p":20.2,"f":24.8,"ch":85.9,"fb":2.9,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"梅花肉卤面","c":"主食/饭面","g":200.0,"k":306.0,"p":12.4,"f":14.4,"ch":32.1,"fb":0.6,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"金汤肥牛面","c":"汤粥/带馅","g":300.0,"k":499.0,"p":20.0,"f":26.6,"ch":45.5,"fb":0.9,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"鸡腿米线","c":"主食/饭面","g":200.0,"k":333.0,"p":9.9,"f":20.7,"ch":26.9,"fb":0.5,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"番茄牛肉米线","c":"主食/饭面","g":200.0,"k":307.0,"p":10.5,"f":17.0,"ch":28.1,"fb":0.6,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"夜宵小炒","c":"荤菜","g":150.0,"k":286.0,"p":7.6,"f":20.0,"ch":19.3,"fb":0.7,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"香蕉","c":"水果","g":150.0,"k":140.0,"p":2.1,"f":0.3,"ch":33.0,"fb":1.8,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"苹果","c":"水果","g":150.0,"k":81.0,"p":0.3,"f":0.3,"ch":20.2,"fb":1.8,"n":5.0,"w":1.0,"s":"食谱计算法·高"},{"d":"口水鸡腿","c":"荤菜","g":150.0,"k":282.0,"p":19.8,"f":21.1,"ch":3.2,"fb":0.0,"n":4.0,"w":4.0,"s":"食谱计算法·中"},{"d":"烤鸭腿","c":"炸烤类","g":100.0,"k":275.0,"p":13.4,"f":22.5,"ch":4.8,"fb":0.0,"n":4.0,"w":4.0,"s":"食谱计算法·高"},{"d":"炸酱面","c":"炸烤类","g":100.0,"k":179.0,"p":3.3,"f":9.2,"ch":20.8,"fb":0.3,"n":4.0,"w":1.0,"s":"食谱计算法·中"},{"d":"西红柿鸡蛋","c":"蛋类","g":60.0,"k":95.0,"p":6.6,"f":6.4,"ch":2.7,"fb":0.0,"n":4.0,"w":4.0,"s":"食谱计算法·中"},{"d":"芝士焗玉米","c":"素菜","g":120.0,"k":159.0,"p":4.1,"f":5.4,"ch":24.9,"fb":2.8,"n":4.0,"w":2.0,"s":"食谱计算法·中"},{"d":"土豆焗什锦","c":"素菜","g":120.0,"k":128.0,"p":2.8,"f":4.4,"ch":20.0,"fb":1.1,"n":4.0,"w":2.0,"s":"食谱计算法·中"},{"d":"黑椒鸡肉套餐","c":"主食/饭面","g":200.0,"k":377.0,"p":26.4,"f":28.2,"ch":4.3,"fb":0.0,"n":4.0,"w":2.0,"s":"食谱计算法·中"},{"d":"香酥鸡腿肉套餐","c":"主食/饭面","g":200.0,"k":377.0,"p":26.4,"f":28.2,"ch":4.3,"fb":0.0,"n":4.0,"w":2.0,"s":"食谱计算法·中"},{"d":"柠檬手撕鸡","c":"荤菜","g":150.0,"k":264.0,"p":18.7,"f":16.7,"ch":9.8,"fb":0.1,"n":4.0,"w":4.0,"s":"食谱计算法·高"},{"d":"酸菜鱼","c":"荤菜","g":150.0,"k":199.0,"p":20.6,"f":11.6,"ch":3.2,"fb":0.0,"n":4.0,"w":2.0,"s":"食谱计算法·中"},{"d":"冬瓜排骨","c":"荤菜","g":150.0,"k":401.0,"p":20.7,"f":33.5,"ch":4.1,"fb":0.0,"n":4.0,"w":4.0,"s":"食谱计算法·中"},{"d":"小炒菜花","c":"素菜","g":120.0,"k":72.0,"p":2.3,"f":4.4,"ch":7.1,"fb":1.2,"n":4.0,"w":2.0,"s":"食谱计算法·中"},{"d":"馅饼","c":"面点","g":80.0,"k":237.0,"p":8.0,"f":9.7,"ch":30.3,"fb":0.9,"n":3.0,"w":1.0,"s":"食谱计算法·高"},{"d":"芹菜火腿饼","c":"面点","g":80.0,"k":289.0,"p":6.2,"f":16.3,"ch":30.6,"fb":1.0,"n":3.0,"w":1.0,"s":"食谱计算法·高"},{"d":"鸡蛋烧饼","c":"面点","g":80.0,"k":282.0,"p":6.6,"f":14.8,"ch":31.3,"fb":0.9,"n":3.0,"w":1.0,"s":"食谱计算法·高"},{"d":"糖火烧","c":"面点","g":80.0,"k":318.0,"p":5.2,"f":11.9,"ch":48.5,"fb":1.0,"n":3.0,"w":1.0,"s":"食谱计算法·高"},{"d":"油饼","c":"面点","g":80.0,"k":327.0,"p":5.4,"f":18.5,"ch":35.7,"fb":1.0,"n":3.0,"w":1.0,"s":"食谱计算法·高"},{"d":"煎鸡蛋","c":"蛋类","g":60.0,"k":131.0,"p":7.1,"f":10.7,"ch":1.5,"fb":0.0,"n":3.0,"w":1.0,"s":"食谱计算法·高"},{"d":"蒜茸菜心","c":"素菜","g":120.0,"k":123.0,"p":2.9,"f":11.4,"ch":2.8,"fb":1.5,"n":3.0,"w":3.0,"s":"食谱计算法·高"},{"d":"蔬菜鱼条","c":"荤菜","g":150.0,"k":199.0,"p":20.6,"f":11.6,"ch":3.2,"fb":0.0,"n":3.0,"w":3.0,"s":"食谱计算法·中"},{"d":"红烧牛肉","c":"荤菜","g":150.0,"k":381.0,"p":18.2,"f":31.2,"ch":7.2,"fb":0.3,"n":3.0,"w":3.0,"s":"食谱计算法·高"},{"d":"鱼香肉丝","c":"荤菜","g":150.0,"k":340.0,"p":14.6,"f":22.6,"ch":20.0,"fb":0.9,"n":3.0,"w":3.0,"s":"食谱计算法·高"},{"d":"肉炒菜花","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":3.0,"w":3.0,"s":"食谱计算法·中"},{"d":"椰汁流心球","c":"炸烤类","g":100.0,"k":356.0,"p":5.1,"f":17.2,"ch":46.1,"fb":0.8,"n":3.0,"w":2.0,"s":"食谱计算法·高"},{"d":"鸡肉汉堡","c":"荤菜","g":150.0,"k":282.0,"p":19.8,"f":21.1,"ch":3.2,"fb":0.0,"n":3.0,"w":2.0,"s":"食谱计算法·中"},{"d":"红酒牛肉","c":"荤菜","g":150.0,"k":191.0,"p":25.0,"f":8.1,"ch":4.7,"fb":0.0,"n":3.0,"w":3.0,"s":"食谱计算法·中"},{"d":"三鲜通心粉","c":"主食/饭面","g":200.0,"k":334.0,"p":11.7,"f":18.4,"ch":30.7,"fb":0.5,"n":3.0,"w":1.0,"s":"食谱计算法·高"},{"d":"水煮鱼片","c":"荤菜","g":150.0,"k":355.0,"p":16.7,"f":29.4,"ch":6.3,"fb":0.5,"n":3.0,"w":3.0,"s":"食谱计算法·高"},{"d":"白灼罗马生菜","c":"素菜","g":120.0,"k":64.0,"p":1.5,"f":4.5,"ch":4.5,"fb":0.7,"n":3.0,"w":3.0,"s":"食谱计算法·中"},{"d":"白菜汆丸子","c":"荤菜","g":150.0,"k":208.0,"p":12.5,"f":8.9,"ch":20.3,"fb":0.0,"n":3.0,"w":3.0,"s":"食谱计算法·中"},{"d":"西红柿炒鸡蛋","c":"蛋类","g":60.0,"k":92.0,"p":2.5,"f":7.5,"ch":3.6,"fb":0.2,"n":3.0,"w":3.0,"s":"食谱计算法·高"},{"d":"黑胡椒牛排","c":"荤菜","g":150.0,"k":285.0,"p":21.8,"f":17.4,"ch":10.3,"fb":0.0,"n":3.0,"w":3.0,"s":"食谱计算法·高"},{"d":"酱肘块","c":"荤菜","g":150.0,"k":365.0,"p":27.3,"f":25.0,"ch":7.5,"fb":0.0,"n":3.0,"w":3.0,"s":"食谱计算法·高"},{"d":"可乐鸡翅根","c":"炸烤类","g":100.0,"k":188.0,"p":13.2,"f":14.1,"ch":2.2,"fb":0.0,"n":3.0,"w":3.0,"s":"食谱计算法·中"},{"d":"黑椒牛排","c":"荤菜","g":150.0,"k":191.0,"p":25.0,"f":8.1,"ch":4.7,"fb":0.0,"n":3.0,"w":3.0,"s":"食谱计算法·中"},{"d":"海鲜鸡排饭","c":"主食/饭面","g":200.0,"k":377.0,"p":26.4,"f":28.2,"ch":4.3,"fb":0.0,"n":3.0,"w":3.0,"s":"食谱计算法·中"},{"d":"黑胡椒雪鱼","c":"荤菜","g":150.0,"k":199.0,"p":20.6,"f":11.6,"ch":3.2,"fb":0.0,"n":3.0,"w":3.0,"s":"食谱计算法·中"},{"d":"淄博小烧烤","c":"炸烤类","g":100.0,"k":306.0,"p":11.2,"f":27.9,"ch":2.6,"fb":0.0,"n":3.0,"w":3.0,"s":"食谱计算法·高"},{"d":"咖喱鸡饭","c":"主食/饭面","g":200.0,"k":382.0,"p":11.3,"f":23.1,"ch":32.4,"fb":0.5,"n":3.0,"w":3.0,"s":"食谱计算法·高"},{"d":"奥尔良烤鸡","c":"炸烤类","g":100.0,"k":204.0,"p":13.0,"f":15.4,"ch":3.3,"fb":0.0,"n":3.0,"w":3.0,"s":"食谱计算法·中"},{"d":"鸡蛋软饼","c":"面点","g":80.0,"k":268.0,"p":7.4,"f":11.9,"ch":33.8,"fb":1.0,"n":2.0,"w":1.0,"s":"食谱计算法·高"},{"d":"火腿烧饼","c":"面点","g":80.0,"k":305.0,"p":6.5,"f":16.7,"ch":33.0,"fb":0.9,"n":2.0,"w":1.0,"s":"食谱计算法·高"},{"d":"油条","c":"面点","g":80.0,"k":318.0,"p":5.6,"f":16.9,"ch":36.9,"fb":1.1,"n":2.0,"w":1.0,"s":"食谱计算法·高"},{"d":"火腿煎蛋","c":"蛋类","g":60.0,"k":154.0,"p":7.1,"f":13.2,"ch":1.5,"fb":0.0,"n":2.0,"w":1.0,"s":"食谱计算法·高"},{"d":"济南小炒鸡块","c":"炸烤类","g":100.0,"k":188.0,"p":13.2,"f":14.1,"ch":2.2,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"糖醋排骨","c":"荤菜","g":150.0,"k":401.0,"p":20.7,"f":33.5,"ch":4.1,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"小鸡炖蘑菇","c":"荤菜","g":150.0,"k":272.0,"p":14.4,"f":22.8,"ch":2.7,"fb":1.3,"n":2.0,"w":2.0,"s":"食谱计算法·高"},{"d":"素炒西蓝花","c":"素菜","g":120.0,"k":84.0,"p":4.2,"f":4.8,"ch":6.8,"fb":1.6,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"鲜笋排骨","c":"荤菜","g":150.0,"k":401.0,"p":20.7,"f":33.5,"ch":4.1,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"鲜花椒炒鸡肉","c":"荤菜","g":150.0,"k":282.0,"p":19.8,"f":21.1,"ch":3.2,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"金汁肥羊","c":"荤菜","g":150.0,"k":374.0,"p":16.3,"f":29.6,"ch":10.5,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·高"},{"d":"烤翅中","c":"炸烤类","g":100.0,"k":247.0,"p":14.3,"f":17.4,"ch":8.3,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·高"},{"d":"毛氏红烧肉","c":"荤菜","g":150.0,"k":247.0,"p":20.3,"f":13.5,"ch":10.9,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"红烧日本豆腐","c":"素菜","g":120.0,"k":162.0,"p":9.9,"f":9.7,"ch":9.1,"fb":0.4,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"西红柿炖牛肉","c":"荤菜","g":150.0,"k":161.0,"p":21.3,"f":6.9,"ch":3.5,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"黑椒鳕鱼","c":"荤菜","g":150.0,"k":199.0,"p":20.6,"f":11.6,"ch":3.2,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"青丝肉丸子","c":"荤菜","g":150.0,"k":208.0,"p":12.5,"f":8.9,"ch":20.3,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"素炒笋丝","c":"素菜","g":120.0,"k":71.0,"p":2.8,"f":4.4,"ch":6.1,"fb":1.8,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"耗油牛肉","c":"荤菜","g":150.0,"k":191.0,"p":25.0,"f":8.1,"ch":4.7,"fb":0.0,"n":2.0,"w":1.0,"s":"食谱计算法·中"},{"d":"香菇烧鸡块","c":"炸烤类","g":100.0,"k":188.0,"p":13.2,"f":14.1,"ch":2.2,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"孜然羊排","c":"荤菜","g":150.0,"k":309.0,"p":23.5,"f":22.5,"ch":3.2,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"肉片炖海带","c":"荤菜","g":150.0,"k":199.0,"p":21.4,"f":10.9,"ch":3.8,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"肉炒土豆片","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"葡式蛋挞","c":"面点","g":80.0,"k":127.0,"p":8.8,"f":8.5,"ch":3.5,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"羊肉包菜炒粉条","c":"面点","g":80.0,"k":165.0,"p":12.5,"f":12.0,"ch":1.7,"fb":0.0,"n":2.0,"w":1.0,"s":"食谱计算法·中"},{"d":"炒烤鸭丁","c":"炸烤类","g":100.0,"k":251.0,"p":12.6,"f":20.8,"ch":3.4,"fb":0.0,"n":2.0,"w":1.0,"s":"食谱计算法·中"},{"d":"香芋地瓜丸","c":"炸烤类","g":100.0,"k":262.0,"p":1.7,"f":12.1,"ch":36.8,"fb":0.6,"n":2.0,"w":2.0,"s":"食谱计算法·高"},{"d":"烤蛋挞","c":"面点","g":80.0,"k":139.0,"p":8.7,"f":9.6,"ch":4.4,"fb":0.0,"n":2.0,"w":1.0,"s":"食谱计算法·中"},{"d":"炝炒西兰花","c":"素菜","g":120.0,"k":84.0,"p":4.2,"f":4.8,"ch":6.8,"fb":1.6,"n":2.0,"w":1.0,"s":"食谱计算法·中"},{"d":"清炒西兰花","c":"素菜","g":120.0,"k":71.0,"p":4.4,"f":4.2,"ch":4.7,"fb":1.7,"n":2.0,"w":1.0,"s":"食谱计算法·中"},{"d":"水果披萨","c":"主食/饭面","g":200.0,"k":641.0,"p":17.4,"f":23.2,"ch":93.1,"fb":2.3,"n":2.0,"w":1.0,"s":"食谱计算法·高"},{"d":"香菇肉酱意大利面","c":"主食/饭面","g":200.0,"k":338.0,"p":27.7,"f":20.2,"ch":11.3,"fb":0.0,"n":2.0,"w":1.0,"s":"食谱计算法·中"},{"d":"风味茄子","c":"素菜","g":120.0,"k":71.0,"p":1.3,"f":4.4,"ch":7.4,"fb":1.3,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"番茄通心粉","c":"主食/饭面","g":200.0,"k":323.0,"p":5.9,"f":16.5,"ch":38.2,"fb":0.7,"n":2.0,"w":1.0,"s":"食谱计算法·高"},{"d":"豆豉鲮鱼油麦菜","c":"荤菜","g":150.0,"k":199.0,"p":20.6,"f":11.6,"ch":3.2,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"咖喱鸡肉套餐","c":"主食/饭面","g":200.0,"k":377.0,"p":26.4,"f":28.2,"ch":4.3,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"叉烧肉套餐","c":"主食/饭面","g":200.0,"k":315.0,"p":33.4,"f":17.1,"ch":6.7,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"奥尔良鸡肉套餐","c":"主食/饭面","g":200.0,"k":377.0,"p":26.4,"f":28.2,"ch":4.3,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"芽菜扣肉","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"藤椒鸡肉套餐","c":"主食/饭面","g":200.0,"k":377.0,"p":26.4,"f":28.2,"ch":4.3,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"黑椒牛肉饭","c":"主食/饭面","g":200.0,"k":254.0,"p":33.3,"f":10.8,"ch":6.3,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"菠菜粉丝","c":"素菜","g":120.0,"k":76.0,"p":2.8,"f":4.5,"ch":7.0,"fb":1.7,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"肉炒散花","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"地三鲜","c":"素菜","g":120.0,"k":218.0,"p":1.9,"f":19.4,"ch":9.8,"fb":1.2,"n":2.0,"w":2.0,"s":"食谱计算法·高"},{"d":"清炒虾仁","c":"荤菜","g":150.0,"k":175.0,"p":24.1,"f":6.3,"ch":5.3,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"扬州狮子头","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"酸菜白肉","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"固始鸡块","c":"炸烤类","g":100.0,"k":188.0,"p":13.2,"f":14.1,"ch":2.2,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"小炒肥牛","c":"荤菜","g":150.0,"k":467.0,"p":21.2,"f":41.1,"ch":3.2,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"小炒千页豆腐","c":"素菜","g":120.0,"k":191.0,"p":12.4,"f":12.0,"ch":10.9,"fb":1.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"香辣排骨","c":"荤菜","g":150.0,"k":401.0,"p":20.7,"f":33.5,"ch":4.1,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"香煎三黄鸡","c":"荤菜","g":150.0,"k":317.0,"p":19.9,"f":25.0,"ch":3.1,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"密制鸭翅根","c":"荤菜","g":150.0,"k":355.0,"p":19.2,"f":29.3,"ch":3.5,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"重庆辣子鸡","c":"荤菜","g":150.0,"k":441.0,"p":17.5,"f":34.4,"ch":15.4,"fb":0.1,"n":2.0,"w":2.0,"s":"食谱计算法·高"},{"d":"西芹银杏虾仁","c":"荤菜","g":150.0,"k":185.0,"p":22.5,"f":7.0,"ch":8.0,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"干炸小丸子","c":"炸烤类","g":100.0,"k":187.0,"p":8.3,"f":11.5,"ch":13.3,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"鸡蛋元白菜炒粉条","c":"素菜","g":120.0,"k":190.0,"p":13.2,"f":12.8,"ch":5.3,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"葱油鸡腿","c":"荤菜","g":150.0,"k":282.0,"p":19.8,"f":21.1,"ch":3.2,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"醋溜木须","c":"素菜","g":120.0,"k":222.0,"p":10.6,"f":16.9,"ch":7.0,"fb":0.5,"n":2.0,"w":2.0,"s":"食谱计算法·高"},{"d":"椒盐虾","c":"荤菜","g":150.0,"k":185.0,"p":22.5,"f":7.0,"ch":8.0,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"乡村黄焖鸡","c":"荤菜","g":150.0,"k":340.0,"p":16.1,"f":27.1,"ch":7.9,"fb":0.3,"n":2.0,"w":2.0,"s":"食谱计算法·高"},{"d":"口水鸭腿","c":"荤菜","g":150.0,"k":355.0,"p":19.2,"f":29.3,"ch":3.5,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"萝卜汆肥牛","c":"荤菜","g":150.0,"k":467.0,"p":21.2,"f":41.1,"ch":3.2,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"肉丝韭菜香干","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"黑椒雪鱼","c":"荤菜","g":150.0,"k":199.0,"p":20.6,"f":11.6,"ch":3.2,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"肉片西胡芦","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"肉末粉丝圆白菜","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"东坡肉","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"木耳油菜","c":"素菜","g":120.0,"k":73.0,"p":2.0,"f":4.7,"ch":6.3,"fb":1.1,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"肉片木耳","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"腊肉玉兰片","c":"荤菜","g":150.0,"k":410.0,"p":8.7,"f":39.9,"ch":4.5,"fb":1.1,"n":2.0,"w":2.0,"s":"食谱计算法·高"},{"d":"青椒土豆片","c":"素菜","g":120.0,"k":128.0,"p":2.8,"f":4.4,"ch":20.0,"fb":1.1,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"蒜香翅中","c":"荤菜","g":100.0,"k":244.0,"p":13.9,"f":17.2,"ch":8.4,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·高"},{"d":"蒜茸快菜","c":"素菜","g":120.0,"k":87.0,"p":1.6,"f":7.4,"ch":3.6,"fb":0.9,"n":2.0,"w":2.0,"s":"食谱计算法·高"},{"d":"红烧肉炖豆泡","c":"荤菜","g":150.0,"k":247.0,"p":20.3,"f":13.5,"ch":10.9,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"冬笋里肌丝","c":"素菜","g":120.0,"k":71.0,"p":2.8,"f":4.4,"ch":6.1,"fb":1.8,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"手撕鸡柠檬","c":"荤菜","g":150.0,"k":264.0,"p":18.7,"f":16.7,"ch":9.8,"fb":0.1,"n":2.0,"w":2.0,"s":"食谱计算法·高"},{"d":"贵州酸汤鱼","c":"汤粥/带馅","g":300.0,"k":148.0,"p":14.1,"f":8.8,"ch":3.2,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"酱爆鸡丁","c":"荤菜","g":150.0,"k":324.0,"p":17.6,"f":22.3,"ch":13.0,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·高"},{"d":"青瓜鱼片","c":"荤菜","g":150.0,"k":199.0,"p":20.6,"f":11.6,"ch":3.2,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"红烧肉豆皮节","c":"荤菜","g":150.0,"k":247.0,"p":20.3,"f":13.5,"ch":10.9,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"手撕元白菜","c":"素菜","g":120.0,"k":69.0,"p":1.7,"f":4.3,"ch":5.9,"fb":0.8,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"砂锅豆腐","c":"素菜","g":120.0,"k":145.0,"p":12.1,"f":8.9,"ch":4.5,"fb":0.5,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"黄豆芥兰丁","c":"素菜","g":120.0,"k":70.0,"p":3.0,"f":4.6,"ch":5.1,"fb":1.6,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"尖椒豆腐丝","c":"素菜","g":120.0,"k":145.0,"p":12.1,"f":8.9,"ch":4.5,"fb":0.5,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"虎皮尖椒","c":"素菜","g":120.0,"k":163.0,"p":1.6,"f":14.7,"ch":8.1,"fb":1.4,"n":2.0,"w":2.0,"s":"食谱计算法·高"},{"d":"赛螃蟹","c":"蛋类","g":60.0,"k":75.0,"p":8.7,"f":3.4,"ch":2.4,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"鸡蛋西红柿","c":"蛋类","g":60.0,"k":95.0,"p":6.6,"f":6.4,"ch":2.7,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"葱爆羊肉","c":"荤菜","g":150.0,"k":309.0,"p":23.5,"f":22.5,"ch":3.2,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"椒麻鸡块","c":"炸烤类","g":100.0,"k":188.0,"p":13.2,"f":14.1,"ch":2.2,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"红烧肉炖粉条","c":"汤粥/带馅","g":300.0,"k":494.0,"p":40.7,"f":27.1,"ch":21.8,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"滑蛋虾仁","c":"蛋类","g":60.0,"k":74.0,"p":9.0,"f":2.8,"ch":3.2,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"咖哩牛肉","c":"荤菜","g":150.0,"k":191.0,"p":25.0,"f":8.1,"ch":4.7,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"金汁肥牛","c":"荤菜","g":150.0,"k":467.0,"p":21.2,"f":41.1,"ch":3.2,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"玉米排骨","c":"荤菜","g":150.0,"k":401.0,"p":20.7,"f":33.5,"ch":4.1,"fb":0.0,"n":2.0,"w":2.0,"s":"食谱计算法·中"},{"d":"疙瘩汤","c":"汤粥/带馅","g":300.0,"k":532.0,"p":14.8,"f":22.3,"ch":70.2,"fb":2.2,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"牛肉饼","c":"面点","g":80.0,"k":255.0,"p":8.0,"f":12.3,"ch":28.9,"fb":0.8,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"肉饼","c":"面点","g":80.0,"k":264.0,"p":8.4,"f":13.1,"ch":29.0,"fb":0.8,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"豆沙饼","c":"面点","g":80.0,"k":257.0,"p":7.4,"f":3.8,"ch":49.7,"fb":1.4,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"南瓜饼","c":"面点","g":80.0,"k":48.0,"p":0.6,"f":2.9,"ch":5.2,"fb":0.5,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"椒盐大虾","c":"荤菜","g":150.0,"k":185.0,"p":22.5,"f":7.0,"ch":8.0,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"素炒佛手瓜丝","c":"素菜","g":120.0,"k":107.0,"p":0.8,"f":9.9,"ch":4.0,"fb":0.6,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"清炒油菜","c":"素菜","g":120.0,"k":93.0,"p":2.0,"f":7.8,"ch":4.1,"fb":1.2,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"麻辣羊蝎子萝卜","c":"荤菜","g":150.0,"k":348.0,"p":16.8,"f":30.1,"ch":2.9,"fb":0.5,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"鸡蛋肉糕","c":"蛋类","g":60.0,"k":95.0,"p":6.6,"f":6.4,"ch":2.7,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"肉炒西葫芦","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"肉末烧豆泡","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"白菜豆腐","c":"素菜","g":120.0,"k":145.0,"p":12.1,"f":8.9,"ch":4.5,"fb":0.5,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"什锦山药","c":"素菜","g":120.0,"k":141.0,"p":1.9,"f":9.8,"ch":12.0,"fb":1.1,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"香辣鸭翅中","c":"荤菜","g":150.0,"k":355.0,"p":19.2,"f":29.3,"ch":3.5,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"什锦核桃仁","c":"素菜","g":120.0,"k":302.0,"p":6.8,"f":25.2,"ch":13.3,"fb":2.4,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"小炒鱼豆腐","c":"荤菜","g":150.0,"k":199.0,"p":20.6,"f":11.6,"ch":3.2,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"三色菜花","c":"素菜","g":120.0,"k":72.0,"p":2.3,"f":4.4,"ch":7.1,"fb":1.2,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"木须笋片","c":"素菜","g":120.0,"k":71.0,"p":2.8,"f":4.4,"ch":6.1,"fb":1.8,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"肥羊萝卜丝","c":"荤菜","g":150.0,"k":287.0,"p":13.6,"f":24.6,"ch":3.2,"fb":0.5,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"酱烧猪蹄","c":"荤菜","g":150.0,"k":365.0,"p":27.3,"f":25.0,"ch":7.5,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"素炒油麦菜","c":"素菜","g":120.0,"k":92.0,"p":1.4,"f":8.8,"ch":2.1,"fb":0.7,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"水煮鸭血","c":"荤菜","g":150.0,"k":355.0,"p":19.2,"f":29.3,"ch":3.5,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"清炒西蓝花","c":"素菜","g":120.0,"k":71.0,"p":4.4,"f":4.2,"ch":4.7,"fb":1.7,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"木耳鸡蛋","c":"蛋类","g":60.0,"k":95.0,"p":6.6,"f":6.4,"ch":2.7,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"虾仁炒青笋","c":"荤菜","g":150.0,"k":185.0,"p":22.5,"f":7.0,"ch":8.0,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"番茄鸡球","c":"荤菜","g":150.0,"k":359.0,"p":19.6,"f":22.8,"ch":19.2,"fb":0.5,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"香干回锅肉","c":"荤菜","g":150.0,"k":272.0,"p":22.4,"f":17.2,"ch":6.8,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"西芹腊肠","c":"荤菜","g":150.0,"k":477.0,"p":14.3,"f":40.9,"ch":13.2,"fb":0.8,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"大蒜鸭血","c":"荤菜","g":150.0,"k":355.0,"p":19.2,"f":29.3,"ch":3.5,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"青椒丝炒肉","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"烩三鲜","c":"素菜","g":120.0,"k":217.0,"p":10.9,"f":14.2,"ch":11.8,"fb":0.2,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"干锅菜花","c":"素菜","g":120.0,"k":117.0,"p":2.3,"f":9.8,"ch":6.1,"fb":1.1,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"鸡蛋炒木耳","c":"蛋类","g":60.0,"k":95.0,"p":6.6,"f":6.4,"ch":2.7,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"茄香虾球","c":"荤菜","g":150.0,"k":185.0,"p":22.5,"f":7.0,"ch":8.0,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"香菇豆腐","c":"素菜","g":120.0,"k":145.0,"p":12.1,"f":8.9,"ch":4.5,"fb":0.5,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"肉炒丝瓜","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"豆腐白菜","c":"素菜","g":120.0,"k":145.0,"p":12.1,"f":8.9,"ch":4.5,"fb":0.5,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"烤鸡肉","c":"炸烤类","g":100.0,"k":204.0,"p":13.0,"f":15.4,"ch":3.3,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"素炒圆白菜丝","c":"素菜","g":120.0,"k":69.0,"p":1.7,"f":4.3,"ch":5.9,"fb":0.8,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"火腿杏鲍菇条","c":"荤菜","g":150.0,"k":465.0,"p":19.8,"f":39.5,"ch":8.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"素土豆丝","c":"素菜","g":120.0,"k":128.0,"p":2.8,"f":4.4,"ch":20.0,"fb":1.1,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"地道肠","c":"荤菜","g":150.0,"k":392.0,"p":18.7,"f":26.0,"ch":20.8,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"青笋炒肉片","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"香菇菜心","c":"素菜","g":120.0,"k":72.0,"p":3.0,"f":4.7,"ch":5.2,"fb":1.4,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"肉末萝卜粉丝","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"芹菜鸡蛋","c":"蛋类","g":60.0,"k":95.0,"p":6.6,"f":6.4,"ch":2.7,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"肉炒鸡蛋香干","c":"蛋类","g":60.0,"k":95.0,"p":6.6,"f":6.4,"ch":2.7,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"木须圆白菜","c":"素菜","g":120.0,"k":69.0,"p":1.7,"f":4.3,"ch":5.9,"fb":0.8,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"农家小炒鸡","c":"荤菜","g":150.0,"k":351.0,"p":15.6,"f":30.1,"ch":4.7,"fb":0.2,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"醋溜白菜","c":"素菜","g":120.0,"k":69.0,"p":1.7,"f":4.3,"ch":5.9,"fb":0.8,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"香酥鸭腿","c":"荤菜","g":150.0,"k":355.0,"p":19.2,"f":29.3,"ch":3.5,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"川味回锅肉","c":"荤菜","g":150.0,"k":272.0,"p":22.4,"f":17.2,"ch":6.8,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"素炒快菜","c":"素菜","g":120.0,"k":87.0,"p":1.6,"f":7.4,"ch":3.6,"fb":0.9,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"水煮肉","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"芹菜炒肉","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"蒜蓉娃娃菜","c":"素菜","g":120.0,"k":86.0,"p":1.6,"f":7.4,"ch":3.5,"fb":0.8,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"红烧排骨","c":"荤菜","g":150.0,"k":379.0,"p":16.8,"f":30.0,"ch":10.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"醋烹豆芽","c":"素菜","g":120.0,"k":67.0,"p":2.3,"f":4.3,"ch":5.4,"fb":0.8,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"泡椒仔鸡","c":"荤菜","g":150.0,"k":345.0,"p":15.1,"f":29.7,"ch":4.6,"fb":0.2,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"肉炒有机菜花","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"清炒小白菜","c":"素菜","g":120.0,"k":54.0,"p":1.7,"f":3.7,"ch":3.7,"fb":0.8,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"羊肉炒娃娃菜","c":"荤菜","g":150.0,"k":309.0,"p":23.5,"f":22.5,"ch":3.2,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"炸薯饼","c":"面点","g":80.0,"k":299.0,"p":7.5,"f":8.2,"ch":50.2,"fb":1.4,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"黄金鸡柳","c":"炸烤类","g":100.0,"k":188.0,"p":13.2,"f":14.1,"ch":2.2,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"炸鱼排","c":"炸烤类","g":100.0,"k":182.0,"p":13.8,"f":13.3,"ch":1.7,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"羊肉炒油菜","c":"荤菜","g":150.0,"k":309.0,"p":23.5,"f":22.5,"ch":3.2,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"黑椒鸡块","c":"炸烤类","g":100.0,"k":188.0,"p":13.2,"f":14.1,"ch":2.2,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"红烧鳕鱼","c":"荤菜","g":150.0,"k":218.0,"p":16.7,"f":12.6,"ch":9.5,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"干锅口蘑","c":"素菜","g":120.0,"k":198.0,"p":5.3,"f":18.0,"ch":4.6,"fb":2.4,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"香脆薯饼","c":"面点","g":80.0,"k":257.0,"p":7.4,"f":3.8,"ch":49.7,"fb":1.4,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"鸡腿肉汉堡","c":"荤菜","g":150.0,"k":282.0,"p":19.8,"f":21.1,"ch":3.2,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"上校鸡块","c":"炸烤类","g":100.0,"k":188.0,"p":13.2,"f":14.1,"ch":2.2,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"酸菜羊肉卷","c":"面点","g":80.0,"k":165.0,"p":12.5,"f":12.0,"ch":1.7,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"川香鸭柳","c":"荤菜","g":150.0,"k":355.0,"p":19.2,"f":29.3,"ch":3.5,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"焗什锦","c":"素菜","g":120.0,"k":345.0,"p":10.0,"f":16.6,"ch":40.0,"fb":1.5,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"鸡腿堡","c":"荤菜","g":150.0,"k":282.0,"p":19.8,"f":21.1,"ch":3.2,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"鸭血粉丝","c":"荤菜","g":150.0,"k":355.0,"p":19.2,"f":29.3,"ch":3.5,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"魔芋烧鸭","c":"荤菜","g":150.0,"k":355.0,"p":19.2,"f":29.3,"ch":3.5,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"炸烹蟹柳","c":"炸烤类","g":100.0,"k":173.0,"p":14.5,"f":11.2,"ch":3.6,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"葡式烤蛋挞","c":"面点","g":80.0,"k":139.0,"p":8.7,"f":9.6,"ch":4.4,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"家乡小炒茄","c":"素菜","g":120.0,"k":145.0,"p":3.2,"f":12.8,"ch":5.2,"fb":1.3,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"红酒牛腩","c":"荤菜","g":150.0,"k":467.0,"p":21.2,"f":41.1,"ch":3.2,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"豉椒牛肉炒饭","c":"主食/饭面","g":200.0,"k":254.0,"p":33.3,"f":10.8,"ch":6.3,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"西红柿牛肉","c":"荤菜","g":150.0,"k":191.0,"p":25.0,"f":8.1,"ch":4.7,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"照烧肉酱炒饭","c":"主食/饭面","g":200.0,"k":338.0,"p":27.7,"f":20.2,"ch":11.3,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"红烩牛腩","c":"荤菜","g":150.0,"k":467.0,"p":21.2,"f":41.1,"ch":3.2,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"蒜蓉芥兰","c":"素菜","g":120.0,"k":56.0,"p":3.0,"f":4.0,"ch":2.8,"fb":1.7,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"湘味炒仔鸡","c":"荤菜","g":150.0,"k":362.0,"p":15.2,"f":32.7,"ch":1.9,"fb":0.2,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"照烧汁炒饭","c":"主食/饭面","g":200.0,"k":398.0,"p":6.5,"f":21.8,"ch":44.2,"fb":0.4,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"酱油炒饭","c":"主食/饭面","g":200.0,"k":377.0,"p":6.5,"f":21.8,"ch":39.0,"fb":0.5,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"香葱牛肉披萨","c":"主食/饭面","g":200.0,"k":254.0,"p":33.3,"f":10.8,"ch":6.3,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"山城辣子鸡","c":"荤菜","g":150.0,"k":441.0,"p":17.5,"f":34.4,"ch":15.4,"fb":0.1,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"口蘑肉酱意大利面","c":"主食/饭面","g":200.0,"k":338.0,"p":27.7,"f":20.2,"ch":11.3,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"什锦腐竹","c":"素菜","g":120.0,"k":290.0,"p":14.4,"f":21.0,"ch":11.4,"fb":1.3,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"小炒杏鲍菇","c":"素菜","g":120.0,"k":83.0,"p":1.5,"f":4.3,"ch":10.7,"fb":2.1,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"番茄肉酱意大利面","c":"主食/饭面","g":200.0,"k":338.0,"p":27.7,"f":20.2,"ch":11.3,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"糟辣子肉末炒饭","c":"主食/饭面","g":200.0,"k":315.0,"p":33.4,"f":17.1,"ch":6.7,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"麻辣一锅鲜","c":"素菜","g":120.0,"k":254.0,"p":9.2,"f":21.3,"ch":7.0,"fb":0.5,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"炒烤鱼豆腐","c":"炸烤类","g":100.0,"k":149.0,"p":13.5,"f":9.2,"ch":3.3,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"蘑菇肉酱意大利面","c":"主食/饭面","g":200.0,"k":338.0,"p":27.7,"f":20.2,"ch":11.3,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"粉蒸肉","c":"荤菜","g":150.0,"k":212.0,"p":27.1,"f":10.5,"ch":2.3,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"豉油生菜","c":"素菜","g":120.0,"k":64.0,"p":1.5,"f":4.5,"ch":4.5,"fb":0.7,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"小炒千叶豆腐","c":"素菜","g":120.0,"k":145.0,"p":12.1,"f":8.9,"ch":4.5,"fb":0.5,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"藤椒鱼","c":"荤菜","g":150.0,"k":199.0,"p":20.6,"f":11.6,"ch":3.2,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"冬笋炒肉片","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"烧椒豆花牛肉","c":"荤菜","g":150.0,"k":191.0,"p":25.0,"f":8.1,"ch":4.7,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"冰川脆皮龙利鱼","c":"荤菜","g":150.0,"k":199.0,"p":20.6,"f":11.6,"ch":3.2,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"双椒五花肉","c":"荤菜","g":150.0,"k":519.0,"p":7.4,"f":52.0,"ch":6.3,"fb":0.6,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"腐竹三鲜煲","c":"素菜","g":120.0,"k":316.0,"p":18.9,"f":21.8,"ch":11.7,"fb":0.5,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"萝卜汆丸子","c":"荤菜","g":150.0,"k":208.0,"p":12.5,"f":8.9,"ch":20.3,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"经典杭帮酱鸭","c":"荤菜","g":150.0,"k":349.0,"p":16.0,"f":28.5,"ch":7.2,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"惹味包浆豆腐","c":"面点","g":80.0,"k":97.0,"p":8.1,"f":5.9,"ch":3.0,"fb":0.3,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"蒜香椒汁排骨","c":"荤菜","g":150.0,"k":401.0,"p":20.7,"f":33.5,"ch":4.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"土豆烧牛肉","c":"荤菜","g":150.0,"k":191.0,"p":25.0,"f":8.1,"ch":4.7,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"豆豉蒸排骨","c":"荤菜","g":150.0,"k":391.0,"p":22.3,"f":32.9,"ch":1.2,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"白菜豆腐丸子","c":"荤菜","g":150.0,"k":208.0,"p":12.5,"f":8.9,"ch":20.3,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"广式葱油鸡","c":"荤菜","g":150.0,"k":367.0,"p":18.9,"f":29.8,"ch":5.7,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"沂蒙山炒鸡","c":"荤菜","g":150.0,"k":340.0,"p":15.7,"f":30.1,"ch":1.9,"fb":0.2,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"小炒黄牛肉","c":"荤菜","g":150.0,"k":191.0,"p":25.0,"f":8.1,"ch":4.7,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"圆白菜炒粉条","c":"汤粥/带馅","g":300.0,"k":171.0,"p":4.2,"f":10.7,"ch":14.8,"fb":2.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"口水鸡","c":"荤菜","g":150.0,"k":406.0,"p":18.5,"f":33.9,"ch":7.0,"fb":0.4,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"水煮肉片","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"杏鲍菇炒肉","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"糯米蒸排骨","c":"荤菜","g":150.0,"k":391.0,"p":22.3,"f":32.9,"ch":1.2,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"培根土豆泥","c":"荤菜","g":150.0,"k":401.0,"p":18.6,"f":34.6,"ch":4.5,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"热拌豆腐","c":"素菜","g":120.0,"k":131.0,"p":12.3,"f":7.8,"ch":3.5,"fb":0.5,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"虎皮凤爪","c":"素菜","g":100.0,"k":262.0,"p":14.0,"f":19.2,"ch":8.4,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"蒜香甜辣鸡翅","c":"荤菜","g":150.0,"k":282.0,"p":19.8,"f":21.1,"ch":3.2,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"鲜椒肉片","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"荷包蛋小炒肉","c":"面点","g":80.0,"k":126.0,"p":13.4,"f":6.8,"ch":2.7,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"虾仁蒸鸡蛋","c":"蛋类","g":60.0,"k":85.0,"p":7.1,"f":5.6,"ch":1.6,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"鱼香茄子","c":"荤菜","g":150.0,"k":199.0,"p":20.6,"f":11.6,"ch":3.2,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"皮蒜薄荷鸡","c":"荤菜","g":150.0,"k":349.0,"p":16.5,"f":30.9,"ch":1.2,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"小炒木耳","c":"素菜","g":120.0,"k":75.0,"p":1.7,"f":4.4,"ch":8.5,"fb":2.6,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"橙汁锅包肉","c":"面点","g":80.0,"k":126.0,"p":13.4,"f":6.8,"ch":2.7,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"香酥鸭","c":"荤菜","g":150.0,"k":355.0,"p":19.2,"f":29.3,"ch":3.5,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"鲜椒肥牛","c":"荤菜","g":150.0,"k":467.0,"p":21.2,"f":41.1,"ch":3.2,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"美极掌中宝","c":"素菜","g":120.0,"k":179.0,"p":19.2,"f":9.1,"ch":5.0,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"绝味神仙鸡","c":"荤菜","g":150.0,"k":350.0,"p":17.5,"f":28.6,"ch":5.7,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"广式白切鸡","c":"荤菜","g":150.0,"k":282.0,"p":19.8,"f":21.1,"ch":3.2,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"水煮牛柳","c":"荤菜","g":150.0,"k":191.0,"p":25.0,"f":8.1,"ch":4.7,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"麻辣香锅","c":"素菜","g":120.0,"k":303.0,"p":6.1,"f":23.7,"ch":16.7,"fb":0.8,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"菜花炒肉","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"尖椒木耳炒鸡蛋","c":"蛋类","g":60.0,"k":95.0,"p":6.6,"f":6.4,"ch":2.7,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"狼牙土豆条","c":"素菜","g":120.0,"k":128.0,"p":2.8,"f":4.4,"ch":20.0,"fb":1.1,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"蒜蓉快菜","c":"素菜","g":120.0,"k":124.0,"p":1.9,"f":11.4,"ch":4.0,"fb":1.1,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"土豆片炒肉","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"小炒肉","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"鸡蛋西葫芦","c":"蛋类","g":60.0,"k":95.0,"p":6.6,"f":6.4,"ch":2.7,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"素炒绿豆芽","c":"素菜","g":120.0,"k":67.0,"p":2.3,"f":4.3,"ch":5.4,"fb":0.8,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"小炒鸡腿肉","c":"荤菜","g":150.0,"k":282.0,"p":19.8,"f":21.1,"ch":3.2,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"白灼菜心","c":"素菜","g":120.0,"k":72.0,"p":3.0,"f":4.7,"ch":5.2,"fb":1.4,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"炝炒快菜","c":"素菜","g":120.0,"k":98.0,"p":1.6,"f":8.6,"ch":3.6,"fb":0.9,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"玉米笋虾仁","c":"荤菜","g":150.0,"k":185.0,"p":22.5,"f":7.0,"ch":8.0,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"肉炒青椒土豆","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"素炒土豆丝","c":"素菜","g":120.0,"k":128.0,"p":2.8,"f":4.4,"ch":20.0,"fb":1.1,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"咖哩鸡块","c":"炸烤类","g":100.0,"k":188.0,"p":13.2,"f":14.1,"ch":2.2,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"冬瓜粉丝","c":"素菜","g":120.0,"k":61.0,"p":0.6,"f":4.4,"ch":5.1,"fb":0.7,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"鸡蛋芹菜","c":"蛋类","g":60.0,"k":95.0,"p":6.6,"f":6.4,"ch":2.7,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"肉末白菜豆腐","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"红烧牛肉丸","c":"荤菜","g":150.0,"k":211.0,"p":20.2,"f":9.7,"ch":10.6,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"蒜黄鸭血","c":"荤菜","g":150.0,"k":355.0,"p":19.2,"f":29.3,"ch":3.5,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"香芹腐竹","c":"素菜","g":120.0,"k":286.0,"p":16.8,"f":19.9,"ch":10.6,"fb":0.9,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"清汤鱼丸","c":"汤粥/带馅","g":300.0,"k":148.0,"p":14.1,"f":8.8,"ch":3.2,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"牛肉丸","c":"荤菜","g":150.0,"k":191.0,"p":25.0,"f":8.1,"ch":4.7,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"肉炒平菇","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"肉西葫芦","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"鸡蛋笋片","c":"蛋类","g":60.0,"k":95.0,"p":6.6,"f":6.4,"ch":2.7,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"孜然鸡柳","c":"炸烤类","g":100.0,"k":188.0,"p":13.2,"f":14.1,"ch":2.2,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"回锅肉","c":"荤菜","g":150.0,"k":272.0,"p":22.4,"f":17.2,"ch":6.8,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"白菜豆泡","c":"素菜","g":120.0,"k":69.0,"p":1.7,"f":4.3,"ch":5.9,"fb":0.8,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"肉片炒葱头","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"咕咾肉","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"青笋鸡丁","c":"荤菜","g":150.0,"k":235.0,"p":16.2,"f":15.8,"ch":7.3,"fb":0.9,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"腊肠炒蒜台","c":"荤菜","g":150.0,"k":489.0,"p":15.0,"f":41.1,"ch":15.5,"fb":1.2,"n":1.0,"w":1.0,"s":"食谱计算法·高"},{"d":"肉炖腐竹结","c":"荤菜","g":150.0,"k":199.0,"p":21.4,"f":10.9,"ch":3.8,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"肉炒千张","c":"荤菜","g":150.0,"k":236.0,"p":25.1,"f":12.8,"ch":5.1,"fb":0.0,"n":1.0,"w":1.0,"s":"食谱计算法·中"},{"d":"清炒圆白菜","c":"素菜","g":120.0,"k":54.0,"p":1.7,"f":3.7,"ch":3.7,"fb":0.8,"n":1.0,"w":1.0,"s":"食谱计算法·中"}]};
+
+</script>
+<script>
+/* ============================================================
+   03 · 学生营养（独立站）
+   数据：data.js 里的 window.__NUTRI__（nutrition / recommend / forecast / dishes）
+   图表：../assets/js/charts.js（纯手写 SVG，无第三方依赖）
+   ============================================================ */
+(function () {
+  'use strict';
+
+  const D = window.__NUTRI__ || {};
+  const N = D.nutrition || { students: [] };
+  const R = D.recommend || { students: [] };
+  const F = { generated_at: (D.recommend || {}).generated_at };
+  const DISH = D.dishes || [];
+  const STUDENTS = N.students || [];
+  const RECS = R.students || [];
+
+  const esc = function (s) {
+    return String(s === null || s === undefined ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  };
+  const fmt = function (v, d) {
+    const n = Number(v);
+    if (!isFinite(n)) return '--';
+    return n.toFixed(d === undefined ? 0 : d).replace(/\.0+$/, '');
+  };
+
+  /* 学生 ↔ 推荐按 id 对齐；排序按综合分从高到低 */
+  const byScore = STUDENTS.slice().sort(function (a, b) { return b.score - a.score; });
+  const recById = {};
+  RECS.forEach(function (r) { recById[r.student.id] = r; });
+
+  const HASH_TAB = (location.hash || '').replace('#', '');
+
+  /* ---- 角色与登录态 ------------------------------------------------
+     学生视图（默认）：必须先登录，只看得到自己的数据
+     管理视图：总控平台跳转时带 ?role=admin，可看全员与全员报表
+  ------------------------------------------------------------------ */
+  const IS_ADMIN = /[?&]role=admin/.test(location.search) || HASH_TAB === 'admin';
+  const LOCKED = !IS_ADMIN;
+  const SESS_KEY = 'nutri.session.v1';
+  const DEMO_PASS = '123456';
+  function readSession() {
+    try { return JSON.parse(localStorage.getItem(SESS_KEY) || 'null'); } catch (e) { return null; }
+  }
+  function writeSession(v) {
+    try { v ? localStorage.setItem(SESS_KEY, JSON.stringify(v)) : localStorage.removeItem(SESS_KEY); } catch (e) {}
+  }
+  let SESSION = IS_ADMIN ? null : readSession();
+  const ADMIN_FLAG = 'nutri.fromAdmin';
+  const bindBackAdmin = function (root) {
+    const b = root.querySelector('#btn-back-admin');
+    if (b) b.onclick = function () {
+      try { sessionStorage.removeItem(ADMIN_FLAG); } catch (e) {}
+      location.href = location.pathname + '?role=admin' + (location.hash || '');
+    };
+  };
+  const findStu = function (id) {
+    return STUDENTS.filter(function (x) { return x.id === id || x.card_no === id; })[0] || null;
+  };
+  if (SESSION && !findStu(SESSION.id)) SESSION = null;
+  /* 演示用：?demo=S2023001 可直接以某学生身份进入（省得每次输密码） */
+  const DEMO_AS = (location.search.match(/[?&]demo=([^&]+)/) || [])[1];
+  if (!IS_ADMIN && DEMO_AS) {
+    const _u = findStu(decodeURIComponent(DEMO_AS));
+    if (_u) SESSION = { id: _u.id, name: _u.name, ts: Date.now(), demo: true };
+  }
+
+  /* ------------------------------------------------------------ 公共块 */
+  function hero(tag, title, desc, stats) {
+    return '<section class="hero">' +
+      '<div><span class="tag">' + esc(tag) + '</span><h1>' + esc(title) + '</h1><p>' + desc + '</p></div>' +
+      '<div class="stats">' + stats.map(function (s) {
+        return '<div class="stat"><div class="k">' + esc(s.k) + '</div>' +
+          '<div class="v">' + esc(s.v) + (s.u ? '<small>' + esc(s.u) + '</small>' : '') + '</div></div>';
+      }).join('') + '</div></section>';
+  }
+
+  function kpi(k, v, unit, sub, tone) {
+    return '<div class="kpi ' + (tone || '') + '"><div class="k">' + icon(k.icon, 14) + esc(k.label) + '</div>' +
+      '<div class="v">' + esc(v) + (unit ? '<small>' + esc(unit) + '</small>' : '') + '</div>' +
+      (sub ? '<div class="s">' + esc(sub) + '</div>' : '') + '</div>';
+  }
+
+  function avg(arr) {
+    if (!arr.length) return 0;
+    return arr.reduce(function (a, b) { return a + b; }, 0) / arr.length;
+  }
+
+  /* --------------------------------------------------- 视图 1：缺口与推荐 */
+  function viewRecommend() {
+    const s = STUDENTS.filter(function (x) { return x.id === state.stu; })[0] || byScore[0];
+    const rec = s ? recById[s.id] : null;
+    const top = s && s.gaps && s.gaps.length ? s.gaps[0] : null;
+
+    const heroStats = [
+      { k: 'STUDENT', v: s ? s.name : '--', u: s ? s.class_name : '' },
+      { k: 'MISSING', v: top ? top.dim : '已达标', u: top ? '缺 ' + fmt(top.amount, 0) + top.unit : '' },
+      { k: 'GO TO', v: rec ? rec.target.window_name : '--', u: rec ? rec.target.floor : '' },
+      { k: 'WAIT', v: rec ? fmt(rec.wait_min, 1) : '--', u: '分钟' }
+    ];
+
+    const pool = LOCKED ? (s ? [s] : []) : byScore;
+    const options = pool.map(function (x) {
+      return '<option value="' + esc(x.id) + '"' + (x.id === state.stu ? ' selected' : '') + '>' +
+        esc(x.class_name) + ' · ' + esc(x.name) + ' — 缺' + esc(x.gaps && x.gaps[0] ? x.gaps[0].dim : '无') + '</option>';
+    }).join('');
+
+    const chain = rec ? rec.reason.map(function (t, i) {
+      return '<li data-i="' + (i + 1) + '">' + esc(t) + '</li>';
+    }).join('') : '<li data-i="1">该生六维全部达标，本周不需要额外推荐</li>';
+
+    const radar = s ? Charts.radar({
+      axes: s.radar.axes.map(function (a, i) { return { label: a, value: s.radar.actual[i] }; }),
+      baseline: s.radar.standard, max: 100, size: 300
+    }) : '';
+
+    const gapRows = (s ? s.gaps : []).map(function (g) {
+      return '<tr><td>' + esc(g.dim) + '</td><td class="num">' + fmt(g.amount, 1) + ' ' + esc(g.unit) + '</td>' +
+        '<td class="num">' + fmt(g.relative * 100, 1) + '%</td><td><span class="badge bad">缺口</span></td></tr>';
+    }).join('') || '<tr><td colspan="4" class="muted">六维全部达标</td></tr>';
+
+    const allRows = RECS.map(function (r) {
+      const on = r.student.id === state.stu;
+      return '<tr' + (on ? ' style="background:rgba(52,211,153,0.08)"' : '') + '>' +
+        '<td>' + esc(r.student.name) + '</td><td class="dim">' + esc(r.student.class_name) + '</td>' +
+        '<td>' + esc(r.gap.dim) + '</td><td>' + esc(r.target.window_id) + '</td>' +
+        '<td>' + esc(r.target.dish) + '</td>' +
+        '<td class="num">' + fmt(r.wait_min, 1) + ' 分</td>' +
+        '<td class="num">' + fmt(r.score * 100, 0) + '</td></tr>';
+    }).join('');
+
+    return hero('Nutrient Gap → Recommend', '缺口与推荐',
+      '缺口来自一卡通点餐记录（六维评分），目标窗口来自实时排队预测，中间由营养表连通 —— ' +
+      '每一句推荐都能倒查回「哪个维度缺多少 → 哪道菜补得上 → 那个窗口要等多久」。', heroStats) +
+
+      '<div class="grid c2">' +
+        '<div class="card pick">' +
+          '<h2>' + icon('target', 15) + '这一顿吃什么<span class="right">RECOMMEND</span></h2>' +
+          '<p class="hint">推荐由缺口排序 + 窗口等待 + 个人口味共同生成，不是随机模板</p>' +
+          '<div class="who"><select id="stu-select">' + options + '</select>' +
+            '<span class="ctx">下次用餐：' + esc(R.day || '') + ' ' + esc(R.meal || '') +
+            ' · 基准时刻 ' + esc(R.now || '') + '</span></div>' +
+          (rec ? (
+            '<div class="headline">' +
+              '<div><div class="go">' + esc(rec.target.floor) + ' ' + esc(rec.target.window_name) + '</div>' +
+                '<div class="dish">' + esc(rec.target.dish) + '</div>' +
+                '<div class="wid">窗口编号 ' + esc(rec.target.window_id) + ' · 匹配度 ' + fmt(rec.score * 100, 0) + '</div></div>' +
+              '<div class="wait"><b>' + fmt(rec.wait_min, 1) + '</b><span>预计等待（分钟）</span></div>' +
+            '</div>' +
+            '<ul class="chain">' + chain + '</ul>'
+          ) : '<p class="muted">该生暂无推荐</p>') +
+        '</div>' +
+
+        '<div class="card">' +
+          '<h2>' + icon('pie', 15) + '六维营养雷达<span class="right">RADAR</span></h2>' +
+          '<p class="hint">虚线为满分基准，实线为本周实际得分</p>' + radar +
+        '</div>' +
+      '</div>' +
+
+      '<div class="grid c2 mt">' +
+        '<div class="card tight">' +
+          '<h2>' + icon('alert', 15) + '缺口明细<span class="right">GAP</span></h2>' +
+          '<p class="hint">只列未达标的维度，按相对缺口从大到小</p>' +
+          '<table><thead><tr><th>维度</th><th class="num">差额</th><th class="num">相对缺口</th><th>状态</th></tr></thead>' +
+          '<tbody>' + gapRows + '</tbody></table>' +
+          '<div class="note">综合得分 <b>' + fmt(s ? s.score : 0, 1) + '</b> 分（' +
+            (s ? esc(s.grade_letter) : '--') + ' 级，年级排名 ' + (s ? esc(s.rank) : '--') + '），' +
+            '本周有数据天数 <b>' + (s ? s.days_with_data : 0) + '</b> 天。缺勤日不计入评分，避免把「没吃饭」算成缺营养。</div>' +
+          '<div style="margin-top:14px"><div class="dim" style="font-size:11px;letter-spacing:1.4px;margin-bottom:6px">营养师建议</div>' +
+            ((s && s.advice) || []).map(function (a) {
+              return '<div style="padding:7px 0;border-top:1px dashed rgba(120,170,255,0.12);font-size:12.5px">' +
+                '<span class="badge">' + esc(a.name) + ' ' + fmt(a.score, 0) + ' 分</span> ' +
+                '<span class="muted">' + esc(a.tip) + '</span></div>';
+            }).join('') + '</div>' +
+        '</div>' +
+
+        (LOCKED
+          ? '<div class="card tight">' +
+              '<h2>' + icon('shield', 15) + '隐私说明<span class="right">PRIVACY</span></h2>' +
+              '<p class="hint">登录后你只能看到自己的记录</p>' +
+              '<div class="note">其他同学的得分、缺口与推荐不会出现在你的界面上。' +
+              '想看全班情况，请让老师从总控平台进入管理视图。</div>' +
+              '<div style="margin-top:14px"><button class="btn" id="go-report">' +
+              icon('book', 15) + ' 生成我的营养周报 →</button></div>' +
+            '</div>'
+          : '<div class="card tight">' +
+              '<h2>' + icon('users', 15) + '全员推荐一览<span class="right">ALL STUDENTS</span></h2>' +
+              '<p class="hint">' + RECS.length + ' 名学生，缺口不同则去处不同</p>' +
+              '<div class="table-wrap"><table><thead><tr><th>学生</th><th>班级</th><th>首要缺口</th>' +
+              '<th>目标窗口</th><th>对应菜品</th><th class="num">等待</th><th class="num">匹配度</th></tr></thead>' +
+              '<tbody>' + allRows + '</tbody></table></div>' +
+            '</div>') +
+      '</div>' +
+
+      '<div class="note"><b>口径说明：</b>菜品营养值来自 <code>data/dishes.csv</code>（食谱计算法，非实验室检测）；' +
+      '消费流水为模拟数据（<code>tools/simulate_traffic.py</code>）；窗口等待为 M/M/1 排队模型推算（<code>tools/simulate_forecast.py</code>）。' +
+      '接真实数据时只需替换 <code>web/data/nutrition.json</code> 与 <code>web/data/recommend.json</code>，本页无需改代码。</div>';
+  }
+
+  /* --------------------------------------------------- 视图 2：六维营养 */
+  function viewPersonal() {
+    const s = STUDENTS.filter(function (x) { return x.id === state.stu; })[0] || byScore[0];
+    const VIS = LOCKED ? (s ? [s] : []) : STUDENTS;
+    const n = VIS.length;
+    const pass = VIS.filter(function (x) { return x.grade_letter === 'A' || x.grade_letter === 'B'; }).length;
+    const dimCount = {};
+    VIS.forEach(function (x) {
+      (x.gaps || []).forEach(function (g) { dimCount[g.dim] = (dimCount[g.dim] || 0) + 1; });
+    });
+    const worst = Object.keys(dimCount).sort(function (a, b) { return dimCount[b] - dimCount[a]; })[0] || '无';
+
+    const axisAvg = (s ? s.radar.axes : []).map(function (a, i) { return avg(VIS.map(function (x) { return x.radar.actual[i]; })); });
+    const avgRadar = s ? Charts.radar({
+      axes: s.radar.axes.map(function (a, i) { return { label: a, value: axisAvg[i] }; }),
+      baseline: s.radar.standard, max: 100, size: 300
+    }) : '';
+
+    const options = byScore.map(function (x) {
+      return '<option value="' + esc(x.id) + '"' + (x.id === state.stu ? ' selected' : '') + '>' +
+        esc(x.class_name) + ' · ' + esc(x.name) + ' — ' + fmt(x.score, 1) + ' 分</option>';
+    }).join('');
+
+    const barItems = byScore.map(function (x) {
+      const t = x.score >= 85 ? 'var(--ok)' : x.score >= 70 ? 'var(--accent2)' : x.score >= 60 ? 'var(--warn)' : 'var(--danger)';
+      return { label: x.name, value: x.score, unit: '分', tone: t };
+    });
+
+    const trend = s ? Charts.line({
+      labels: s.trend.categories, height: 230, width: 620,
+      series: [{ name: '热量 kcal', values: s.trend.kcal, color: 'var(--accent2)', area: true }]
+    }) : '';
+
+    const protTrend = s ? Charts.line({
+      labels: s.trend.categories, height: 230, width: 620,
+      series: [{ name: '蛋白质 g', values: s.trend.protein, color: 'var(--ok)' }]
+    }) : '';
+
+    const rows = byScore.map(function (x) {
+      const v = x.radar.actual;
+      return '<tr><td>' + esc(x.name) + '</td><td class="dim">' + esc(x.class_name) + '</td>' +
+        v.map(function (val, i) { return '<td class="num">' + fmt(val, 0) + '</td>'; }).join('') +
+        '<td class="num"><b>' + fmt(x.score, 1) + '</b></td>' +
+        '<td><span class="grade ' + esc(x.grade_letter) + '">' + esc(x.grade_letter) + '</span></td></tr>';
+    }).join('');
+
+    return hero('Nutrition Scoring', '六维营养分析',
+      '按 DRI（中国居民膳食营养素参考摄入量）与餐次折算（早 25% / 午 35% / 晚 35% / 其他 5%）逐日打分，' +
+      '再按 能量 .25 / 蛋白质 .25 / 脂肪 .15 / 碳水 .10 / 膳食纤维 .10 / 维生素矿物质 .15 加权。',
+      [{ k: 'VIS', v: String(n), u: '人' }, { k: 'AVG SCORE', v: fmt(avg(VIS.map(function (x) { return x.score; })), 1), u: '分' },
+       { k: 'B 级以上', v: String(pass), u: '人' }, { k: 'WEEK', v: (N.meta && N.meta.week) || 'W48', u: '' }]) +
+
+      '<div class="grid c4">' +
+        kpi({ icon: 'target', label: LOCKED ? '我的综合得分' : '全员平均分' }, fmt(avg(VIS.map(function (x) { return x.score; })), 1), '分',
+          n + ' 人中位数 ' + fmt(VIS.map(function (x) { return x.score; }).sort(function (a, b) { return a - b; })[Math.floor(n / 2)], 1), 'ok') +
+        kpi({ icon: 'alert', label: LOCKED ? '我最大的缺口' : '最普遍的缺口' }, worst, '', n ? (dimCount[worst] || 0) + ' / ' + n + ' 人存在' : '', 'warn') +
+        kpi({ icon: 'flame', label: '日均热量中位数' },
+          fmt(avg(VIS.map(function (x) { return x.intake_avg ? x.intake_avg.kcal || 0 : 0; })), 0), 'kcal', '目标 1800–2500 kcal', 'bad') +
+        kpi({ icon: 'shield', label: '数据完整率' },
+          fmt(avg(VIS.map(function (x) { return (x.days_with_data || 0) / 5 * 100; })), 0) + '%', '', '5 个自然日的口径', '') +
+      '</div>' +
+
+      '<div class="grid c2 mt">' +
+        '<div class="card">' +
+          '<h2>' + icon('trend', 15) + '每周综合得分<span class="right">SCORE / STUDENT</span></h2>' +
+          '<p class="hint">A ≥ 85 · B 70–84 · C 60–69 · D &lt; 60</p>' +
+          Charts.bars({ items: barItems, width: 640, height: 250 }) +
+        '</div>' +
+        '<div class="card">' +
+          '<h2>' + icon('pie', 15) + '全员六维均值<span class="right">AVERAGE</span></h2>' +
+          '<p class="hint">全部学生日摄入再评分的平均，用于看食堂整体的结构性短板</p>' + avgRadar +
+        '</div>' +
+      '</div>' +
+
+      '<div class="card mt">' +
+        '<h2>' + icon('user', 15) + '单人明细<span class="right">INDIVIDUAL</span></h2>' +
+        '<p class="hint">选一个人，看他的每日热量与蛋白质曲线</p>' +
+        '<div class="who row" style="margin-bottom:12px"><select id="stu-select">' + options + '</select></div>' +
+        '<div class="grid c2">' +
+          '<div>' + trend + '<div class="dim" style="font-size:11.5px;margin-top:6px">每日总热量（kcal）</div></div>' +
+          '<div>' + protTrend + '<div class="dim" style="font-size:11.5px;margin-top:6px">每日总蛋白质（g）</div></div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="card tight mt">' +
+        '<h2>' + icon('grid', 15) + '全员六维得分表<span class="right">MATRIX</span></h2>' +
+        '<p class="hint">列依次为 能量 / 蛋白质 / 脂肪 / 碳水化合物 / 膳食纤维 / 维生素矿物质</p>' +
+        '<div class="table-wrap"><table><thead><tr><th>学生</th><th>班级</th>' +
+        (s ? s.radar.axes.map(function (a) { return '<th class="num">' + esc(a) + '</th>'; }).join('') : '') +
+        '<th class="num">总分</th><th>等级</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '</div>' +
+
+      '<div class="note"><b>评分规则：</b>能量按 [0.9, 1.1] 区间达标（区间外每偏离 1 扣 200 分）；' +
+      '蛋白质 / 纤维 / 维矿按达成率折算（≥90% 满分，否则线性）；脂肪与碳水按供能比扣分（每偏离 1 个百分点扣 4 分）。' +
+      '完整口径见 <code>docs/营养评分规则.md</code>。</div>';
+  }
+
+  /* --------------------------------------------------- （旧）窗口等待已移出本模块 */
+  function viewLibrary() {
+    const q = state.q.trim();
+    const hit = q ? DISH.filter(function (d) {
+      return d.d.indexOf(q) >= 0 || d.c.indexOf(q) >= 0;
+    }) : DISH;
+    const shown = hit.slice(0, 120);
+    const rows = shown.map(function (d) {
+      const conf = d.s.indexOf('高') >= 0 ? '<span class="badge ok">高</span>'
+        : d.s.indexOf('中') >= 0 ? '<span class="badge warn">中</span>' : '<span class="badge bad">低</span>';
+      return '<tr><td>' + esc(d.d) + '</td><td class="dim">' + esc(d.c) + '</td>' +
+        '<td class="num">' + fmt(d.g, 0) + '</td><td class="num">' + fmt(d.k, 0) + '</td>' +
+        '<td class="num">' + fmt(d.p, 1) + '</td><td class="num">' + fmt(d.f, 1) + '</td>' +
+        '<td class="num">' + fmt(d.ch, 1) + '</td><td class="num">' + fmt(d.fb, 1) + '</td>' +
+        '<td class="num">' + d.w + '</td><td>' + conf + '</td></tr>';
+    }).join('');
+
+    const cats = {};
+    DISH.forEach(function (d) { cats[d.c] = (cats[d.c] || 0) + 1; });
+    const catItems = Object.keys(cats).sort(function (a, b) { return cats[b] - cats[a]; })
+      .map(function (c) { return { label: c, value: cats[c], tone: 'var(--accent)' }; });
+
+    return hero('Nutrition Table', '菜品营养库',
+      '408 道菜品按「配料拆解 + 烹调系数」推算，每份给出热量与四大营养素。' +
+      '营养值不是实验室检测，是按中国食物成分表第 6 版口径算出来的，置信度标在最后一列。',
+      [{ k: 'DISHES', v: String(DISH.length), u: '道' }, { k: 'WINDOWS', v: '56', u: '个窗口' },
+       { k: '高置信', v: String(DISH.filter(function (d) { return d.s.indexOf('高') >= 0; }).length), u: '道' },
+       { k: '单位', v: '每份', u: '非每 100g' }]) +
+
+      '<div class="grid c2">' +
+        '<div class="card">' +
+          '<h2>' + icon('leaf', 15) + '按类别分布<span class="right">BY CATEGORY</span></h2>' +
+          '<p class="hint">排序后能看出食堂的菜品结构（荤菜 / 素菜 / 主食 / 面点 …）</p>' +
+          Charts.bars({ items: catItems, width: 560, height: 260 }) +
+        '</div>' +
+        '<div class="card">' +
+          '<h2>' + icon('info', 15) + '怎么算出来的<span class="right">METHOD</span></h2>' +
+          '<p class="hint">三道门槛决定置信度，避免拍脑袋</p>' +
+          '<table><tbody>' +
+          '<tr><td><span class="badge ok">高</span></td><td>手工写了配料表与烹调方式（如 麻婆豆腐 = 南豆腐 72g + 猪瘦肉 8g + 植物油 10g + 豆瓣 6g + 淀粉 4g）</td></tr>' +
+          '<tr><td><span class="badge warn">中</span></td><td>从菜名识别主料 + 同类烹调系数（清炒 / 红烧 / 油炸 / 清蒸 …）</td></tr>' +
+          '<tr><td><span class="badge bad">低</span></td><td>主料未识别，只能按素菜模板估算 —— 目前 0 道</td></tr>' +
+          '</tbody></table>' +
+          '<div class="note" style="margin-top:12px">份量是每份可食部克数，不是每 100g。' +
+          '烹调油按《学生餐营养指南》WS/T 554 控制在一日 ≤30g 的量级，所以本表的脂肪供能比约 41%，接近真实中式热菜。</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="card tight mt">' +
+        '<div class="row between" style="margin-bottom:10px">' +
+          '<h2 style="margin:0">' + icon('database', 15) + '明细（每份）<span class="right">' + hit.length + ' 道匹配</span></h2>' +
+          '<label class="search">' + icon('search', 14) +
+          '<input id="dish-q" type="search" placeholder="搜菜名或类别，如 豆腐 / 素菜" value="' + esc(q) + '"></label>' +
+        '</div>' +
+        '<div class="table-wrap"><table><thead><tr><th>菜品</th><th>类别</th><th class="num">份量 g</th>' +
+        '<th class="num">热量 kcal</th><th class="num">蛋白 g</th><th class="num">脂肪 g</th>' +
+        '<th class="num">碳水 g</th><th class="num">纤维 g</th><th class="num">窗口数</th><th>置信度</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody></table></div>' +
+        (hit.length > shown.length ? '<p class="dim" style="font-size:12px;margin-top:8px">只显示前 ' +
+          shown.length + ' 条，输入关键词可继续筛选。</p>' : '') +
+      '</div>';
+  }
+
+
+  /* --------------------------------------------------- 视图 3：营养周报 */
+  const DIM2ADV = function (dim) {
+    if (!dim) return '';
+    if (/^维生素|^钙|^铁|^锌/.test(dim)) return '维生素矿物质';
+    return dim;
+  };
+
+  function reportSheet(s) {
+    if (!s) return '<div class="empty">没有学生数据</div>';
+    const rec = recById[s.id] || null;
+    const tipBy = {};
+    ((s.advice) || []).forEach(function (a) { tipBy[a.name] = a.tip; });
+    const tone = s.score >= 85 ? 'ok' : s.score >= 70 ? 'mid' : s.score >= 60 ? 'low' : 'bad';
+
+    const rows6 = s.radar.axes.map(function (a, i) {
+      const v = s.radar.actual[i];
+      const st = v >= 85 ? '达标' : v >= 70 ? '接近' : v >= 60 ? '偏低' : '不足';
+      return '<tr><td>' + esc(a) + '</td><td class="num">' + fmt(v, 0) + '</td>' +
+        '<td><span class="rs ' + (v >= 85 ? 'ok' : v >= 70 ? 'mid' : v >= 60 ? 'low' : 'bad') + '">' + st + '</span></td></tr>';
+    }).join('');
+
+    const SHORT = { '维生素矿物质': '维矿', '碳水化合物': '碳水', '膳食纤维': '纤维' };
+    const radar = Charts.radar({
+      axes: s.radar.axes.map(function (a, i) { return { label: SHORT[a] || a, value: s.radar.actual[i] }; }),
+      baseline: s.radar.standard, max: 100, size: 268
+    });
+
+    const cats = (s.trend && s.trend.categories) || [];
+    const dayRows = cats.map(function (d, i) {
+      return '<tr><td>' + esc(d) + '</td><td class="num">' + fmt(s.trend.kcal[i], 0) + '</td>' +
+        '<td class="num">' + fmt(s.trend.protein[i], 0) + '</td></tr>';
+    }).join('');
+
+    const gaps = (s.gaps || []).slice(0, 3);
+    const gapRows = gaps.length ? gaps.map(function (g) {
+      const FB = { '钙': '每天一份奶或豆制品，再配一份深色蔬菜',
+                   '铁': '红肉、动物肝脏一周两次，配点维C',
+                   '锌': '贝类、坚果、瘦牛肉换着吃',
+                   '维生素C': '每餐一份新鲜蔬菜，饭后加个水果',
+                   '能量': '三餐别省，主食吃够' };
+      const tip = tipBy[g.dim] || tipBy[DIM2ADV(g.dim)] || FB[g.dim] || '按下方推荐菜品补足';
+      return '<tr><td>' + esc(g.dim) + '</td><td class="num">' + fmt(g.amount, 1) + ' ' + esc(g.unit) + '</td>' +
+        '<td class="num">' + fmt(g.relative * 100, 0) + '%</td><td>' + esc(tip) + '</td></tr>';
+    }).join('') : '<tr><td colspan="4">六维全部达标，保持现在的吃法即可</td></tr>';
+
+    const recLine = rec
+      ? '<b>' + esc(rec.target.floor) + ' ' + esc(rec.target.window_name) + ' · ' + esc(rec.target.dish) + '</b>' +
+        '<br><span class="r-soft">为什么是它：' + esc(rec.reason.slice(0, 2).join('；')) + '。</span>'
+      : '<span class="r-soft">本周六维全部达标，无需额外推荐。</span>';
+
+    const verdict = s.score >= 85
+      ? '本周营养状况良好，六维基本达标，继续保持这个搭配。'
+      : s.score >= 70
+        ? '本周总体尚可，' + (gaps[0] ? '主要是' + gaps[0].dim + '没跟上' : '个别维度仍有欠缺') + '，按下面两条建议补一周就能明显改善。'
+        : s.score >= 60
+          ? '本周营养摄入偏弱，' + (gaps[0] ? gaps[0].dim + '缺口最明显' : '多个维度不达标') + '，建议优先把固定搭配吃完整：一份主食 + 一份荤菜 + 一份深色蔬菜。'
+          : '本周营养摄入明显不足，' + (gaps[0] ? gaps[0].dim + '严重缺口' : '多数维度不达标') + '。如果是饭菜不合口味或吃得太赶，建议先保证每餐吃到主食和一份蛋白质。';
+
+    return '<section class="report">' +
+      '<div class="r-head">' +
+        '<div class="r-brand">人大附中 · 智慧食堂</div>' +
+        '<div class="r-title">学生营养周报</div>' +
+        '<div class="r-meta">' +
+          '<span>姓名 <b>' + esc(s.name) + '</b></span>' +
+          '<span>班级 <b>' + esc(s.class_name) + '</b></span>' +
+          '<span>学号 <b>' + esc(s.id) + '</b></span>' +
+          '<span>周期 <b>' + esc((N.meta && N.meta.week) || '2026-W48') + '（11/23–11/27）</b></span>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="r-score ' + tone + '">' +
+        '<div class="r-num">' + fmt(s.score, 1) + '</div>' +
+        '<div class="r-lv"><b>' + esc(s.grade_letter || '--') + ' 级</b>' +
+          '<span>年级排名 ' + esc(s.rank || '--') + ' / ' + STUDENTS.length + '</span></div>' +
+        '<div class="r-sum">本周记录 <b>' + (s.days_with_data || 0) + '</b> 天用餐，' +
+          '六维加权综合得分 <b>' + fmt(s.score, 1) + '</b> 分。' + verdict + '</div>' +
+      '</div>' +
+
+      '<h3>一、六维得分</h3>' +
+      '<div class="r-two">' +
+        '<table class="r-tb"><thead><tr><th>维度</th><th class="num">得分</th><th>状态</th></tr></thead>' +
+        '<tbody>' + rows6 + '</tbody></table>' +
+        '<div class="r-chart">' + radar + '</div>' +
+      '</div>' +
+
+      '<h3>二、每日摄入</h3>' +
+      '<table class="r-tb"><thead><tr><th>日期</th><th class="num">热量 kcal</th><th class="num">蛋白质 g</th></tr></thead>' +
+      '<tbody>' + dayRows + '</tbody></table>' +
+
+      '<h3>三、营养缺口与补法</h3>' +
+      '<table class="r-tb"><thead><tr><th>缺口维度</th><th class="num">差额</th><th class="num">占目标</th><th>怎么补</th></tr></thead>' +
+      '<tbody>' + gapRows + '</tbody></table>' +
+
+      '<h3>四、下一餐推荐</h3>' +
+      '<p class="r-p">' + recLine + '</p>' +
+
+      '<h3>五、给家长的话</h3>' +
+      '<p class="r-p">' + esc(verdict) + '食堂这边每周会按缺口推荐窗口，孩子只要跟着走就能吃到相对合适的菜。' +
+      '如果家里也在管，建议晚餐和周末把缺的那一类补上，一周就能看出差别。</p>' +
+
+      '<div class="r-foot">' +
+        '数据口径：用餐记录来自一卡通消费流水；营养值按配料拆解 + 烹调系数推算（非实验室检测）；' +
+        '六维评分依据《中国居民膳食营养素参考摄入量（2023 版）》与餐次折算（早 25% / 午 35% / 晚 35% / 其他 5%）。' +
+        '本报表仅向学生本人与家长开放。' +
+      '</div>' +
+    '</section>';
+  }
+
+  const REPORT_CSS = 'body{font-family:-apple-system,"PingFang SC",Arial,sans-serif;background:#fff;color:#111;margin:0;padding:28px}' +
+    '.r-head{border-bottom:2px solid #111;padding-bottom:12px;margin-bottom:18px}' +
+    '.r-brand{font-size:12px;letter-spacing:.2em;color:#666}' +
+    '.r-title{font-size:26px;font-weight:700;margin:6px 0 10px}' +
+    '.r-meta{display:flex;gap:22px;font-size:12.5px;color:#444;flex-wrap:wrap}' +
+    '.r-meta b{color:#111}' +
+    '.r-score{display:flex;align-items:center;gap:20px;border:1px solid #ddd;border-radius:10px;padding:16px 18px;margin-bottom:8px}' +
+    '.r-num{font-size:40px;font-weight:700;line-height:1}.r-score.ok .r-num{color:#15803d}.r-score.mid .r-num{color:#0f766e}' +
+    '.r-score.low .r-num{color:#b45309}.r-score.bad .r-num{color:#b91c1c}' +
+    '.r-lv{display:flex;flex-direction:column;font-size:13px;gap:3px}.r-lv span{font-size:11.5px;color:#666}' +
+    '.r-sum{flex:1;font-size:12.5px;line-height:1.7;color:#333}' +
+    'h3{font-size:14px;margin:20px 0 8px;padding-left:8px;border-left:3px solid #0b74c4}' +
+    '.r-tb{width:100%;border-collapse:collapse;font-size:12.5px}' +
+    '.r-tb th,.r-tb td{border-bottom:1px solid #e5e7eb;padding:6px 8px;text-align:left}' +
+    '.r-tb th{background:#f6f7f9;font-weight:600;font-size:11.5px}.r-tb .num{text-align:right;font-variant-numeric:tabular-nums}' +
+    '.r-two{display:flex;gap:18px;align-items:center}.r-two .r-tb{flex:1}' +
+    '.r-chart svg{max-width:250px;height:auto}' +
+    '.rs{font-size:11px;padding:1px 7px;border-radius:9px;border:1px solid #ccc}' +
+    '.rs.ok{color:#15803d;border-color:#15803d}.rs.mid{color:#0f766e;border-color:#0f766e}' +
+    '.rs.low{color:#b45309;border-color:#b45309}.rs.bad{color:#b91c1c;border-color:#b91c1c}' +
+    '.r-p{font-size:12.5px;line-height:1.8;color:#333;margin:6px 0}.r-soft{color:#666;font-size:12px}' +
+    '.r-foot{margin-top:22px;padding-top:10px;border-top:1px solid #e5e7eb;font-size:11px;color:#777;line-height:1.7}' +
+    '@page{size:A4;margin:14mm}';
+
+  function viewReport() {
+    const s = STUDENTS.filter(function (x) { return x.id === state.stu; })[0] || byScore[0];
+    const opts = LOCKED ? '' : '<select id="stu-select" class="r-sel">' +
+      byScore.map(function (x) {
+        return '<option value="' + esc(x.id) + '"' + (x.id === state.stu ? ' selected' : '') + '>' +
+          esc(x.class_name) + ' · ' + esc(x.name) + ' — ' + fmt(x.score, 1) + ' 分</option>';
+      }).join('') + '</select>';
+    return '<div class="report-bar">' + opts +
+        '<button class="btn" id="btn-print">' + icon('download', 15) + ' 打印 / 另存为 PDF</button>' +
+        '<button class="btn ghost" id="btn-dl">' + icon('book', 15) + ' 下载 HTML</button>' +
+        '<span class="r-note">A4 竖版 · 浏览器「另存为 PDF」即可发给家长</span>' +
+      '</div>' + reportSheet(s);
+  }
+
+  /* --------------------------------------------------- 登录页 */
+  function loginScreen() {
+    const demo = STUDENTS.slice(0, 3).map(function (x) {
+      return esc(x.card_no) + '（' + esc(x.name) + '）';
+    }).join(' · ');
+    return '<section class="login">' +
+      '<div class="login-card">' +
+        '<div class="lg-code">03</div>' +
+        '<h1>学生营养 · 登录</h1>' +
+        '<p class="lg-sub">用一卡通号登录，只能查看自己的用餐记录与营养报表。</p>' +
+        '<form id="login-form" autocomplete="off">' +
+          '<label>一卡通号 / 学号<input id="lg-id" autocomplete="username" placeholder="如 S2023001"></label>' +
+          '<label>密码<input id="lg-pw" type="password" autocomplete="current-password" placeholder="演示密码 123456"></label>' +
+          '<div class="lg-err" id="lg-err"></div>' +
+          '<button type="submit" class="btn wide">登录</button>' +
+        '</form>' +
+        '<div class="lg-hint">演示账号：' + demo + ' …<br>密码统一 <b>' + DEMO_PASS + '</b>。' +
+        '正式部署时换成学校统一身份认证，本页只需拿到 <code>SESSION.id</code>。</div>' +
+      '</div></section>';
+  }
+
+  /* --------------------------------------------------------------- 主循环 */
+  const VIEWS = { recommend: viewRecommend, personal: viewPersonal, report: viewReport, library: viewLibrary };
+  const VIEWS_ID = ['recommend', 'personal', 'report', 'library'];
+  const state = {
+    tab: VIEWS_ID.indexOf(HASH_TAB) >= 0 ? HASH_TAB : 'recommend',
+    stu: IS_ADMIN ? (byScore.length ? byScore[0].id : null) : (SESSION ? SESSION.id : null),
+    q: ''
+  };
+  const TABS = LOCKED
+    ? [{ id: 'recommend', label: '我的推荐', icon: 'target' },
+       { id: 'personal', label: '我的营养', icon: 'pie' },
+       { id: 'report', label: '我的周报', icon: 'book' },
+       { id: 'library', label: '菜品营养库', icon: 'leaf' }]
+    : [{ id: 'recommend', label: '缺口与推荐', icon: 'target' },
+       { id: 'personal', label: '六维营养', icon: 'pie' },
+       { id: 'report', label: '全员报表', icon: 'book' },
+       { id: 'library', label: '菜品营养库', icon: 'leaf' }];
+
+  const main = document.getElementById('main');
+  const nav = document.getElementById('tabs');
+
+  function paintNav() {
+    nav.innerHTML = TABS.map(function (t) {
+      return '<button data-tab="' + t.id + '" aria-selected="' + (state.tab === t.id) + '">' +
+        icon(t.icon, 15) + esc(t.label) + '</button>';
+    }).join('');
+  }
+
+  function mount() {
+    nav.querySelectorAll('button').forEach(function (b) {
+      b.onclick = function () {
+        state.tab = b.dataset.tab;
+        if (history.replaceState) history.replaceState(null, '', '#' + state.tab);
+        paintNav();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+    });
+    const sel = main.querySelectorAll('#stu-select');
+    sel.forEach(function (el) {
+      el.onchange = function () {
+        state.stu = el.value;
+        render();
+        window.scrollTo({ top: 320, behavior: 'smooth' });
+      };
+    });
+    const goRep = main.querySelector('#go-report');
+    if (goRep) goRep.onclick = function () {
+      state.tab = 'report';
+      if (history.replaceState) history.replaceState(null, '', '#report');
+      paintNav(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    const btnPrint = main.querySelector('#btn-print');
+    if (btnPrint) btnPrint.onclick = function () { window.print(); };
+    const btnDl = main.querySelector('#btn-dl');
+    if (btnDl) btnDl.onclick = function () {
+      const stu = STUDENTS.filter(function (x) { return x.id === state.stu; })[0];
+      const name = '营养周报_' + (stu ? stu.name : '学生') + '_' + ((N.meta && N.meta.week) || 'W48');
+      const html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>' + esc(name) +
+        '</title><style>' + REPORT_CSS + '</style></head><body>' + reportSheet(stu) + '</body></html>';
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name + '.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    };
+    const q = main.querySelector('#dish-q');
+    if (q) {
+      q.oninput = function () {
+        state.q = q.value;
+        const pos = q.selectionStart;
+        render();
+        const again = main.querySelector('#dish-q');
+        if (again) { again.focus(); again.setSelectionRange(pos, pos); }
+      };
+    }
+  }
+
+  function paintWho() {
+    const who = document.getElementById('whoami');
+    if (!who) return;
+    if (IS_ADMIN) {
+      who.innerHTML = '<span class="wtag">管理视图 · 全员</span><button class="wlink" id="btn-to-student">切换为学生视图</button>';
+      const b0 = who.querySelector('#btn-to-student');
+      if (b0) b0.onclick = function () {
+        // 去掉 ?role=admin 回到学生登录页；单文件版没有 index.html 可回，必须用当前路径
+        try { sessionStorage.setItem(ADMIN_FLAG, '1'); } catch (e) {}
+        location.href = location.pathname + (location.hash || '');
+      };
+      return;
+    }
+    const backAdmin = (function () {
+      try { return sessionStorage.getItem(ADMIN_FLAG) === '1'; } catch (e) { return false; }
+    })();
+    const backBtn = backAdmin
+      ? '<button class="wlink" id="btn-back-admin">返回管理视图</button>'
+      : '';
+    if (!SESSION) {
+      who.innerHTML = backBtn;
+      bindBackAdmin(who);
+      return;
+    }
+    who.innerHTML = '<span class="wtag">' + esc(SESSION.name) + '</span>' + backBtn +
+      '<button class="wlink" id="btn-logout">退出</button>';
+    bindBackAdmin(who);
+    const b = who.querySelector('#btn-logout');
+    if (b) b.onclick = function () {
+      writeSession(null); SESSION = null; state.stu = null; state.tab = 'recommend';
+      paintWho(); render();
+    };
+  }
+
+  function paintLogin() {
+    nav.innerHTML = '';
+    main.innerHTML = loginScreen();
+    const form = main.querySelector('#login-form');
+    const err = main.querySelector('#lg-err');
+    form.onsubmit = function (e) {
+      e.preventDefault();
+      const raw = (main.querySelector('#lg-id').value || '').trim();
+      const pw = (main.querySelector('#lg-pw').value || '').trim();
+      const stu = findStu(raw) || findStu(raw.toUpperCase());
+      if (!stu) { err.textContent = '查不到这个一卡通号，试试 S2023001'; return; }
+      if (pw !== DEMO_PASS) { err.textContent = '密码不对（演示密码 ' + DEMO_PASS + '）'; return; }
+      SESSION = { id: stu.id, name: stu.name, ts: Date.now() };
+      writeSession(SESSION);
+      state.stu = stu.id;
+      state.tab = 'recommend';
+      paintWho();
+      render();
+    };
+    main.querySelector('#lg-id').focus();
+  }
+
+  function render() {
+    if (LOCKED && !SESSION) { paintLogin(); return; }
+    main.innerHTML = (VIEWS[state.tab] || viewRecommend)();
+    mount();
+  }
+
+  paintNav();
+  paintWho();
+  render();
+
+  const stamp = document.getElementById('stamp');
+  if (stamp) {
+    const t = (R.generated_at || F.generated_at || '').replace('T', ' ').slice(0, 16);
+    stamp.textContent = '数据更新 ' + (t || '--');
+  }
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+{
+  "generated_at": "2026-11-27 12:00:00",
+  "granularity_min": 5,
+  "horizon": 6,
+  "windows": [
+    {
+      "id": "1",
+      "name": "1号窗口",
+      "points": [
+        {
+          "ts": "12:05",
+          "people": 0,
+          "wait_min": 0.0,
+          "level": "normal",
+          "confidence": 0.9
+        },
+        {
+          "ts": "12:10",
+          "people": 3,
+          "wait_min": 0.8,
+          "level": "normal",
+          "confidence": 0.88
+        },
+        {
+          "ts": "12:15",
+          "people": 3,
+          "wait_min": 0.8,
+          "level": "normal",
+          "confidence": 0.86
+        },
+        {
+          "ts": "12:20",
+          "people": 2,
+          "wait_min": 0.4,
+          "level": "normal",
+          "confidence": 0.84
+        },
+        {
+          "ts": "12:25",
+          "people": 0,
+          "wait_min": 0.0,
+          "level": "normal",
+          "confidence": 0.82
+        },
+        {
+          "ts": "12:30",
+          "people": 0,
+          "wait_min": 0.0,
+          "level": "normal",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2号窗口",
+      "points": [
+        {
+          "ts": "12:05",
+          "people": 0,
+          "wait_min": 0.0,
+          "level": "normal",
+          "confidence": 0.87
+        },
+        {
+          "ts": "12:10",
+          "people": 3,
+          "wait_min": 30.0,
+          "level": "congested",
+          "confidence": 0.88
+        },
+        {
+          "ts": "12:15",
+          "people": 3,
+          "wait_min": 30.0,
+          "level": "congested",
+          "confidence": 0.86
+        },
+        {
+          "ts": "12:20",
+          "people": 1,
+          "wait_min": 1.1,
+          "level": "normal",
+          "confidence": 0.84
+        },
+        {
+          "ts": "12:25",
+          "people": 0,
+          "wait_min": 0.0,
+          "level": "normal",
+          "confidence": 0.82
+        },
+        {
+          "ts": "12:30",
+          "people": 0,
+          "wait_min": 0.0,
+          "level": "normal",
+          "confidence": 0.77
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "3号窗口",
+      "points": [
+        {
+          "ts": "12:05",
+          "people": 0,
+          "wait_min": 0.0,
+          "level": "normal",
+          "confidence": 0.9
+        },
+        {
+          "ts": "12:10",
+          "people": 3,
+          "wait_min": 5.3,
+          "level": "normal",
+          "confidence": 0.88
+        },
+        {
+          "ts": "12:15",
+          "people": 3,
+          "wait_min": 5.3,
+          "level": "normal",
+          "confidence": 0.86
+        },
+        {
+          "ts": "12:20",
+          "people": 2,
+          "wait_min": 1.5,
+          "level": "normal",
+          "confidence": 0.84
+        },
+        {
+          "ts": "12:25",
+          "people": 0,
+          "wait_min": 0.0,
+          "level": "normal",
+          "confidence": 0.82
+        },
+        {
+          "ts": "12:30",
+          "people": 0,
+          "wait_min": 0.0,
+          "level": "normal",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "4号窗口",
+      "points": [
+        {
+          "ts": "12:05",
+          "people": 0,
+          "wait_min": 0.0,
+          "level": "normal",
+          "confidence": 0.9
+        },
+        {
+          "ts": "12:10",
+          "people": 4,
+          "wait_min": 1.1,
+          "level": "normal",
+          "confidence": 0.88
+        },
+        {
+          "ts": "12:15",
+          "people": 4,
+          "wait_min": 1.1,
+          "level": "normal",
+          "confidence": 0.86
+        },
+        {
+          "ts": "12:20",
+          "people": 2,
+          "wait_min": 0.3,
+          "level": "normal",
+          "confidence": 0.84
+        },
+        {
+          "ts": "12:25",
+          "people": 1,
+          "wait_min": 0.1,
+          "level": "normal",
+          "confidence": 0.82
+        },
+        {
+          "ts": "12:30",
+          "people": 0,
+          "wait_min": 0.0,
+          "level": "normal",
+          "confidence": 0.77
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "5号窗口",
+      "points": [
+        {
+          "ts": "12:05",
+          "people": 0,
+          "wait_min": 0.0,
+          "level": "normal",
+          "confidence": 0.9
+        },
+        {
+          "ts": "12:10",
+          "people": 3,
+          "wait_min": 0.4,
+          "level": "normal",
+          "confidence": 0.88
+        },
+        {
+          "ts": "12:15",
+          "people": 3,
+          "wait_min": 0.4,
+          "level": "normal",
+          "confidence": 0.86
+        },
+        {
+          "ts": "12:20",
+          "people": 2,
+          "wait_min": 0.2,
+          "level": "normal",
+          "confidence": 0.84
+        },
+        {
+          "ts": "12:25",
+          "people": 0,
+          "wait_min": 0.0,
+          "level": "normal",
+          "confidence": 0.82
+        },
+        {
+          "ts": "12:30",
+          "people": 0,
+          "wait_min": 0.0,
+          "level": "normal",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "6号窗口",
+      "points": [
+        {
+          "ts": "12:05",
+          "people": 0,
+          "wait_min": 0.0,
+          "level": "normal",
+          "confidence": 0.87
+        },
+        {
+          "ts": "12:10",
+          "people": 4,
+          "wait_min": 30.0,
+          "level": "congested",
+          "confidence": 0.88
+        },
+        {
+          "ts": "12:15",
+          "people": 3,
+          "wait_min": 30.0,
+          "level": "congested",
+          "confidence": 0.86
+        },
+        {
+          "ts": "12:20",
+          "people": 2,
+          "wait_min": 3.3,
+          "level": "normal",
+          "confidence": 0.84
+        },
+        {
+          "ts": "12:25",
+          "people": 1,
+          "wait_min": 0.8,
+          "level": "normal",
+          "confidence": 0.82
+        },
+        {
+          "ts": "12:30",
+          "people": 0,
+          "wait_min": 0.0,
+          "level": "normal",
+          "confidence": 0.77
+        }
+      ]
+    }
+  ]
+}

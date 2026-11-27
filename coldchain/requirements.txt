@@ -1,0 +1,13 @@
+# 冷链温控预警系统 · Python 依赖
+# 安装：pip install -r requirements.txt
+
+# 串口通信（读取 USB 温度传感器）
+pyserial>=3.5
+
+# Web 监控大屏
+streamlit>=1.40
+streamlit-autorefresh>=1.0.1
+
+# 绘图与数据处理
+plotly>=5.18
+pandas>=2.0

@@ -1,0 +1,3201 @@
+{
+ "generated_at": "2026-11-26 19:16",
+ "day": "2026-11-27",
+ "granularity_min": 5,
+ "horizon": 6,
+ "source": "simulated (M/M/1, 01A 口径)",
+ "windows": [
+  {
+   "id": "1F-L-01",
+   "name": "炸食一号",
+   "floor": "一层",
+   "meal": "午餐",
+   "service_sec": 34.8,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 5,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.52
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 6,
+     "wait_min": 1.7,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.74
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 8,
+     "wait_min": 4.6,
+     "level": "一般",
+     "confidence": 0.87,
+     "rho": 0.89
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 7,
+     "wait_min": 3.2,
+     "level": "一般",
+     "confidence": 0.87,
+     "rho": 0.85
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 6,
+     "wait_min": 1.3,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.69
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 4,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.46
+    }
+   ]
+  },
+  {
+   "id": "1F-L-02",
+   "name": "面食一号",
+   "floor": "一层",
+   "meal": "午餐",
+   "service_sec": 12.0,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 11,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.44
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 15,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.62
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 18,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.74
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 18,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.7
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 14,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.58
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 10,
+     "wait_min": 0.1,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.39
+    }
+   ]
+  },
+  {
+   "id": "1F-L-03",
+   "name": "档口1",
+   "floor": "一层",
+   "meal": "午餐",
+   "service_sec": 12.0,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 10,
+     "wait_min": 0.1,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.41
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 14,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.58
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 17,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.69
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 16,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.66
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 13,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.54
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 9,
+     "wait_min": 0.1,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.36
+    }
+   ]
+  },
+  {
+   "id": "1F-L-04",
+   "name": "档口2",
+   "floor": "一层",
+   "meal": "午餐",
+   "service_sec": 35.28,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 4,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.51
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 6,
+     "wait_min": 1.5,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.72
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 7,
+     "wait_min": 3.7,
+     "level": "一般",
+     "confidence": 0.87,
+     "rho": 0.86
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 7,
+     "wait_min": 2.7,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.82
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 6,
+     "wait_min": 1.2,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.67
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 4,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.45
+    }
+   ]
+  },
+  {
+   "id": "1F-L-05",
+   "name": "档口3",
+   "floor": "一层",
+   "meal": "午餐",
+   "service_sec": 33.76,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 3,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.35
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 4,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.5
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 5,
+     "wait_min": 0.8,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.6
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 5,
+     "wait_min": 0.8,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.57
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 4,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.47
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 3,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.31
+    }
+   ]
+  },
+  {
+   "id": "1F-L-06",
+   "name": "档口4",
+   "floor": "一层",
+   "meal": "午餐",
+   "service_sec": 37.12,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 4,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.44
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 5,
+     "wait_min": 1.0,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.63
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 6,
+     "wait_min": 1.9,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.75
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 6,
+     "wait_min": 1.5,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.71
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 5,
+     "wait_min": 0.9,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.59
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 3,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.39
+    }
+   ]
+  },
+  {
+   "id": "1F-L-07",
+   "name": "档口5",
+   "floor": "一层",
+   "meal": "午餐",
+   "service_sec": 12.0,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 13,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.51
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 18,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.72
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 21,
+     "wait_min": 1.2,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.86
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 20,
+     "wait_min": 0.9,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.81
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 17,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.67
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 11,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.45
+    }
+   ]
+  },
+  {
+   "id": "1F-L-08",
+   "name": "档口6",
+   "floor": "一层",
+   "meal": "午餐",
+   "service_sec": 36.16,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 3,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.42
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 5,
+     "wait_min": 0.9,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.59
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 6,
+     "wait_min": 1.4,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.7
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 6,
+     "wait_min": 1.2,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.67
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 5,
+     "wait_min": 0.7,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.55
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 3,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.37
+    }
+   ]
+  },
+  {
+   "id": "1F-L-09",
+   "name": "档口7",
+   "floor": "一层",
+   "meal": "午餐",
+   "service_sec": 37.36363636363637,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 4,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.49
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 6,
+     "wait_min": 1.4,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.69
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 7,
+     "wait_min": 2.9,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.82
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 6,
+     "wait_min": 2.3,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.78
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 5,
+     "wait_min": 1.1,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.64
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 3,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.43
+    }
+   ]
+  },
+  {
+   "id": "1F-L-10",
+   "name": "档口8",
+   "floor": "一层",
+   "meal": "午餐",
+   "service_sec": 31.12,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 5,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.51
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 7,
+     "wait_min": 1.4,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.72
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 8,
+     "wait_min": 3.3,
+     "level": "一般",
+     "confidence": 0.87,
+     "rho": 0.86
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 8,
+     "wait_min": 2.4,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.82
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 6,
+     "wait_min": 1.1,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.67
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 4,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.45
+    }
+   ]
+  },
+  {
+   "id": "1F-L-11",
+   "name": "档口9",
+   "floor": "一层",
+   "meal": "午餐",
+   "service_sec": 12.0,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 13,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.54
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 19,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.76
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 23,
+     "wait_min": 2.1,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.91
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 22,
+     "wait_min": 1.3,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.87
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 18,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.71
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 12,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.48
+    }
+   ]
+  },
+  {
+   "id": "1F-L-12",
+   "name": "档口10",
+   "floor": "一层",
+   "meal": "午餐",
+   "service_sec": 16.833333333333332,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 9,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.53
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 13,
+     "wait_min": 0.8,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.75
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 16,
+     "wait_min": 2.3,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.89
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 15,
+     "wait_min": 1.6,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.85
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 12,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.7
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 8,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.47
+    }
+   ]
+  },
+  {
+   "id": "3F-L-01",
+   "name": "档口1",
+   "floor": "三层",
+   "meal": "午餐",
+   "service_sec": 38.666666666666664,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 4,
+     "wait_min": 0.8,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.57
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 6,
+     "wait_min": 2.6,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.8
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 7,
+     "wait_min": 10.1,
+     "level": "拥堵",
+     "confidence": 0.87,
+     "rho": 0.94
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 7,
+     "wait_min": 6.8,
+     "level": "一般",
+     "confidence": 0.87,
+     "rho": 0.91
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 6,
+     "wait_min": 1.9,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.75
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 4,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.5
+    }
+   ]
+  },
+  {
+   "id": "3F-L-02",
+   "name": "档口2",
+   "floor": "三层",
+   "meal": "午餐",
+   "service_sec": 32.21621621621622,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 5,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.54
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 7,
+     "wait_min": 1.8,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.77
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 9,
+     "wait_min": 6.2,
+     "level": "一般",
+     "confidence": 0.87,
+     "rho": 0.92
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 8,
+     "wait_min": 3.8,
+     "level": "一般",
+     "confidence": 0.87,
+     "rho": 0.88
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 7,
+     "wait_min": 1.4,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.72
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 4,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.48
+    }
+   ]
+  },
+  {
+   "id": "3F-L-03",
+   "name": "档口3",
+   "floor": "三层",
+   "meal": "午餐",
+   "service_sec": 33.6,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 4,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.41
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 5,
+     "wait_min": 0.8,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.58
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 6,
+     "wait_min": 1.2,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.69
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 6,
+     "wait_min": 1.1,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.65
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 5,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.54
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 3,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.36
+    }
+   ]
+  },
+  {
+   "id": "3F-L-04",
+   "name": "档口4",
+   "floor": "三层",
+   "meal": "午餐",
+   "service_sec": 33.6,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 4,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.46
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 6,
+     "wait_min": 1.0,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.65
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 7,
+     "wait_min": 1.9,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.77
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 7,
+     "wait_min": 1.6,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.74
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 5,
+     "wait_min": 0.9,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.6
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 4,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.41
+    }
+   ]
+  },
+  {
+   "id": "3F-L-05",
+   "name": "档口5",
+   "floor": "三层",
+   "meal": "午餐",
+   "service_sec": 33.6,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 3,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.39
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 5,
+     "wait_min": 0.7,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.55
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 6,
+     "wait_min": 1.1,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.66
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 6,
+     "wait_min": 0.9,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.63
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 5,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.52
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 3,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.35
+    }
+   ]
+  },
+  {
+   "id": "3F-L-06",
+   "name": "档口6",
+   "floor": "三层",
+   "meal": "午餐",
+   "service_sec": 39.7,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 4,
+     "wait_min": 0.9,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.56
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 6,
+     "wait_min": 2.7,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.8
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 7,
+     "wait_min": 10.4,
+     "level": "拥堵",
+     "confidence": 0.87,
+     "rho": 0.94
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 7,
+     "wait_min": 6.6,
+     "level": "一般",
+     "confidence": 0.87,
+     "rho": 0.91
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 6,
+     "wait_min": 1.9,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.75
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 4,
+     "wait_min": 0.7,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.5
+    }
+   ]
+  },
+  {
+   "id": "3F-L-07",
+   "name": "档口7",
+   "floor": "三层",
+   "meal": "午餐",
+   "service_sec": 35.2,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 4,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.47
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 6,
+     "wait_min": 1.2,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.67
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 7,
+     "wait_min": 2.3,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.8
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 6,
+     "wait_min": 1.8,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.76
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 5,
+     "wait_min": 1.0,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.62
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 4,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.42
+    }
+   ]
+  },
+  {
+   "id": "3F-L-08",
+   "name": "档口8",
+   "floor": "三层",
+   "meal": "午餐",
+   "service_sec": 31.62962962962963,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 5,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.48
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 6,
+     "wait_min": 1.1,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.68
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 8,
+     "wait_min": 2.2,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.81
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 7,
+     "wait_min": 1.8,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.77
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 6,
+     "wait_min": 0.9,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.63
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 4,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.42
+    }
+   ]
+  },
+  {
+   "id": "3F-L-09",
+   "name": "档口9",
+   "floor": "三层",
+   "meal": "午餐",
+   "service_sec": 12.0,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 9,
+     "wait_min": 0.1,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.37
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 13,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.53
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 16,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.63
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 15,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.6
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 12,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.5
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 8,
+     "wait_min": 0.1,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.33
+    }
+   ]
+  },
+  {
+   "id": "3F-L-10",
+   "name": "档口10",
+   "floor": "三层",
+   "meal": "午餐",
+   "service_sec": 12.0,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 10,
+     "wait_min": 0.1,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.41
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 15,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.59
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 17,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.7
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 17,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.66
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 14,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.55
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 9,
+     "wait_min": 0.1,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.37
+    }
+   ]
+  },
+  {
+   "id": "3F-L-11",
+   "name": "档口11",
+   "floor": "三层",
+   "meal": "午餐",
+   "service_sec": 12.0,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 13,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.52
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 19,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.74
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 22,
+     "wait_min": 1.6,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.89
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 21,
+     "wait_min": 1.1,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.84
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 17,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.69
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 12,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.46
+    }
+   ]
+  },
+  {
+   "id": "2F-L-01",
+   "name": "档口1",
+   "floor": "二层",
+   "meal": "午餐",
+   "service_sec": 20.0,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 7,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.44
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 9,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.62
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 11,
+     "wait_min": 0.9,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.74
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 11,
+     "wait_min": 0.8,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.7
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 9,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.58
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 6,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.39
+    }
+   ]
+  },
+  {
+   "id": "2F-L-02",
+   "name": "档口3",
+   "floor": "二层",
+   "meal": "午餐",
+   "service_sec": 26.333333333333332,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 7,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.58
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 9,
+     "wait_min": 2.1,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.82
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 11,
+     "wait_min": 6.9,
+     "level": "一般",
+     "confidence": 0.87,
+     "rho": 0.94
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 11,
+     "wait_min": 6.5,
+     "level": "一般",
+     "confidence": 0.87,
+     "rho": 0.94
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 9,
+     "wait_min": 1.5,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.77
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 6,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.52
+    }
+   ]
+  },
+  {
+   "id": "2F-L-03",
+   "name": "档口5",
+   "floor": "二层",
+   "meal": "午餐",
+   "service_sec": 35.86666666666667,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 4,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.48
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 6,
+     "wait_min": 1.3,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.68
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 7,
+     "wait_min": 2.7,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.82
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 7,
+     "wait_min": 2.1,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.78
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 5,
+     "wait_min": 1.1,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.64
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 4,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.43
+    }
+   ]
+  },
+  {
+   "id": "2F-L-04",
+   "name": "档口6",
+   "floor": "二层",
+   "meal": "午餐",
+   "service_sec": 27.566666666666666,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 6,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.54
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 8,
+     "wait_min": 1.5,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.76
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 10,
+     "wait_min": 4.5,
+     "level": "一般",
+     "confidence": 0.87,
+     "rho": 0.91
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 9,
+     "wait_min": 2.9,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.86
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 8,
+     "wait_min": 1.1,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.71
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 5,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.48
+    }
+   ]
+  },
+  {
+   "id": "2F-L-05",
+   "name": "档口7",
+   "floor": "二层",
+   "meal": "午餐",
+   "service_sec": 28.633333333333333,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 4,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.38
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 6,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.54
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 7,
+     "wait_min": 0.9,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.65
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 6,
+     "wait_min": 0.8,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.62
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 5,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.5
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 4,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.34
+    }
+   ]
+  },
+  {
+   "id": "2F-L-06",
+   "name": "档口8",
+   "floor": "二层",
+   "meal": "午餐",
+   "service_sec": 19.666666666666668,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 8,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.52
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 11,
+     "wait_min": 0.9,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.73
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 13,
+     "wait_min": 2.3,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.88
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 13,
+     "wait_min": 1.7,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.83
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 10,
+     "wait_min": 0.7,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.68
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 7,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.46
+    }
+   ]
+  },
+  {
+   "id": "2F-L-07",
+   "name": "档口9",
+   "floor": "二层",
+   "meal": "午餐",
+   "service_sec": 22.266666666666666,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 6,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.46
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 9,
+     "wait_min": 0.7,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.65
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 10,
+     "wait_min": 1.3,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.77
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 10,
+     "wait_min": 1.0,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.74
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 8,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.6
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 5,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.4
+    }
+   ]
+  },
+  {
+   "id": "2F-L-08",
+   "name": "档口10",
+   "floor": "二层",
+   "meal": "午餐",
+   "service_sec": 14.8,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 9,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.43
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 12,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.6
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 15,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.72
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 14,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.69
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 11,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.56
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 8,
+     "wait_min": 0.1,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.38
+    }
+   ]
+  },
+  {
+   "id": "2F-L-09",
+   "name": "档口11",
+   "floor": "二层",
+   "meal": "午餐",
+   "service_sec": 14.8,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 9,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.44
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 13,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.62
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 15,
+     "wait_min": 0.7,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.75
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 14,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.71
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 12,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.58
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 8,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.39
+    }
+   ]
+  },
+  {
+   "id": "2F-L-10",
+   "name": "档口12",
+   "floor": "二层",
+   "meal": "午餐",
+   "service_sec": 27.333333333333332,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 5,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.46
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 7,
+     "wait_min": 0.9,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.65
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 9,
+     "wait_min": 1.6,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.78
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 8,
+     "wait_min": 1.3,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.74
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 7,
+     "wait_min": 0.7,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.61
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 4,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.41
+    }
+   ]
+  },
+  {
+   "id": "2F-L-11",
+   "name": "档口13",
+   "floor": "二层",
+   "meal": "午餐",
+   "service_sec": 34.65,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 4,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.45
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 5,
+     "wait_min": 1.0,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.63
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 7,
+     "wait_min": 1.8,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.76
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 6,
+     "wait_min": 1.5,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.72
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 5,
+     "wait_min": 0.8,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.59
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 3,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.4
+    }
+   ]
+  },
+  {
+   "id": "2F-L-12",
+   "name": "档口14",
+   "floor": "二层",
+   "meal": "午餐",
+   "service_sec": 39.6,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 3,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.46
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 5,
+     "wait_min": 1.3,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.65
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 6,
+     "wait_min": 2.4,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.78
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 6,
+     "wait_min": 1.9,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.74
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 5,
+     "wait_min": 1.0,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.61
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 3,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.41
+    }
+   ]
+  },
+  {
+   "id": "2F-L-13",
+   "name": "档口15",
+   "floor": "二层",
+   "meal": "午餐",
+   "service_sec": 33.6,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 4,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.43
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 5,
+     "wait_min": 0.9,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.61
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 6,
+     "wait_min": 1.5,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.73
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 6,
+     "wait_min": 1.3,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.69
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 5,
+     "wait_min": 0.7,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.57
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 3,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.38
+    }
+   ]
+  },
+  {
+   "id": "2F-L-14",
+   "name": "档口16",
+   "floor": "二层",
+   "meal": "午餐",
+   "service_sec": 30.6,
+   "points": [
+    {
+     "ts": "2026-11-27T11:40",
+     "people": 5,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.54
+    },
+    {
+     "ts": "2026-11-27T11:45",
+     "people": 8,
+     "wait_min": 1.7,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.77
+    },
+    {
+     "ts": "2026-11-27T11:50",
+     "people": 9,
+     "wait_min": 5.8,
+     "level": "一般",
+     "confidence": 0.87,
+     "rho": 0.92
+    },
+    {
+     "ts": "2026-11-27T11:55",
+     "people": 9,
+     "wait_min": 3.6,
+     "level": "一般",
+     "confidence": 0.87,
+     "rho": 0.88
+    },
+    {
+     "ts": "2026-11-27T12:00",
+     "people": 7,
+     "wait_min": 1.3,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.72
+    },
+    {
+     "ts": "2026-11-27T12:05",
+     "people": 5,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.48
+    }
+   ]
+  },
+  {
+   "id": "1F-B-01",
+   "name": "档口1",
+   "floor": "一层",
+   "meal": "早餐",
+   "service_sec": 18.666666666666668,
+   "points": [
+    {
+     "ts": "2026-11-27T07:00",
+     "people": 8,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.52
+    },
+    {
+     "ts": "2026-11-27T07:05",
+     "people": 12,
+     "wait_min": 0.8,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.73
+    },
+    {
+     "ts": "2026-11-27T07:10",
+     "people": 14,
+     "wait_min": 2.1,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.87
+    },
+    {
+     "ts": "2026-11-27T07:15",
+     "people": 13,
+     "wait_min": 1.5,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.83
+    },
+    {
+     "ts": "2026-11-27T07:20",
+     "people": 11,
+     "wait_min": 0.7,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.68
+    },
+    {
+     "ts": "2026-11-27T07:25",
+     "people": 7,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.46
+    }
+   ]
+  },
+  {
+   "id": "1F-B-02",
+   "name": "档口2",
+   "floor": "一层",
+   "meal": "早餐",
+   "service_sec": 19.142857142857142,
+   "points": [
+    {
+     "ts": "2026-11-27T07:00",
+     "people": 7,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.45
+    },
+    {
+     "ts": "2026-11-27T07:05",
+     "people": 10,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.63
+    },
+    {
+     "ts": "2026-11-27T07:10",
+     "people": 12,
+     "wait_min": 1.0,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.76
+    },
+    {
+     "ts": "2026-11-27T07:15",
+     "people": 11,
+     "wait_min": 0.8,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.72
+    },
+    {
+     "ts": "2026-11-27T07:20",
+     "people": 9,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.59
+    },
+    {
+     "ts": "2026-11-27T07:25",
+     "people": 6,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.4
+    }
+   ]
+  },
+  {
+   "id": "1F-B-03",
+   "name": "档口3",
+   "floor": "一层",
+   "meal": "早餐",
+   "service_sec": 16.0,
+   "points": [
+    {
+     "ts": "2026-11-27T07:00",
+     "people": 8,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.43
+    },
+    {
+     "ts": "2026-11-27T07:05",
+     "people": 12,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.62
+    },
+    {
+     "ts": "2026-11-27T07:10",
+     "people": 14,
+     "wait_min": 0.7,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.73
+    },
+    {
+     "ts": "2026-11-27T07:15",
+     "people": 13,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.7
+    },
+    {
+     "ts": "2026-11-27T07:20",
+     "people": 11,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.57
+    },
+    {
+     "ts": "2026-11-27T07:25",
+     "people": 7,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.38
+    }
+   ]
+  },
+  {
+   "id": "1F-B-04",
+   "name": "档口4",
+   "floor": "一层",
+   "meal": "早餐",
+   "service_sec": 19.0,
+   "points": [
+    {
+     "ts": "2026-11-27T07:00",
+     "people": 8,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.51
+    },
+    {
+     "ts": "2026-11-27T07:05",
+     "people": 11,
+     "wait_min": 0.8,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.72
+    },
+    {
+     "ts": "2026-11-27T07:10",
+     "people": 14,
+     "wait_min": 1.9,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.86
+    },
+    {
+     "ts": "2026-11-27T07:15",
+     "people": 13,
+     "wait_min": 1.4,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.82
+    },
+    {
+     "ts": "2026-11-27T07:20",
+     "people": 11,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.67
+    },
+    {
+     "ts": "2026-11-27T07:25",
+     "people": 7,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.45
+    }
+   ]
+  },
+  {
+   "id": "1F-B-05",
+   "name": "档口5",
+   "floor": "一层",
+   "meal": "早餐",
+   "service_sec": 19.0,
+   "points": [
+    {
+     "ts": "2026-11-27T07:00",
+     "people": 8,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.51
+    },
+    {
+     "ts": "2026-11-27T07:05",
+     "people": 11,
+     "wait_min": 0.8,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.72
+    },
+    {
+     "ts": "2026-11-27T07:10",
+     "people": 14,
+     "wait_min": 2.0,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.86
+    },
+    {
+     "ts": "2026-11-27T07:15",
+     "people": 13,
+     "wait_min": 1.5,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.82
+    },
+    {
+     "ts": "2026-11-27T07:20",
+     "people": 11,
+     "wait_min": 0.7,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.67
+    },
+    {
+     "ts": "2026-11-27T07:25",
+     "people": 7,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.45
+    }
+   ]
+  },
+  {
+   "id": "1F-B-06",
+   "name": "档口6",
+   "floor": "一层",
+   "meal": "早餐",
+   "service_sec": 15.0,
+   "points": [
+    {
+     "ts": "2026-11-27T07:00",
+     "people": 10,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.48
+    },
+    {
+     "ts": "2026-11-27T07:05",
+     "people": 14,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.68
+    },
+    {
+     "ts": "2026-11-27T07:10",
+     "people": 16,
+     "wait_min": 1.1,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.81
+    },
+    {
+     "ts": "2026-11-27T07:15",
+     "people": 16,
+     "wait_min": 0.9,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.78
+    },
+    {
+     "ts": "2026-11-27T07:20",
+     "people": 13,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.64
+    },
+    {
+     "ts": "2026-11-27T07:25",
+     "people": 9,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.43
+    }
+   ]
+  },
+  {
+   "id": "1F-B-07",
+   "name": "档口7",
+   "floor": "一层",
+   "meal": "早餐",
+   "service_sec": 28.0,
+   "points": [
+    {
+     "ts": "2026-11-27T07:00",
+     "people": 4,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.36
+    },
+    {
+     "ts": "2026-11-27T07:05",
+     "people": 6,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.51
+    },
+    {
+     "ts": "2026-11-27T07:10",
+     "people": 7,
+     "wait_min": 0.7,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.61
+    },
+    {
+     "ts": "2026-11-27T07:15",
+     "people": 6,
+     "wait_min": 0.7,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.58
+    },
+    {
+     "ts": "2026-11-27T07:20",
+     "people": 5,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.48
+    },
+    {
+     "ts": "2026-11-27T07:25",
+     "people": 3,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.32
+    }
+   ]
+  },
+  {
+   "id": "1F-B-08",
+   "name": "档口8",
+   "floor": "一层",
+   "meal": "早餐",
+   "service_sec": 15.0,
+   "points": [
+    {
+     "ts": "2026-11-27T07:00",
+     "people": 10,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.52
+    },
+    {
+     "ts": "2026-11-27T07:05",
+     "people": 15,
+     "wait_min": 0.7,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.73
+    },
+    {
+     "ts": "2026-11-27T07:10",
+     "people": 17,
+     "wait_min": 1.7,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.87
+    },
+    {
+     "ts": "2026-11-27T07:15",
+     "people": 17,
+     "wait_min": 1.2,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.83
+    },
+    {
+     "ts": "2026-11-27T07:20",
+     "people": 14,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.68
+    },
+    {
+     "ts": "2026-11-27T07:25",
+     "people": 9,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.46
+    }
+   ]
+  },
+  {
+   "id": "1F-D-01",
+   "name": "档口2",
+   "floor": "一层",
+   "meal": "晚餐",
+   "service_sec": 12.0,
+   "points": [
+    {
+     "ts": "2026-11-27T17:10",
+     "people": 12,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.47
+    },
+    {
+     "ts": "2026-11-27T17:15",
+     "people": 17,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.67
+    },
+    {
+     "ts": "2026-11-27T17:20",
+     "people": 20,
+     "wait_min": 0.8,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.8
+    },
+    {
+     "ts": "2026-11-27T17:25",
+     "people": 19,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.76
+    },
+    {
+     "ts": "2026-11-27T17:30",
+     "people": 16,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.62
+    },
+    {
+     "ts": "2026-11-27T17:35",
+     "people": 10,
+     "wait_min": 0.1,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.42
+    }
+   ]
+  },
+  {
+   "id": "1F-D-02",
+   "name": "档口3",
+   "floor": "一层",
+   "meal": "晚餐",
+   "service_sec": 12.0,
+   "points": [
+    {
+     "ts": "2026-11-27T17:10",
+     "people": 14,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.56
+    },
+    {
+     "ts": "2026-11-27T17:15",
+     "people": 20,
+     "wait_min": 0.7,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.79
+    },
+    {
+     "ts": "2026-11-27T17:20",
+     "people": 23,
+     "wait_min": 3.1,
+     "level": "一般",
+     "confidence": 0.87,
+     "rho": 0.94
+    },
+    {
+     "ts": "2026-11-27T17:25",
+     "people": 22,
+     "wait_min": 1.7,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.9
+    },
+    {
+     "ts": "2026-11-27T17:30",
+     "people": 18,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.73
+    },
+    {
+     "ts": "2026-11-27T17:35",
+     "people": 12,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.49
+    }
+   ]
+  },
+  {
+   "id": "1F-D-03",
+   "name": "档口4",
+   "floor": "一层",
+   "meal": "晚餐",
+   "service_sec": 12.0,
+   "points": [
+    {
+     "ts": "2026-11-27T17:10",
+     "people": 14,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.56
+    },
+    {
+     "ts": "2026-11-27T17:15",
+     "people": 20,
+     "wait_min": 0.8,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.79
+    },
+    {
+     "ts": "2026-11-27T17:20",
+     "people": 23,
+     "wait_min": 3.1,
+     "level": "一般",
+     "confidence": 0.87,
+     "rho": 0.94
+    },
+    {
+     "ts": "2026-11-27T17:25",
+     "people": 23,
+     "wait_min": 1.8,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.9
+    },
+    {
+     "ts": "2026-11-27T17:30",
+     "people": 18,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.74
+    },
+    {
+     "ts": "2026-11-27T17:35",
+     "people": 12,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.5
+    }
+   ]
+  },
+  {
+   "id": "1F-D-04",
+   "name": "档口5",
+   "floor": "一层",
+   "meal": "晚餐",
+   "service_sec": 33.76,
+   "points": [
+    {
+     "ts": "2026-11-27T17:10",
+     "people": 4,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.41
+    },
+    {
+     "ts": "2026-11-27T17:15",
+     "people": 5,
+     "wait_min": 0.8,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.58
+    },
+    {
+     "ts": "2026-11-27T17:20",
+     "people": 6,
+     "wait_min": 1.3,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.69
+    },
+    {
+     "ts": "2026-11-27T17:25",
+     "people": 6,
+     "wait_min": 1.1,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.66
+    },
+    {
+     "ts": "2026-11-27T17:30",
+     "people": 5,
+     "wait_min": 0.7,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.54
+    },
+    {
+     "ts": "2026-11-27T17:35",
+     "people": 3,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.36
+    }
+   ]
+  },
+  {
+   "id": "1F-D-05",
+   "name": "档口6",
+   "floor": "一层",
+   "meal": "晚餐",
+   "service_sec": 36.72,
+   "points": [
+    {
+     "ts": "2026-11-27T17:10",
+     "people": 4,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.46
+    },
+    {
+     "ts": "2026-11-27T17:15",
+     "people": 5,
+     "wait_min": 1.1,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.65
+    },
+    {
+     "ts": "2026-11-27T17:20",
+     "people": 6,
+     "wait_min": 2.1,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.77
+    },
+    {
+     "ts": "2026-11-27T17:25",
+     "people": 6,
+     "wait_min": 1.7,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.74
+    },
+    {
+     "ts": "2026-11-27T17:30",
+     "people": 5,
+     "wait_min": 0.9,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.6
+    },
+    {
+     "ts": "2026-11-27T17:35",
+     "people": 3,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.41
+    }
+   ]
+  },
+  {
+   "id": "1F-D-06",
+   "name": "档口7",
+   "floor": "一层",
+   "meal": "晚餐",
+   "service_sec": 33.285714285714285,
+   "points": [
+    {
+     "ts": "2026-11-27T17:10",
+     "people": 4,
+     "wait_min": 0.5,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.5
+    },
+    {
+     "ts": "2026-11-27T17:15",
+     "people": 6,
+     "wait_min": 1.3,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.7
+    },
+    {
+     "ts": "2026-11-27T17:20",
+     "people": 8,
+     "wait_min": 2.9,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.84
+    },
+    {
+     "ts": "2026-11-27T17:25",
+     "people": 7,
+     "wait_min": 2.2,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.8
+    },
+    {
+     "ts": "2026-11-27T17:30",
+     "people": 6,
+     "wait_min": 1.1,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.66
+    },
+    {
+     "ts": "2026-11-27T17:35",
+     "people": 4,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.44
+    }
+   ]
+  },
+  {
+   "id": "1F-D-07",
+   "name": "档口8",
+   "floor": "一层",
+   "meal": "晚餐",
+   "service_sec": 22.0,
+   "points": [
+    {
+     "ts": "2026-11-27T17:10",
+     "people": 5,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.39
+    },
+    {
+     "ts": "2026-11-27T17:15",
+     "people": 7,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.55
+    },
+    {
+     "ts": "2026-11-27T17:20",
+     "people": 9,
+     "wait_min": 0.7,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.66
+    },
+    {
+     "ts": "2026-11-27T17:25",
+     "people": 9,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.62
+    },
+    {
+     "ts": "2026-11-27T17:30",
+     "people": 7,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.51
+    },
+    {
+     "ts": "2026-11-27T17:35",
+     "people": 5,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.34
+    }
+   ]
+  },
+  {
+   "id": "1F-D-08",
+   "name": "档口9",
+   "floor": "一层",
+   "meal": "晚餐",
+   "service_sec": 17.0,
+   "points": [
+    {
+     "ts": "2026-11-27T17:10",
+     "people": 9,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.52
+    },
+    {
+     "ts": "2026-11-27T17:15",
+     "people": 13,
+     "wait_min": 0.8,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.73
+    },
+    {
+     "ts": "2026-11-27T17:20",
+     "people": 15,
+     "wait_min": 2.0,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.87
+    },
+    {
+     "ts": "2026-11-27T17:25",
+     "people": 15,
+     "wait_min": 1.4,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.83
+    },
+    {
+     "ts": "2026-11-27T17:30",
+     "people": 12,
+     "wait_min": 0.6,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.68
+    },
+    {
+     "ts": "2026-11-27T17:35",
+     "people": 8,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.46
+    }
+   ]
+  },
+  {
+   "id": "1F-D-09",
+   "name": "档口10",
+   "floor": "一层",
+   "meal": "晚餐",
+   "service_sec": 12.0,
+   "points": [
+    {
+     "ts": "2026-11-27T17:10",
+     "people": 9,
+     "wait_min": 0.1,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.35
+    },
+    {
+     "ts": "2026-11-27T17:15",
+     "people": 13,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.5
+    },
+    {
+     "ts": "2026-11-27T17:20",
+     "people": 15,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.6
+    },
+    {
+     "ts": "2026-11-27T17:25",
+     "people": 14,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.57
+    },
+    {
+     "ts": "2026-11-27T17:30",
+     "people": 12,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.47
+    },
+    {
+     "ts": "2026-11-27T17:35",
+     "people": 8,
+     "wait_min": 0.1,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.31
+    }
+   ]
+  },
+  {
+   "id": "1F-D-10",
+   "name": "档口11",
+   "floor": "一层",
+   "meal": "晚餐",
+   "service_sec": 42.0,
+   "points": [
+    {
+     "ts": "2026-11-27T17:10",
+     "people": 4,
+     "wait_min": 0.9,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.55
+    },
+    {
+     "ts": "2026-11-27T17:15",
+     "people": 6,
+     "wait_min": 2.5,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.78
+    },
+    {
+     "ts": "2026-11-27T17:20",
+     "people": 7,
+     "wait_min": 9.1,
+     "level": "拥堵",
+     "confidence": 0.87,
+     "rho": 0.93
+    },
+    {
+     "ts": "2026-11-27T17:25",
+     "people": 6,
+     "wait_min": 5.4,
+     "level": "一般",
+     "confidence": 0.87,
+     "rho": 0.88
+    },
+    {
+     "ts": "2026-11-27T17:30",
+     "people": 5,
+     "wait_min": 1.8,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.73
+    },
+    {
+     "ts": "2026-11-27T17:35",
+     "people": 3,
+     "wait_min": 0.7,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.49
+    }
+   ]
+  },
+  {
+   "id": "1F-D-11",
+   "name": "档口12",
+   "floor": "一层",
+   "meal": "晚餐",
+   "service_sec": 8.0,
+   "points": [
+    {
+     "ts": "2026-11-27T17:10",
+     "people": 16,
+     "wait_min": 0.1,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.43
+    },
+    {
+     "ts": "2026-11-27T17:15",
+     "people": 23,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.92,
+     "rho": 0.61
+    },
+    {
+     "ts": "2026-11-27T17:20",
+     "people": 27,
+     "wait_min": 0.4,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.73
+    },
+    {
+     "ts": "2026-11-27T17:25",
+     "people": 26,
+     "wait_min": 0.3,
+     "level": "通畅",
+     "confidence": 0.87,
+     "rho": 0.69
+    },
+    {
+     "ts": "2026-11-27T17:30",
+     "people": 21,
+     "wait_min": 0.2,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.57
+    },
+    {
+     "ts": "2026-11-27T17:35",
+     "people": 14,
+     "wait_min": 0.1,
+     "level": "通畅",
+     "confidence": 0.82,
+     "rho": 0.38
+    }
+   ]
+  }
+ ]
+}

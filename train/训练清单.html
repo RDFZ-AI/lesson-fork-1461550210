@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>训练组 · 执行清单</title>
+<style>
+  :root {
+    --ink: #1d2b3a; --muted: #5a6b7d; --line: #dbe3ec;
+    --brand: #17395c; --accent: #2b7a9e; --bg: #ffffff; --soft: #f6f9fc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #eef2f7; color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+                 "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 15.5px; line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 900px; margin: 0 auto; background: var(--bg);
+    padding: 56px 64px 72px; box-shadow: 0 2px 24px rgba(16, 40, 66, .10);
+  }
+  h1 {
+    font-size: 30px; line-height: 1.35; margin: 0 0 10px; color: var(--brand);
+    letter-spacing: .5px;
+  }
+  h1 + p { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
+  h1 + p + p { color: var(--muted); font-size: 14px; margin: 2px 0 0; }
+  h2 {
+    font-size: 20px; color: var(--brand); margin: 40px 0 14px;
+    padding-left: 12px; border-left: 4px solid var(--accent);
+    border-bottom: 1px solid var(--line); padding-bottom: 8px;
+  }
+  h3 { font-size: 16.5px; color: var(--accent); margin: 26px 0 10px; }
+  p { margin: 12px 0; text-align: justify; }
+  strong { color: var(--brand); }
+  code {
+    background: var(--soft); border: 1px solid var(--line); border-radius: 4px;
+    padding: 1px 5px; font-size: 13.5px;
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  ul, ol { margin: 10px 0 10px 0; padding-left: 26px; }
+  li { margin: 6px 0; }
+  blockquote {
+    margin: 16px 0; padding: 12px 18px; background: var(--soft);
+    border-left: 3px solid var(--accent); color: #2f4358; border-radius: 0 6px 6px 0;
+  }
+  blockquote p { margin: 0; }
+  hr { border: none; border-top: 2px solid var(--brand); margin: 34px 0; }
+  .code-block {
+    background: var(--soft); border: 1px solid var(--line); border-radius: 8px;
+    padding: 14px 18px; margin: 14px 0; overflow-x: auto;
+    font-size: 13.5px; line-height: 1.75; color: #24405c;
+  }
+  .code-block code {
+    background: none; border: none; padding: 0;
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  table {
+    width: 100%; border-collapse: collapse; margin: 16px 0 20px; font-size: 14.5px;
+  }
+  th {
+    background: var(--brand); color: #fff; text-align: left; font-weight: 600;
+    padding: 9px 12px; border: 1px solid var(--brand); white-space: nowrap;
+  }
+  td { padding: 9px 12px; border: 1px solid var(--line); vertical-align: top; }
+  tbody tr:nth-child(even) { background: var(--soft); }
+  td:first-child { font-weight: 600; color: var(--brand); }
+  th:last-child, td:last-child { min-width: 76px; }
+  @media print {
+    body { background: #fff; font-size: 11.5pt; }
+    .page { box-shadow: none; padding: 0; max-width: none; }
+    h2 { page-break-after: avoid; }
+    table, tr { page-break-inside: avoid; }
+  }
+  @media (max-width: 720px) {
+    .page { padding: 28px 20px 40px; }
+    h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+<h1>训练组 · 执行清单</h1>
+<p>目标：训练一个「人」检测模型（单类 <code>person</code>），输出 <code>best.pt</code> 交给接入组。</p>
+<p>环境：<strong>Google Colab（免费 T4）</strong>。本机不安装 torch。</p>
+<hr>
+<h2>第 0 步 · 选数据集</h2>
+<table><thead><tr>
+<th>数据集</th>
+<th>特点</th>
+<th>适合</th>
+</tr></thead><tbody>
+<tr>
+<td>CrowdHuman（Roboflow 版）</td>
+<td>人群密集、遮挡多</td>
+<td><strong>推荐</strong>，最接近排队场景</td>
+</tr>
+<tr>
+<td>COCO 的 person 子集</td>
+<td>场景杂、人多在室内外</td>
+<td>备选</td>
+</tr>
+<tr>
+<td>自建（拍 50 张）</td>
+<td>最贴自己场景，但量少</td>
+<td>后续补充</td>
+</tr>
+</tbody></table>
+<p>第一天先跑通 CrowdHuman，验证流程；之后再加自建数据。</p>
+<hr>
+<h2>第 1 步 · 环境（5 分钟）</h2>
+<pre class="code-block"><code>!nvidia-smi                       # 确认有 GPU
+!pip install ultralytics roboflow -q</code></pre>
+<hr>
+<h2>第 2 步 · 拿数据（5 分钟）</h2>
+<ol>
+<li>打开 Roboflow Universe，搜 <code>crowdhuman</code> 或 <code>people detection</code></li>
+<li>选一个 3000 张以上的版本</li>
+<li>点 <strong>Download Dataset → YOLOv8</strong>，复制它给的代码</li>
+</ol>
+<pre class="code-block"><code>from roboflow import Roboflow
+rf = Roboflow(api_key="你的KEY")
+dataset = rf.workspace("xxx").project("yyy").version(1).download("yolov8")
+print(dataset.location)</code></pre>
+<hr>
+<h2>第 3 步 · 检查数据（10 分钟，别跳）</h2>
+<pre class="code-block"><code>import yaml, glob, os
+d = dataset.location
+cfg = yaml.safe_load(open(f"{d}/data.yaml"))
+print(cfg)                       # 看 nc 和 names
+print("train 张数:", len(glob.glob(f"{d}/train/images/*")))
+print("val 张数:", len(glob.glob(f"{d}/valid/images/*")))</code></pre>
+<ul>
+<li>□ <code>names</code> 里必须只有一个类，且是 <code>person</code></li>
+<li>□ train ≥ 2000 张</li>
+<li>□ 随机看 10 张带标注的图，确认框是对的</li>
+</ul>
+<hr>
+<h2>第 4 步 · 训练（40–60 分钟）</h2>
+<pre class="code-block"><code>from ultralytics import YOLO
+model = YOLO("yolov8n.pt")       # 预训练权重，比从零训快得多
+model.train(
+    data=f"{dataset.location}/data.yaml",
+    epochs=50, imgsz=640, batch=16,
+    patience=15,                 # 15 轮不涨就停
+    name="person_run",
+)</code></pre>
+<p>参数说明：<code>yolov8n</code> 最小最快适合演示；显存不够就 <code>batch=8, imgsz=512</code>。</p>
+<hr>
+<h2>第 5 步 · 看结果（10 分钟）</h2>
+<pre class="code-block"><code>from IPython.display import Image, display
+display(Image("/content/runs/detect/person_run/results.png"))
+display(Image("/content/runs/detect/person_run/confusion_matrix.png"))</code></pre>
+<ul>
+<li>□ <code>mAP50</code> 建议 > 0.75（人群密集场景会低一些，正常）</li>
+<li>□ 混淆矩阵里 person 那一格要明显</li>
+<li>□ <code>results.png</code> 曲线应该先升后平，一直升说明没训够</li>
+</ul>
+<hr>
+<h2>第 6 步 · 验证（10 分钟）</h2>
+<pre class="code-block"><code>m = model.val()
+print(m.box.map50, m.box.map)
+model.predict("/content/test.jpg", conf=0.35, save=True)</code></pre>
+<p><strong>关键</strong>：测试图必须<strong>不是</strong>从训练集里拿的。最好换成别的来源（另一段视频的截图）。</p>
+<hr>
+<h2>第 7 步 · 导出（5 分钟）</h2>
+<pre class="code-block"><code>model.export(format="onnx", opset=12)   # 可选，便于别处部署
+import shutil; shutil.copy("/content/runs/detect/person_run/weights/best.pt", "/content/drive/MyDrive/")</code></pre>
+<p><strong>一定存到 Google Drive</strong>：Colab 断线会清空 <code>/content</code>。</p>
+<hr>
+<h2>第 8 步 · 交给接入组</h2>
+<p>交付四样：</p>
+<ul>
+<li>□ <code>best.pt</code>（权重文件）</li>
+<li>□ 一张指标截图（mAP、混淆矩阵）</li>
+<li>□ 推理示例代码（输入帧 → 输出人数）</li>
+<li>□ 一句话说明：类别只有 person、输入尺寸 640、建议置信度 0.35</li>
+</ul>
+<p>计数示例：</p>
+<pre class="code-block"><code>res = model(frame, classes=[0], conf=0.35, verbose=False)[0]
+count = len(res.boxes)</code></pre>
+<hr>
+<h2>常见报错</h2>
+<table><thead><tr>
+<th>报错</th>
+<th>原因</th>
+<th>解法</th>
+</tr></thead><tbody>
+<tr>
+<td><code>CUDA out of memory</code></td>
+<td>batch 太大</td>
+<td><code>batch=8, imgsz=512</code></td>
+</tr>
+<tr>
+<td><code>mAP</code> 一直是 0</td>
+<td>路径或类别名错</td>
+<td>重看 <code>data.yaml</code> 的 <code>names</code> 和路径</td>
+</tr>
+<tr>
+<td><code>nc mismatch</code></td>
+<td>类别数与权重不符</td>
+<td>去掉 <code>yolov8n.pt</code> 改成 <code>yolov8n.yaml</code> 从头训</td>
+</tr>
+<tr>
+<td>训练到一半断线</td>
+<td>Colab 空闲回收</td>
+<td>存 Drive，或训练时保持标签页活跃</td>
+</tr>
+<tr>
+<td>显存额度用完</td>
+<td>免费版限制</td>
+<td>减少 epoch / 图片尺寸，或换时间再跑</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>时间预算</h2>
+<table><thead><tr>
+<th>步骤</th>
+<th>时间</th>
+</tr></thead><tbody>
+<tr>
+<td>环境 + 数据</td>
+<td>10 分钟</td>
+</tr>
+<tr>
+<td>检查数据</td>
+<td>10 分钟</td>
+</tr>
+<tr>
+<td>训练</td>
+<td>40–60 分钟</td>
+</tr>
+<tr>
+<td>评估 + 导出</td>
+<td>20 分钟</td>
+</tr>
+<tr>
+<td>合计</td>
+<td><strong>约 2 小时</strong></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>三条纪律</h2>
+<ol>
+<li><strong>不在本机装 torch</strong>：会搞崩已经能跑的大屏环境。</li>
+<li><strong>不用测试集调参</strong>：调一次就等于作弊一次。</li>
+<li><strong>先跑通再优化</strong>：第一版目标是「能跑完、有指标」，不是「跑得好」。</li>
+</ol>
+</div>
+</body>
+</html>

@@ -1,0 +1,141 @@
+{
+  "raw_rows": 17090,
+  "config_status": [
+    "demo-placeholder"
+  ],
+  "model_config_hash": "a6b07cf72406459c",
+  "service_config_hash": "cda7db7079c48290",
+  "config_warnings": [],
+  "lunch_profile": {
+    "window": [
+      "11:20",
+      "13:10"
+    ],
+    "total_demand_per_day": 185.4,
+    "release_groups": [
+      {
+        "id": "g1",
+        "release_time": "11:40",
+        "weight": 0.3,
+        "delay_mean_min": 4.0,
+        "delay_sigma_min": 7.0
+      },
+      {
+        "id": "g2",
+        "release_time": "12:05",
+        "weight": 0.34,
+        "delay_mean_min": 5.0,
+        "delay_sigma_min": 7.0
+      },
+      {
+        "id": "g3",
+        "release_time": "12:30",
+        "weight": 0.36,
+        "delay_mean_min": 6.0,
+        "delay_sigma_min": 7.0
+      }
+    ],
+    "weekend": {
+      "早餐": false,
+      "午餐": false,
+      "晚餐": false
+    }
+  },
+  "bad_ts_removed": 0,
+  "duplicates_removed": 67,
+  "refunds_removed": 42,
+  "bad_window_removed": 0,
+  "bad_card_removed": 0,
+  "clean_rows": 16981,
+  "days": 60,
+  "buckets": 17280,
+  "rows_5min": 103680,
+  "people_sum": 16981,
+  "sum_check": "OK",
+  "date_range": [
+    "2026-09-29",
+    "2026-11-27"
+  ],
+  "meal_records": {
+    "早餐": 3644,
+    "午餐": 8042,
+    "晚餐": 5295
+  },
+  "peak_bucket": {
+    "ts": "2026-10-05 11:40",
+    "people": 40
+  },
+  "window_totals": {
+    "1": 2931,
+    "2": 2761,
+    "3": 2701,
+    "4": 3069,
+    "5": 2365,
+    "6": 3154
+  },
+  "lunch_peak_window_mean": {
+    "1": 1.07,
+    "2": 0.81,
+    "3": 1.0,
+    "4": 1.16,
+    "5": 0.94,
+    "6": 1.11
+  },
+  "lunch_peak_window_mean_weekday": {
+    "1": 1.46,
+    "2": 1.1,
+    "3": 1.37,
+    "4": 1.58,
+    "5": 1.29,
+    "6": 1.52
+  },
+  "lunch_daily_total_mean": 134.03,
+  "lunch_daily_total_mean_weekday": 182.77,
+  "lunch_curve_weekday": {
+    "11:20": 0.0,
+    "11:25": 0.0,
+    "11:30": 0.0,
+    "11:35": 0.0,
+    "11:40": 20.364,
+    "11:45": 19.636,
+    "11:50": 11.318,
+    "11:55": 3.682,
+    "12:00": 0.818,
+    "12:05": 21.841,
+    "12:10": 20.841,
+    "12:15": 12.659,
+    "12:20": 4.5,
+    "12:25": 1.25,
+    "12:30": 20.636,
+    "12:35": 21.205,
+    "12:40": 15.386,
+    "12:45": 6.864,
+    "12:50": 1.477,
+    "12:55": 0.227,
+    "13:00": 0.068,
+    "13:05": 0.0
+  },
+  "lunch_curve_weekday_note": "6 个窗口合计、仅工作日、按日期平均；单位：人/5min；键为桶开始时刻，与 traffic_5min.csv 的 ts 口径一致。",
+  "lunch_local_peaks": [
+    {
+      "ts": "11:40",
+      "people": 20.364
+    },
+    {
+      "ts": "12:05",
+      "people": 21.841
+    },
+    {
+      "ts": "12:35",
+      "people": 21.205
+    }
+  ],
+  "peak_window_people": {
+    "1": 9,
+    "2": 7,
+    "3": 4,
+    "4": 9,
+    "5": 6,
+    "6": 5
+  }
+}

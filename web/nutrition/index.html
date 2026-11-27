@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 · 学生营养 | 智慧食堂</title>
+<link rel="stylesheet" href="./nutri.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="code">03</div>
+    <div>
+      <div class="title">学生营养</div>
+      <div class="sub">Nutrition &amp; Recommend</div>
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs" aria-label="模块导航"></nav>
+
+  <div class="topright">
+    <span class="stamp" id="stamp">数据更新 --</span>
+    <span class="whoami" id="whoami"></span>
+    <a class="backlink" href="../index.html" title="返回总控大屏">总控大屏 →</a>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<footer>
+  <span>数据来源：菜谱 PDF（5 份）→ 菜品营养库 408 道 → 一卡通流水 → 六维评分 → 缺口 → 推荐</span>
+  <span>本模块独立部署，只依赖 <code>nutrition.json</code> / <code>recommend.json</code></span>
+</footer>
+
+<script src="../assets/js/icons.js"></script>
+<script src="../assets/js/charts.js"></script>
+<script src="./data.js"></script>
+<script src="./nutri.js"></script>
+</body>
+</html>

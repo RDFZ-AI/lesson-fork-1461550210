@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>现在开始 · 一步一步操作</title>
+<style>
+  :root {
+    --ink: #1d2b3a; --muted: #5a6b7d; --line: #dbe3ec;
+    --brand: #17395c; --accent: #2b7a9e; --bg: #ffffff; --soft: #f6f9fc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #eef2f7; color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+                 "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 15.5px; line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 900px; margin: 0 auto; background: var(--bg);
+    padding: 56px 64px 72px; box-shadow: 0 2px 24px rgba(16, 40, 66, .10);
+  }
+  h1 {
+    font-size: 30px; line-height: 1.35; margin: 0 0 10px; color: var(--brand);
+    letter-spacing: .5px;
+  }
+  h1 + p { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
+  h1 + p + p { color: var(--muted); font-size: 14px; margin: 2px 0 0; }
+  h2 {
+    font-size: 20px; color: var(--brand); margin: 40px 0 14px;
+    padding-left: 12px; border-left: 4px solid var(--accent);
+    border-bottom: 1px solid var(--line); padding-bottom: 8px;
+  }
+  h3 { font-size: 16.5px; color: var(--accent); margin: 26px 0 10px; }
+  p { margin: 12px 0; text-align: justify; }
+  strong { color: var(--brand); }
+  code {
+    background: var(--soft); border: 1px solid var(--line); border-radius: 4px;
+    padding: 1px 5px; font-size: 13.5px;
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  ul, ol { margin: 10px 0 10px 0; padding-left: 26px; }
+  li { margin: 6px 0; }
+  blockquote {
+    margin: 16px 0; padding: 12px 18px; background: var(--soft);
+    border-left: 3px solid var(--accent); color: #2f4358; border-radius: 0 6px 6px 0;
+  }
+  blockquote p { margin: 0; }
+  hr { border: none; border-top: 2px solid var(--brand); margin: 34px 0; }
+  .code-block {
+    background: var(--soft); border: 1px solid var(--line); border-radius: 8px;
+    padding: 14px 18px; margin: 14px 0; overflow-x: auto;
+    font-size: 13.5px; line-height: 1.75; color: #24405c;
+  }
+  .code-block code {
+    background: none; border: none; padding: 0;
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  table {
+    width: 100%; border-collapse: collapse; margin: 16px 0 20px; font-size: 14.5px;
+  }
+  th {
+    background: var(--brand); color: #fff; text-align: left; font-weight: 600;
+    padding: 9px 12px; border: 1px solid var(--brand); white-space: nowrap;
+  }
+  td { padding: 9px 12px; border: 1px solid var(--line); vertical-align: top; }
+  tbody tr:nth-child(even) { background: var(--soft); }
+  td:first-child { font-weight: 600; color: var(--brand); }
+  th:last-child, td:last-child { min-width: 76px; }
+  @media print {
+    body { background: #fff; font-size: 11.5pt; }
+    .page { box-shadow: none; padding: 0; max-width: none; }
+    h2 { page-break-after: avoid; }
+    table, tr { page-break-inside: avoid; }
+  }
+  @media (max-width: 720px) {
+    .page { padding: 28px 20px 40px; }
+    h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+<h1>现在开始：一步一步操作</h1>
+<h2>先打开三个网页</h2>
+<table><thead><tr>
+<th>顺序</th>
+<th>网址</th>
+<th>用途</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td><code>https://colab.research.google.com/</code></td>
+<td>训练环境（跑代码的地方）</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>https://app.roboflow.com/</code></td>
+<td>注册账号拿 API Key</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>https://universe.roboflow.com/</code></td>
+<td>找数据集</td>
+</tr>
+</tbody></table>
+<p>三个都用同一个 Google 账号登录最省事。</p>
+<hr>
+<h2>第 1 步 · 开一个 Colab 笔记本</h2>
+<ol>
+<li>打开 <code>https://colab.research.google.com/</code></li>
+<li>点左上角 <strong>文件 → 新建笔记本</strong></li>
+<li>菜单 <strong>运行时 → 更改运行时类型</strong></li>
+<li>硬件加速器选 <strong>T4 GPU</strong>，点保存</li>
+</ol>
+<p><strong>成功标志</strong>：右上角显示 <code>T4</code> 或一个 GPU 图标。</p>
+<hr>
+<h2>第 2 步 · 确认 GPU（第一个代码格）</h2>
+<pre class="code-block"><code>!nvidia-smi</code></pre>
+<p><strong>成功标志</strong>：表格里出现 <code>Tesla T4</code>，显存约 15000MiB。</p>
+<p>如果显示 <code>command not found</code>，说明 GPU 没开，回第 1 步重设。</p>
+<hr>
+<h2>第 3 步 · 装依赖（第二个代码格）</h2>
+<pre class="code-block"><code>!pip install ultralytics roboflow -q</code></pre>
+<p><strong>成功标志</strong>：最后一行没有红色报错，几十秒结束。</p>
+<hr>
+<h2>第 4 步 · 注册 Roboflow 拿 Key</h2>
+<ol>
+<li>打开 <code>https://app.roboflow.com/</code>，用 Google 登录</li>
+<li>右上角头像 → <strong>Settings</strong> → <strong>Roboflow API</strong></li>
+<li>复制 <strong>Private API Key</strong>（一串字母数字）</li>
+</ol>
+<p><strong>成功标志</strong>：手上有一串 <code>xxxxxxxxxxxx</code> 的 Key。</p>
+<hr>
+<h2>第 5 步 · 找数据集</h2>
+<ol>
+<li>打开 <code>https://universe.roboflow.com/</code></li>
+<li>搜索框输入 <code>crowdhuman</code></li>
+<li>左侧筛选 <strong>Object Detection</strong></li>
+<li>点开一个 <strong>3000 张以上</strong> 的项目</li>
+<li>页面里点 <strong>Dataset</strong> 标签，往下拉找 <strong>Download Dataset</strong></li>
+</ol>
+<p><strong>成功标志</strong>：看到一个格式列表，其中有 <strong>YOLOv8</strong>。</p>
+<hr>
+<h2>第 6 步 · 生成下载代码</h2>
+<ol>
+<li>在 Download Dataset 弹窗里选 <strong>YOLOv8</strong></li>
+<li>勾上 <strong>Show download code</strong>（显示下载代码）</li>
+<li>复制那段 Python 代码</li>
+</ol>
+<p><strong>成功标志</strong>：复制到的代码长这样：</p>
+<pre class="code-block"><code>from roboflow import Roboflow
+rf = Roboflow(api_key="你的KEY")
+project = rf.workspace("xxx").project("yyy")
+dataset = project.version(1).download("yolov8")</code></pre>
+<p>Key 如果没自动填，把你第 4 步复制的那串贴进 <code>api_key=</code>。</p>
+<hr>
+<h2>第 7 步 · 下载数据（第三个代码格）</h2>
+<p>把第 6 步复制的代码原样粘进去，再加一行：</p>
+<pre class="code-block"><code>print(dataset.location)</code></pre>
+<p><strong>成功标志</strong>：输出一个路径，例如 <code>/content/xxx-1</code>，并且下载进度条跑完（1–3 分钟）。</p>
+<hr>
+<h2>第 8 步 · 检查数据（第四个代码格，别跳过）</h2>
+<pre class="code-block"><code>import yaml, glob
+d = dataset.location
+cfg = yaml.safe_load(open(f"{d}/data.yaml"))
+print("类别:", cfg.get("names"))
+print("train:", len(glob.glob(f"{d}/train/images/*")))
+print("valid:", len(glob.glob(f"{d}/valid/images/*")))</code></pre>
+<p><strong>成功标志</strong>：</p>
+<ul>
+<li><code>names</code> 只有一个类，通常是 <code>['person']</code> 或 <code>{0: 'person'}</code></li>
+<li>train 数字 ≥ 2000</li>
+<li>valid 数字 > 0</li>
+</ul>
+<p><strong>如果 <code>names</code> 有好几个类</strong>：说明这个数据集不是纯人检测，换一个项目重做第 5 步。</p>
+<hr>
+<h2>第 9 步 · 看一眼标注（可选但建议）</h2>
+<pre class="code-block"><code>import matplotlib.pyplot as plt, cv2, random
+files = random.sample(glob.glob(f"{d}/train/images/*"), 3)
+for f in files:
+    img = cv2.imread(f)
+    plt.figure(figsize=(10, 6)); plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB)); plt.axis("off")
+    plt.show()</code></pre>
+<p><strong>成功标志</strong>：能看到 3 张人群照片（YOLO 的框画在图上需要额外代码，这里只看图本身是否正常）。</p>
+<hr>
+<h2>第 10 步 · 开始训练（第五个代码格）</h2>
+<pre class="code-block"><code>from ultralytics import YOLO
+model = YOLO("yolov8n.pt")
+model.train(
+    data=f"{dataset.location}/data.yaml",
+    epochs=50, imgsz=640, batch=16,
+    patience=15, name="person_run",
+)</code></pre>
+<p><strong>成功标志</strong>：出现一个表格，<code>Epoch 1/50</code> 开始滚动，每轮会打印 loss 和 mAP。</p>
+<p><strong>预计时间</strong>：T4 上 40–60 分钟。期间别关标签页。</p>
+<p>如果报 <code>CUDA out of memory</code>，改成 <code>batch=8, imgsz=512</code> 重跑。</p>
+<hr>
+<h2>第 11 步 · 看训练结果（第六个代码格）</h2>
+<pre class="code-block"><code>from IPython.display import Image, display
+display(Image("/content/runs/detect/person_run/results.png"))
+display(Image("/content/runs/detect/person_run/confusion_matrix.png"))</code></pre>
+<p><strong>成功标志</strong>：</p>
+<ul>
+<li><code>results.png</code> 里 mAP50 曲线往上走，最后 > 0.75</li>
+<li><code>confusion_matrix.png</code> 里 person 那一格颜色深</li>
+</ul>
+<hr>
+<h2>第 12 步 · 用模型测试（第七个代码格）</h2>
+<pre class="code-block"><code>m = model.val()
+print("mAP50:", round(m.box.map50, 3), "mAP50-95:", round(m.box.map, 3))
+model.predict("/content/", conf=0.35, save=True, classes=[0])</code></pre>
+<p><strong>成功标志</strong>：输出 mAP 数字；<code>/content/runs/detect/predict*/</code> 里有画好框的图。</p>
+<hr>
+<h2>第 13 步 · 保存权重（第八个代码格）</h2>
+<pre class="code-block"><code>from google.colab import drive
+drive.mount("/content/drive")
+import shutil, os
+os.makedirs("/content/drive/MyDrive/canteen", exist_ok=True)
+shutil.copy("/content/runs/detect/person_run/weights/best.pt", "/content/drive/MyDrive/canteen/best.pt")
+print("已保存")</code></pre>
+<p><strong>成功标志</strong>：打印 <code>已保存</code>，Google Drive 里出现 <code>canteen/best.pt</code>。</p>
+<hr>
+<h2>卡住了怎么办</h2>
+<table><thead><tr>
+<th>现象</th>
+<th>原因</th>
+<th>怎么办</th>
+</tr></thead><tbody>
+<tr>
+<td>没有 GPU 选项</td>
+<td>免费额度暂时用完</td>
+<td>换个时间，或先用 CPU 跑（很慢）</td>
+</tr>
+<tr>
+<td>数据下载很慢/失败</td>
+<td>网络</td>
+<td>重跑第 7 步那一格</td>
+</tr>
+<tr>
+<td><code>names</code> 有几十个类</td>
+<td>数据集选错</td>
+<td>回第 5 步换项目</td>
+</tr>
+<tr>
+<td>训练到一半断开</td>
+<td>Colab 空闲回收</td>
+<td>保持标签页在前台；<code>best.pt</code> 存 Drive</td>
+</tr>
+<tr>
+<td>mAP 一直是 0</td>
+<td>yaml 路径不对</td>
+<td><code>print(open(f"{d}/data.yaml").read())</code> 看内容</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>今天的及格线</h2>
+<p>跑完第 13 步，你手上应该有：</p>
+<ul>
+<li>□ 一个 <code>best.pt</code></li>
+<li>□ 一张 <code>results.png</code> 截图</li>
+<li>□ 一个 mAP50 数字</li>
+<li>□ 一句话：「类别 person，输入 640，置信度 0.35」</li>
+</ul>
+</div>
+</body>
+</html>
