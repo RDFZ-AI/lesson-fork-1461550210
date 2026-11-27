@@ -1,0 +1,9 @@
+dish,window_label,price_yuan,carb_g,fat_g,protein_g,energy_kcal,energy_src,fat_tag,category_tag,basis,source_image,note
+香肠炒饭,1层12窗口,12,,,0,,,,中脂肪??,,menu1.jpg,价格可见；营养值在未拍到的卡片里（本图只显示3张卡片）
+咖喱炒饭,1层12窗口,8,,,,,,,,,menu1.jpg,价格可见；营养卡片未显示
+炒方便面,1层12窗口,8,,,,,,,,,menu1.jpg,价格可见；营养卡片未显示
+炒饼,1层12窗口,8,5,3,5,67,Atwater,中脂肪,,,menu1.jpg,碳水5g 明显异常：炒饼不可能只有5g碳水（约45g），疑录入错误
+白菜水饺,1层12窗口,10,38,6,10,246,Atwater,中脂肪,,,menu1.jpg,
+火腿炒饭,1层12窗口,8,36,10,9,274,Atwater,中脂肪,,,menu1.jpg,
+麻辣烫,1层11窗口,16,32,4,8,196,Atwater,,豆类,,menu1.jpg,
+米饭大,1层11窗口,0.8,22,0,4,104,Atwater,低脂肪,,,menu1.jpg,碳22/蛋4 ≈ 熟米饭 90-100g
