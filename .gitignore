@@ -24,3 +24,6 @@ traffic/output/*.csv
 # 旧版备份（仅本地留存，不入库）
 archived/traffic_before_weighted_2026-11-27/
 *.xlsx
+
+# 本地留档（不入库）
+菜谱/
