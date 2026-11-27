@@ -1,7 +1,7 @@
 {
  "meta": {
   "week": "2026-W48",
-  "generated_at": "2026-11-26 13:06",
+  "generated_at": "2026-11-28 03:01",
   "rules": "docs/营养评分规则.md v1.0",
   "students": 12,
   "source": "traffic_demo.csv"
@@ -20,16 +20,16 @@
    },
    "week": {
     "days_with_data": 5,
-    "score": 40.8,
+    "score": 44.3,
     "grade": [
      "D",
      "需干预"
     ],
     "avg_intake": {
-     "kcal": 988.4,
-     "protein": 35.3,
-     "fat": 30.2,
-     "carb": 145.6,
+     "kcal": 997.7,
+     "protein": 42.1,
+     "fat": 33.1,
+     "carb": 133.8,
      "fiber": 2.3,
      "va": 25.4,
      "vc": 2.4,
@@ -78,20 +78,11 @@
     {
      "dim": "能量",
      "key": "energy",
-     "amount": 1512.0,
+     "amount": 1502.0,
      "unit": "kcal",
-     "relative": 0.6046,
+     "relative": 0.6009,
      "over": false,
      "hint": "主食/加餐"
-    },
-    {
-     "dim": "蛋白质",
-     "key": "protein",
-     "amount": 39.7,
-     "unit": "g",
-     "relative": 0.5291,
-     "over": false,
-     "hint": "肉/蛋/豆制品"
     },
     {
      "dim": "锌",
@@ -101,6 +92,15 @@
      "relative": 0.5059,
      "over": false,
      "hint": "海产/瘦肉/坚果"
+    },
+    {
+     "dim": "蛋白质",
+     "key": "protein",
+     "amount": 32.9,
+     "unit": "g",
+     "relative": 0.4384,
+     "over": false,
+     "hint": "肉/蛋/豆制品"
     },
     {
      "dim": "铁",
@@ -165,15 +165,15 @@
     {
      "day": "星期一",
      "date": "2026-11-23",
-     "score": 55.0,
+     "score": 55.9,
      "grade": "D",
-     "kcal": 1329,
-     "protein": 49.7,
+     "kcal": 1281,
+     "protein": 55.3,
      "fiber": 3.1,
      "share": {
-      "fat": 31.6,
-      "carb": 54.3,
-      "protein": 15.0
+      "fat": 31.9,
+      "carb": 51.5,
+      "protein": 17.3
      },
      "gaps": [
       {
@@ -193,15 +193,15 @@
     {
      "day": "星期二",
      "date": "2026-11-24",
-     "score": 21.3,
+     "score": 26.8,
      "grade": "D",
-     "kcal": 515,
-     "protein": 30.8,
+     "kcal": 400,
+     "protein": 30.7,
      "fiber": 0.6,
      "share": {
-      "fat": 46.0,
-      "carb": 30.5,
-      "protein": 23.9
+      "fat": 37.6,
+      "carb": 31.8,
+      "protein": 30.7
      },
      "gaps": [
       {
@@ -221,15 +221,15 @@
     {
      "day": "星期三",
      "date": "2026-11-25",
-     "score": 37.6,
+     "score": 40.4,
      "grade": "D",
-     "kcal": 1183,
-     "protein": 28.9,
+     "kcal": 1111,
+     "protein": 37.3,
      "fiber": 3.0,
      "share": {
-      "fat": 15.2,
-      "carb": 75.7,
-      "protein": 9.8
+      "fat": 14.7,
+      "carb": 72.2,
+      "protein": 13.4
      },
      "gaps": [
       {
@@ -249,15 +249,15 @@
     {
      "day": "星期四",
      "date": "2026-11-26",
-     "score": 41.3,
+     "score": 41.7,
      "grade": "D",
-     "kcal": 675,
-     "protein": 33.1,
+     "kcal": 651,
+     "protein": 35.9,
      "fiber": 1.5,
      "share": {
-      "fat": 29.7,
-      "carb": 51.3,
-      "protein": 19.6
+      "fat": 30.0,
+      "carb": 48.4,
+      "protein": 22.1
      },
      "gaps": [
       {
@@ -277,15 +277,15 @@
     {
      "day": "星期五",
      "date": "2026-11-27",
-     "score": 48.6,
+     "score": 56.8,
      "grade": "D",
-     "kcal": 1240,
-     "protein": 34.1,
+     "kcal": 1545,
+     "protein": 51.4,
      "fiber": 3.2,
      "share": {
-      "fat": 26.1,
-      "carb": 63.7,
-      "protein": 11.0
+      "fat": 37.1,
+      "carb": 50.0,
+      "protein": 13.3
      },
      "gaps": [
       {
@@ -317,16 +317,16 @@
    },
    "week": {
     "days_with_data": 5,
-    "score": 45.5,
+    "score": 50.1,
     "grade": [
      "D",
      "需干预"
     ],
     "avg_intake": {
-     "kcal": 1187.6,
-     "protein": 55.0,
-     "fat": 56.0,
-     "carb": 117.8,
+     "kcal": 1209.4,
+     "protein": 63.1,
+     "fat": 50.0,
+     "carb": 128.0,
      "fiber": 2.6,
      "va": 161.1,
      "vc": 12.4,
@@ -375,29 +375,20 @@
     {
      "dim": "能量",
      "key": "energy",
-     "amount": 1312.0,
+     "amount": 1291.0,
      "unit": "kcal",
-     "relative": 0.525,
+     "relative": 0.5162,
      "over": false,
      "hint": "主食/加餐"
     },
     {
      "dim": "脂肪",
      "key": "fat",
-     "amount": -12.5,
+     "amount": -7.2,
      "unit": "%供能",
-     "relative": 0.4981,
+     "relative": 0.2877,
      "over": true,
      "hint": "减少油炸/肥肉"
-    },
-    {
-     "dim": "蛋白质",
-     "key": "protein",
-     "amount": 20.0,
-     "unit": "g",
-     "relative": 0.2661,
-     "over": false,
-     "hint": "肉/蛋/豆制品"
     },
     {
      "dim": "锌",
@@ -418,11 +409,20 @@
      "hint": "红肉/动物血/木耳"
     },
     {
+     "dim": "蛋白质",
+     "key": "protein",
+     "amount": 11.9,
+     "unit": "g",
+     "relative": 0.1587,
+     "over": false,
+     "hint": "肉/蛋/豆制品"
+    },
+    {
      "dim": "碳水化合物",
      "key": "carb",
-     "amount": 10.3,
+     "amount": 7.7,
      "unit": "%供能",
-     "relative": 0.1797,
+     "relative": 0.1335,
      "over": false,
      "hint": "调整主食比例"
     }
@@ -462,15 +462,15 @@
     {
      "day": "星期一",
      "date": "2026-11-23",
-     "score": 62.8,
-     "grade": "C",
-     "kcal": 1807,
-     "protein": 75.0,
+     "score": 58.2,
+     "grade": "D",
+     "kcal": 1755,
+     "protein": 84.9,
      "fiber": 3.8,
      "share": {
-      "fat": 44.6,
-      "carb": 39.6,
-      "protein": 16.6
+      "fat": 46.9,
+      "carb": 34.1,
+      "protein": 19.4
      },
      "gaps": [
       {
@@ -490,15 +490,15 @@
     {
      "day": "星期二",
      "date": "2026-11-24",
-     "score": 62.6,
+     "score": 60.9,
      "grade": "C",
-     "kcal": 1231,
-     "protein": 70.0,
+     "kcal": 1240,
+     "protein": 65.8,
      "fiber": 3.2,
      "share": {
-      "fat": 26.5,
-      "carb": 51.6,
-      "protein": 22.7
+      "fat": 17.9,
+      "carb": 61.5,
+      "protein": 21.2
      },
      "gaps": [
       {
@@ -518,15 +518,15 @@
     {
      "day": "星期三",
      "date": "2026-11-25",
-     "score": 32.8,
+     "score": 48.9,
      "grade": "D",
-     "kcal": 986,
-     "protein": 24.9,
+     "kcal": 1112,
+     "protein": 53.4,
      "fiber": 1.7,
      "share": {
-      "fat": 38.6,
-      "carb": 51.7,
-      "protein": 10.1
+      "fat": 32.4,
+      "carb": 48.8,
+      "protein": 19.2
      },
      "gaps": [
       {
@@ -574,21 +574,17 @@
     {
      "day": "星期五",
      "date": "2026-11-27",
-     "score": 35.8,
+     "score": 49.1,
      "grade": "D",
-     "kcal": 1245,
-     "protein": 54.5,
+     "kcal": 1271,
+     "protein": 60.6,
      "fiber": 3.2,
      "share": {
-      "fat": 59.1,
-      "carb": 24.0,
-      "protein": 17.5
+      "fat": 45.0,
+      "carb": 36.1,
+      "protein": 19.1
      },
      "gaps": [
-      {
-       "dim": "脂肪",
-       "amount": -29.1
-      },
       {
        "dim": "膳食纤维",
        "amount": 26.8
@@ -596,6 +592,604 @@
       {
        "dim": "钙",
        "amount": 785.9
+      },
+      {
+       "dim": "脂肪",
+       "amount": -15.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "student": {
+    "id": "S002",
+    "name": "李佳怡",
+    "class_name": "高二(3)班",
+    "card_no": "S2023002",
+    "sex": "女",
+    "age": 16,
+    "archetype": "健身增肌",
+    "dri_basis": "14-17女"
+   },
+   "week": {
+    "days_with_data": 5,
+    "score": 61.4,
+    "grade": [
+     "C",
+     "待改善"
+    ],
+    "avg_intake": {
+     "kcal": 2455.3,
+     "protein": 120.0,
+     "fat": 121.8,
+     "carb": 223.7,
+     "fiber": 5.9,
+     "va": 244.9,
+     "vc": 18.9,
+     "ca": 240.5,
+     "fe": 25.9,
+     "zn": 15.3
+    }
+   },
+   "gaps": [
+    {
+     "dim": "维生素C",
+     "key": "vc",
+     "amount": 81.1,
+     "unit": "mg",
+     "relative": 0.8107,
+     "over": false,
+     "hint": "青椒/菜花/柑橘/番茄"
+    },
+    {
+     "dim": "膳食纤维",
+     "key": "fiber",
+     "amount": 19.1,
+     "unit": "g",
+     "relative": 0.7648,
+     "over": false,
+     "hint": "深色蔬菜/杂粮/水果"
+    },
+    {
+     "dim": "钙",
+     "key": "ca",
+     "amount": 759.5,
+     "unit": "mg",
+     "relative": 0.7595,
+     "over": false,
+     "hint": "奶类/豆制品/芝麻/深绿蔬菜"
+    },
+    {
+     "dim": "维生素A",
+     "key": "va",
+     "amount": 455.1,
+     "unit": "μgRAE",
+     "relative": 0.6502,
+     "over": false,
+     "hint": "胡萝卜/菠菜/南瓜/动物肝脏"
+    },
+    {
+     "dim": "脂肪",
+     "key": "fat",
+     "amount": -14.6,
+     "unit": "%供能",
+     "relative": 0.5852,
+     "over": true,
+     "hint": "减少油炸/肥肉"
+    },
+    {
+     "dim": "碳水化合物",
+     "key": "carb",
+     "amount": 13.6,
+     "unit": "%供能",
+     "relative": 0.2357,
+     "over": false,
+     "hint": "调整主食比例"
+    },
+    {
+     "dim": "蛋白质",
+     "key": "protein",
+     "amount": -60.0,
+     "unit": "g",
+     "relative": 0.0,
+     "over": true,
+     "hint": "肉/蛋/豆制品"
+    },
+    {
+     "dim": "铁",
+     "key": "fe",
+     "amount": -7.9,
+     "unit": "mg",
+     "relative": 0.0,
+     "over": true,
+     "hint": "红肉/动物血/木耳"
+    },
+    {
+     "dim": "锌",
+     "key": "zn",
+     "amount": -4.8,
+     "unit": "mg",
+     "relative": 0.0,
+     "over": true,
+     "hint": "海产/瘦肉/坚果"
+    },
+    {
+     "dim": "能量",
+     "key": "energy",
+     "amount": -455.0,
+     "unit": "kcal",
+     "relative": 0.0,
+     "over": true,
+     "hint": "主食/加餐"
+    }
+   ],
+   "top_gaps": [
+    {
+     "dim": "维生素C",
+     "key": "vc",
+     "amount": 81.1,
+     "unit": "mg",
+     "relative": 0.8107
+    },
+    {
+     "dim": "膳食纤维",
+     "key": "fiber",
+     "amount": 19.1,
+     "unit": "g",
+     "relative": 0.7648
+    },
+    {
+     "dim": "钙",
+     "key": "ca",
+     "amount": 759.5,
+     "unit": "mg",
+     "relative": 0.7595
+    }
+   ],
+   "focus": {
+    "dim": "维生素C",
+    "key": "vc",
+    "amount": 81.1,
+    "unit": "mg",
+    "relative": 0.8107,
+    "hint": "青椒/菜花/柑橘/番茄"
+   },
+   "daily": [
+    {
+     "day": "星期一",
+     "date": "2026-11-23",
+     "score": 51.7,
+     "grade": "D",
+     "kcal": 3422,
+     "protein": 141.8,
+     "fiber": 9.5,
+     "share": {
+      "fat": 46.9,
+      "carb": 37.0,
+      "protein": 16.6
+     },
+     "gaps": [
+      {
+       "dim": "维生素C",
+       "amount": 84.9
+      },
+      {
+       "dim": "钙",
+       "amount": 787.0
+      },
+      {
+       "dim": "脂肪",
+       "amount": -16.9
+      }
+     ]
+    },
+    {
+     "day": "星期二",
+     "date": "2026-11-24",
+     "score": 58.8,
+     "grade": "D",
+     "kcal": 3685,
+     "protein": 185.8,
+     "fiber": 10.4,
+     "share": {
+      "fat": 41.1,
+      "carb": 39.6,
+      "protein": 20.2
+     },
+     "gaps": [
+      {
+       "dim": "钙",
+       "amount": 665.8
+      },
+      {
+       "dim": "维生素C",
+       "amount": 63.0
+      },
+      {
+       "dim": "维生素A",
+       "amount": 412.5
+      }
+     ]
+    },
+    {
+     "day": "星期三",
+     "date": "2026-11-25",
+     "score": 63.6,
+     "grade": "C",
+     "kcal": 2186,
+     "protein": 117.3,
+     "fiber": 2.2,
+     "share": {
+      "fat": 52.8,
+      "carb": 25.9,
+      "protein": 21.5
+     },
+     "gaps": [
+      {
+       "dim": "脂肪",
+       "amount": -22.8
+      },
+      {
+       "dim": "膳食纤维",
+       "amount": 22.8
+      },
+      {
+       "dim": "钙",
+       "amount": 812.7
+      }
+     ]
+    },
+    {
+     "day": "星期四",
+     "date": "2026-11-26",
+     "score": 59.1,
+     "grade": "D",
+     "kcal": 1233,
+     "protein": 54.9,
+     "fiber": 3.9,
+     "share": {
+      "fat": 40.7,
+      "carb": 42.9,
+      "protein": 17.8
+     },
+     "gaps": [
+      {
+       "dim": "维生素C",
+       "amount": 92.3
+      },
+      {
+       "dim": "膳食纤维",
+       "amount": 21.1
+      },
+      {
+       "dim": "维生素A",
+       "amount": 502.5
+      }
+     ]
+    },
+    {
+     "day": "星期五",
+     "date": "2026-11-27",
+     "score": 73.7,
+     "grade": "B",
+     "kcal": 1751,
+     "protein": 100.1,
+     "fiber": 3.4,
+     "share": {
+      "fat": 40.1,
+      "carb": 37.6,
+      "protein": 22.9
+     },
+     "gaps": [
+      {
+       "dim": "维生素C",
+       "amount": 89.2
+      },
+      {
+       "dim": "钙",
+       "amount": 872.0
+      },
+      {
+       "dim": "膳食纤维",
+       "amount": 21.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "student": {
+    "id": "S008",
+    "name": "郑一诺",
+    "class_name": "高三(1)班",
+    "card_no": "S2023008",
+    "sex": "女",
+    "age": 17,
+    "archetype": "健身增肌",
+    "dri_basis": "14-17女"
+   },
+   "week": {
+    "days_with_data": 5,
+    "score": 62.9,
+    "grade": [
+     "C",
+     "待改善"
+    ],
+    "avg_intake": {
+     "kcal": 2574.3,
+     "protein": 137.1,
+     "fat": 111.9,
+     "carb": 257.3,
+     "fiber": 4.9,
+     "va": 242.1,
+     "vc": 15.0,
+     "ca": 251.9,
+     "fe": 26.8,
+     "zn": 15.7
+    }
+   },
+   "gaps": [
+    {
+     "dim": "维生素C",
+     "key": "vc",
+     "amount": 85.0,
+     "unit": "mg",
+     "relative": 0.8496,
+     "over": false,
+     "hint": "青椒/菜花/柑橘/番茄"
+    },
+    {
+     "dim": "膳食纤维",
+     "key": "fiber",
+     "amount": 20.1,
+     "unit": "g",
+     "relative": 0.804,
+     "over": false,
+     "hint": "深色蔬菜/杂粮/水果"
+    },
+    {
+     "dim": "钙",
+     "key": "ca",
+     "amount": 748.1,
+     "unit": "mg",
+     "relative": 0.7481,
+     "over": false,
+     "hint": "奶类/豆制品/芝麻/深绿蔬菜"
+    },
+    {
+     "dim": "维生素A",
+     "key": "va",
+     "amount": 457.9,
+     "unit": "μgRAE",
+     "relative": 0.6541,
+     "over": false,
+     "hint": "胡萝卜/菠菜/南瓜/动物肝脏"
+    },
+    {
+     "dim": "脂肪",
+     "key": "fat",
+     "amount": -9.1,
+     "unit": "%供能",
+     "relative": 0.3649,
+     "over": true,
+     "hint": "减少油炸/肥肉"
+    },
+    {
+     "dim": "碳水化合物",
+     "key": "carb",
+     "amount": 10.0,
+     "unit": "%供能",
+     "relative": 0.1743,
+     "over": false,
+     "hint": "调整主食比例"
+    },
+    {
+     "dim": "蛋白质",
+     "key": "protein",
+     "amount": -77.1,
+     "unit": "g",
+     "relative": 0.0,
+     "over": true,
+     "hint": "肉/蛋/豆制品"
+    },
+    {
+     "dim": "铁",
+     "key": "fe",
+     "amount": -8.8,
+     "unit": "mg",
+     "relative": 0.0,
+     "over": true,
+     "hint": "红肉/动物血/木耳"
+    },
+    {
+     "dim": "锌",
+     "key": "zn",
+     "amount": -5.2,
+     "unit": "mg",
+     "relative": 0.0,
+     "over": true,
+     "hint": "海产/瘦肉/坚果"
+    },
+    {
+     "dim": "能量",
+     "key": "energy",
+     "amount": -574.0,
+     "unit": "kcal",
+     "relative": 0.0,
+     "over": true,
+     "hint": "主食/加餐"
+    }
+   ],
+   "top_gaps": [
+    {
+     "dim": "维生素C",
+     "key": "vc",
+     "amount": 85.0,
+     "unit": "mg",
+     "relative": 0.8496
+    },
+    {
+     "dim": "膳食纤维",
+     "key": "fiber",
+     "amount": 20.1,
+     "unit": "g",
+     "relative": 0.804
+    },
+    {
+     "dim": "钙",
+     "key": "ca",
+     "amount": 748.1,
+     "unit": "mg",
+     "relative": 0.7481
+    }
+   ],
+   "focus": {
+    "dim": "维生素C",
+    "key": "vc",
+    "amount": 85.0,
+    "unit": "mg",
+    "relative": 0.8496,
+    "hint": "青椒/菜花/柑橘/番茄"
+   },
+   "daily": [
+    {
+     "day": "星期一",
+     "date": "2026-11-23",
+     "score": 81.0,
+     "grade": "B",
+     "kcal": 2623,
+     "protein": 146.6,
+     "fiber": 9.8,
+     "share": {
+      "fat": 24.9,
+      "carb": 53.5,
+      "protein": 22.4
+     },
+     "gaps": [
+      {
+       "dim": "维生素C",
+       "amount": 100.0
+      },
+      {
+       "dim": "钙",
+       "amount": 803.5
+      },
+      {
+       "dim": "维生素A",
+       "amount": 500.2
+      }
+     ]
+    },
+    {
+     "day": "星期二",
+     "date": "2026-11-24",
+     "score": 60.4,
+     "grade": "C",
+     "kcal": 3020,
+     "protein": 176.9,
+     "fiber": 6.5,
+     "share": {
+      "fat": 36.5,
+      "carb": 40.6,
+      "protein": 23.4
+     },
+     "gaps": [
+      {
+       "dim": "钙",
+       "amount": 785.2
+      },
+      {
+       "dim": "膳食纤维",
+       "amount": 18.5
+      },
+      {
+       "dim": "维生素A",
+       "amount": 493.9
+      }
+     ]
+    },
+    {
+     "day": "星期三",
+     "date": "2026-11-25",
+     "score": 48.2,
+     "grade": "D",
+     "kcal": 2939,
+     "protein": 151.8,
+     "fiber": 3.1,
+     "share": {
+      "fat": 51.0,
+      "carb": 28.5,
+      "protein": 20.7
+     },
+     "gaps": [
+      {
+       "dim": "维生素C",
+       "amount": 90.3
+      },
+      {
+       "dim": "膳食纤维",
+       "amount": 21.9
+      },
+      {
+       "dim": "钙",
+       "amount": 875.3
+      }
+     ]
+    },
+    {
+     "day": "星期四",
+     "date": "2026-11-26",
+     "score": 62.2,
+     "grade": "C",
+     "kcal": 2875,
+     "protein": 136.2,
+     "fiber": 3.9,
+     "share": {
+      "fat": 40.7,
+      "carb": 40.8,
+      "protein": 18.9
+     },
+     "gaps": [
+      {
+       "dim": "维生素C",
+       "amount": 87.8
+      },
+      {
+       "dim": "膳食纤维",
+       "amount": 21.1
+      },
+      {
+       "dim": "维生素A",
+       "amount": 548.0
+      }
+     ]
+    },
+    {
+     "day": "星期五",
+     "date": "2026-11-27",
+     "score": 62.5,
+     "grade": "C",
+     "kcal": 1414,
+     "protein": 74.1,
+     "fiber": 1.2,
+     "share": {
+      "fat": 43.3,
+      "carb": 35.8,
+      "protein": 21.0
+     },
+     "gaps": [
+      {
+       "dim": "维生素C",
+       "amount": 98.2
+      },
+      {
+       "dim": "膳食纤维",
+       "amount": 23.8
+      },
+      {
+       "dim": "钙",
+       "amount": 649.3
       }
      ]
     }
@@ -614,16 +1208,16 @@
    },
    "week": {
     "days_with_data": 5,
-    "score": 61.4,
+    "score": 63.0,
     "grade": [
      "C",
      "待改善"
     ],
     "avg_intake": {
-     "kcal": 2425.2,
-     "protein": 112.1,
-     "fat": 117.2,
-     "carb": 231.2,
+     "kcal": 2519.1,
+     "protein": 125.7,
+     "fat": 110.2,
+     "carb": 256.4,
      "fiber": 4.4,
      "va": 127.8,
      "vc": 17.0,
@@ -672,25 +1266,25 @@
     {
      "dim": "脂肪",
      "key": "fat",
-     "amount": -13.5,
+     "amount": -9.4,
      "unit": "%供能",
-     "relative": 0.5397,
+     "relative": 0.3743,
      "over": true,
      "hint": "减少油炸/肥肉"
     },
     {
      "dim": "碳水化合物",
      "key": "carb",
-     "amount": 11.9,
+     "amount": 9.3,
      "unit": "%供能",
-     "relative": 0.2063,
+     "relative": 0.1616,
      "over": false,
      "hint": "调整主食比例"
     },
     {
      "dim": "蛋白质",
      "key": "protein",
-     "amount": -52.1,
+     "amount": -65.7,
      "unit": "g",
      "relative": 0.0,
      "over": true,
@@ -717,7 +1311,7 @@
     {
      "dim": "能量",
      "key": "energy",
-     "amount": -425.0,
+     "amount": -519.0,
      "unit": "kcal",
      "relative": 0.0,
      "over": true,
@@ -759,15 +1353,15 @@
     {
      "day": "星期一",
      "date": "2026-11-23",
-     "score": 56.8,
-     "grade": "D",
-     "kcal": 3126,
-     "protein": 147.1,
+     "score": 71.2,
+     "grade": "B",
+     "kcal": 2821,
+     "protein": 136.1,
      "fiber": 6.0,
      "share": {
-      "fat": 42.8,
-      "carb": 37.4,
-      "protein": 18.8
+      "fat": 35.7,
+      "carb": 43.8,
+      "protein": 19.3
      },
      "gaps": [
       {
@@ -787,15 +1381,15 @@
     {
      "day": "星期二",
      "date": "2026-11-24",
-     "score": 56.8,
+     "score": 53.1,
      "grade": "D",
-     "kcal": 1289,
-     "protein": 48.2,
+     "kcal": 1259,
+     "protein": 48.8,
      "fiber": 4.5,
      "share": {
-      "fat": 42.6,
-      "carb": 43.4,
-      "protein": 15.0
+      "fat": 45.5,
+      "carb": 39.5,
+      "protein": 15.5
      },
      "gaps": [
       {
@@ -815,15 +1409,15 @@
     {
      "day": "星期三",
      "date": "2026-11-25",
-     "score": 60.0,
-     "grade": "C",
-     "kcal": 2941,
-     "protein": 116.8,
+     "score": 57.3,
+     "grade": "D",
+     "kcal": 3466,
+     "protein": 181.7,
      "fiber": 5.5,
      "share": {
-      "fat": 41.2,
-      "carb": 43.5,
-      "protein": 15.9
+      "fat": 35.4,
+      "carb": 44.1,
+      "protein": 21.0
      },
      "gaps": [
       {
@@ -843,15 +1437,15 @@
     {
      "day": "星期四",
      "date": "2026-11-26",
-     "score": 64.1,
+     "score": 68.4,
      "grade": "C",
-     "kcal": 2615,
-     "protein": 128.0,
+     "kcal": 2662,
+     "protein": 141.3,
      "fiber": 3.2,
      "share": {
-      "fat": 43.9,
-      "carb": 36.9,
-      "protein": 19.6
+      "fat": 37.8,
+      "carb": 41.3,
+      "protein": 21.2
      },
      "gaps": [
       {
@@ -871,15 +1465,15 @@
     {
      "day": "星期五",
      "date": "2026-11-27",
-     "score": 69.2,
+     "score": 65.1,
      "grade": "C",
-     "kcal": 2155,
-     "protein": 120.5,
+     "kcal": 2387,
+     "protein": 120.6,
      "fiber": 3.0,
      "share": {
-      "fat": 47.7,
-      "carb": 30.3,
-      "protein": 22.4
+      "fat": 48.0,
+      "carb": 32.1,
+      "protein": 20.2
      },
      "gaps": [
       {
@@ -900,296 +1494,296 @@
   },
   {
    "student": {
-    "id": "S009",
-    "name": "冯启航",
-    "class_name": "高三(1)班",
-    "card_no": "S2023009",
-    "sex": "男",
+    "id": "S010",
+    "name": "许安琪",
+    "class_name": "高三(2)班",
+    "card_no": "S2023010",
+    "sex": "女",
     "age": 17,
-    "archetype": "素食控",
-    "dri_basis": "14-17男"
+    "archetype": "碳水党",
+    "dri_basis": "14-17女"
    },
    "week": {
     "days_with_data": 5,
-    "score": 61.8,
+    "score": 63.5,
     "grade": [
      "C",
      "待改善"
     ],
     "avg_intake": {
-     "kcal": 1665.8,
-     "protein": 51.7,
-     "fat": 68.0,
-     "carb": 216.3,
-     "fiber": 6.7,
-     "va": 81.1,
-     "vc": 57.7,
-     "ca": 234.2,
-     "fe": 16.0,
-     "zn": 7.4
+     "kcal": 1615.4,
+     "protein": 61.4,
+     "fat": 62.7,
+     "carb": 201.0,
+     "fiber": 3.6,
+     "va": 92.1,
+     "vc": 20.8,
+     "ca": 180.2,
+     "fe": 18.1,
+     "zn": 9.1
     }
    },
    "gaps": [
     {
      "dim": "维生素A",
      "key": "va",
-     "amount": 738.9,
+     "amount": 607.9,
      "unit": "μgRAE",
-     "relative": 0.9011,
+     "relative": 0.8685,
      "over": false,
      "hint": "胡萝卜/菠菜/南瓜/动物肝脏"
     },
     {
      "dim": "膳食纤维",
      "key": "fiber",
-     "amount": 23.3,
+     "amount": 21.4,
      "unit": "g",
-     "relative": 0.7753,
+     "relative": 0.8568,
      "over": false,
      "hint": "深色蔬菜/杂粮/水果"
     },
     {
      "dim": "钙",
      "key": "ca",
-     "amount": 765.8,
+     "amount": 819.8,
      "unit": "mg",
-     "relative": 0.7658,
+     "relative": 0.8198,
      "over": false,
      "hint": "奶类/豆制品/芝麻/深绿蔬菜"
     },
     {
      "dim": "维生素C",
      "key": "vc",
-     "amount": 42.3,
+     "amount": 79.2,
      "unit": "mg",
-     "relative": 0.423,
+     "relative": 0.7921,
      "over": false,
      "hint": "青椒/菜花/柑橘/番茄"
     },
     {
-     "dim": "锌",
-     "key": "zn",
-     "amount": 4.1,
-     "unit": "mg",
-     "relative": 0.3565,
-     "over": false,
-     "hint": "海产/瘦肉/坚果"
-    },
-    {
-     "dim": "能量",
-     "key": "energy",
-     "amount": 834.0,
-     "unit": "kcal",
-     "relative": 0.3337,
-     "over": false,
-     "hint": "主食/加餐"
-    },
-    {
-     "dim": "蛋白质",
-     "key": "protein",
-     "amount": 23.3,
-     "unit": "g",
-     "relative": 0.3101,
-     "over": false,
-     "hint": "肉/蛋/豆制品"
-    },
-    {
      "dim": "脂肪",
      "key": "fat",
-     "amount": -6.7,
+     "amount": -4.9,
      "unit": "%供能",
-     "relative": 0.27,
+     "relative": 0.1964,
      "over": true,
      "hint": "减少油炸/肥肉"
     },
     {
-     "dim": "铁",
-     "key": "fe",
-     "amount": 0.0,
-     "unit": "mg",
-     "relative": 0.002,
+     "dim": "能量",
+     "key": "energy",
+     "amount": 385.0,
+     "unit": "kcal",
+     "relative": 0.1923,
      "over": false,
-     "hint": "红肉/动物血/木耳"
+     "hint": "主食/加餐"
+    },
+    {
+     "dim": "锌",
+     "key": "zn",
+     "amount": 1.4,
+     "unit": "mg",
+     "relative": 0.1331,
+     "over": false,
+     "hint": "海产/瘦肉/坚果"
     },
     {
      "dim": "碳水化合物",
      "key": "carb",
-     "amount": 0.0,
+     "amount": 0.2,
      "unit": "%供能",
-     "relative": 0.0,
+     "relative": 0.0039,
      "over": false,
      "hint": "调整主食比例"
+    },
+    {
+     "dim": "蛋白质",
+     "key": "protein",
+     "amount": -1.4,
+     "unit": "g",
+     "relative": 0.0,
+     "over": true,
+     "hint": "肉/蛋/豆制品"
+    },
+    {
+     "dim": "铁",
+     "key": "fe",
+     "amount": -0.1,
+     "unit": "mg",
+     "relative": 0.0,
+     "over": true,
+     "hint": "红肉/动物血/木耳"
     }
    ],
    "top_gaps": [
     {
      "dim": "维生素A",
      "key": "va",
-     "amount": 738.9,
+     "amount": 607.9,
      "unit": "μgRAE",
-     "relative": 0.9011
+     "relative": 0.8685
     },
     {
      "dim": "膳食纤维",
      "key": "fiber",
-     "amount": 23.3,
+     "amount": 21.4,
      "unit": "g",
-     "relative": 0.7753
+     "relative": 0.8568
     },
     {
      "dim": "钙",
      "key": "ca",
-     "amount": 765.8,
+     "amount": 819.8,
      "unit": "mg",
-     "relative": 0.7658
+     "relative": 0.8198
     }
    ],
    "focus": {
     "dim": "维生素A",
     "key": "va",
-    "amount": 738.9,
+    "amount": 607.9,
     "unit": "μgRAE",
-    "relative": 0.9011,
+    "relative": 0.8685,
     "hint": "胡萝卜/菠菜/南瓜/动物肝脏"
    },
    "daily": [
     {
      "day": "星期一",
      "date": "2026-11-23",
-     "score": 59.8,
-     "grade": "D",
-     "kcal": 1438,
-     "protein": 35.8,
-     "fiber": 9.5,
+     "score": 77.9,
+     "grade": "B",
+     "kcal": 1858,
+     "protein": 60.0,
+     "fiber": 3.5,
      "share": {
-      "fat": 28.2,
-      "carb": 63.3,
-      "protein": 10.0
+      "fat": 39.7,
+      "carb": 45.2,
+      "protein": 12.9
      },
      "gaps": [
       {
        "dim": "维生素A",
-       "amount": 729.4
+       "amount": 627.0
       },
       {
        "dim": "膳食纤维",
-       "amount": 20.5
+       "amount": 21.5
       },
       {
-       "dim": "钙",
-       "amount": 595.3
+       "dim": "维生素C",
+       "amount": 76.0
       }
      ]
     },
     {
      "day": "星期二",
      "date": "2026-11-24",
-     "score": 71.3,
-     "grade": "B",
-     "kcal": 1826,
-     "protein": 55.8,
-     "fiber": 5.8,
+     "score": 36.1,
+     "grade": "D",
+     "kcal": 932,
+     "protein": 30.6,
+     "fiber": 2.5,
      "share": {
-      "fat": 30.8,
-      "carb": 58.0,
-      "protein": 12.2
+      "fat": 8.0,
+      "carb": 78.9,
+      "protein": 13.1
      },
      "gaps": [
       {
        "dim": "维生素A",
-       "amount": 756.8
+       "amount": 682.0
+      },
+      {
+       "dim": "膳食纤维",
+       "amount": 22.5
       },
       {
        "dim": "钙",
-       "amount": 865.8
-      },
-      {
-       "dim": "维生素C",
-       "amount": 85.8
+       "amount": 855.0
       }
      ]
     },
     {
      "day": "星期三",
      "date": "2026-11-25",
-     "score": 81.9,
+     "score": 82.8,
      "grade": "B",
-     "kcal": 2176,
-     "protein": 70.6,
-     "fiber": 6.4,
+     "kcal": 2191,
+     "protein": 75.9,
+     "fiber": 5.1,
      "share": {
-      "fat": 37.0,
+      "fat": 35.5,
       "carb": 50.9,
-      "protein": 13.0
+      "protein": 13.9
      },
      "gaps": [
       {
+       "dim": "钙",
+       "amount": 846.7
+      },
+      {
        "dim": "维生素A",
-       "amount": 763.5
+       "amount": 562.8
       },
       {
        "dim": "膳食纤维",
-       "amount": 23.6
-      },
-      {
-       "dim": "钙",
-       "amount": 641.5
+       "amount": 19.9
       }
      ]
     },
     {
      "day": "星期四",
      "date": "2026-11-26",
-     "score": 31.4,
-     "grade": "D",
-     "kcal": 1091,
-     "protein": 46.1,
-     "fiber": 3.7,
+     "score": 70.1,
+     "grade": "B",
+     "kcal": 2168,
+     "protein": 103.5,
+     "fiber": 3.0,
      "share": {
-      "fat": 50.7,
-      "carb": 33.5,
-      "protein": 16.9
+      "fat": 46.8,
+      "carb": 34.5,
+      "protein": 19.1
      },
      "gaps": [
       {
-       "dim": "钙",
-       "amount": 919.6
-      },
-      {
        "dim": "膳食纤维",
-       "amount": 26.3
+       "amount": 22.0
       },
       {
-       "dim": "维生素A",
-       "amount": 698.4
+       "dim": "钙",
+       "amount": 797.9
+      },
+      {
+       "dim": "维生素C",
+       "amount": 76.0
       }
      ]
     },
     {
      "day": "星期五",
      "date": "2026-11-27",
-     "score": 64.5,
-     "grade": "C",
-     "kcal": 1798,
-     "protein": 50.4,
-     "fiber": 8.3,
+     "score": 50.8,
+     "grade": "D",
+     "kcal": 928,
+     "protein": 37.2,
+     "fiber": 3.8,
      "share": {
-      "fat": 41.0,
-      "carb": 49.1,
-      "protein": 11.2
+      "fat": 23.1,
+      "carb": 62.7,
+      "protein": 16.0
      },
      "gaps": [
       {
+       "dim": "维生素C",
+       "amount": 100.0
+      },
+      {
        "dim": "维生素A",
-       "amount": 746.6
+       "amount": 664.0
       },
       {
        "dim": "钙",
-       "amount": 806.7
-      },
-      {
-       "dim": "膳食纤维",
-       "amount": 21.7
+       "amount": 928.0
       }
      ]
     }
@@ -1208,16 +1802,16 @@
    },
    "week": {
     "days_with_data": 5,
-    "score": 63.0,
+    "score": 65.0,
     "grade": [
      "C",
      "待改善"
     ],
     "avg_intake": {
-     "kcal": 2449.4,
-     "protein": 108.0,
-     "fat": 123.3,
-     "carb": 230.9,
+     "kcal": 2410.1,
+     "protein": 116.1,
+     "fat": 114.0,
+     "carb": 232.9,
      "fiber": 5.2,
      "va": 168.0,
      "vc": 45.2,
@@ -1255,15 +1849,6 @@
      "hint": "胡萝卜/菠菜/南瓜/动物肝脏"
     },
     {
-     "dim": "脂肪",
-     "key": "fat",
-     "amount": -15.3,
-     "unit": "%供能",
-     "relative": 0.6116,
-     "over": true,
-     "hint": "减少油炸/肥肉"
-    },
-    {
      "dim": "维生素C",
      "key": "vc",
      "amount": 54.8,
@@ -1273,18 +1858,27 @@
      "hint": "青椒/菜花/柑橘/番茄"
     },
     {
+     "dim": "脂肪",
+     "key": "fat",
+     "amount": -12.6,
+     "unit": "%供能",
+     "relative": 0.5025,
+     "over": true,
+     "hint": "减少油炸/肥肉"
+    },
+    {
      "dim": "碳水化合物",
      "key": "carb",
-     "amount": 12.3,
+     "amount": 11.3,
      "unit": "%供能",
-     "relative": 0.2139,
+     "relative": 0.1973,
      "over": false,
      "hint": "调整主食比例"
     },
     {
      "dim": "蛋白质",
      "key": "protein",
-     "amount": -48.0,
+     "amount": -56.1,
      "unit": "g",
      "relative": 0.0,
      "over": true,
@@ -1311,7 +1905,7 @@
     {
      "dim": "能量",
      "key": "energy",
-     "amount": -449.0,
+     "amount": -410.0,
      "unit": "kcal",
      "relative": 0.0,
      "over": true,
@@ -1381,15 +1975,15 @@
     {
      "day": "星期二",
      "date": "2026-11-24",
-     "score": 75.3,
+     "score": 75.8,
      "grade": "B",
-     "kcal": 2345,
-     "protein": 73.4,
+     "kcal": 2273,
+     "protein": 81.8,
      "fiber": 4.6,
      "share": {
-      "fat": 39.9,
-      "carb": 48.1,
-      "protein": 12.5
+      "fat": 40.4,
+      "carb": 45.5,
+      "protein": 14.4
      },
      "gaps": [
       {
@@ -1409,15 +2003,15 @@
     {
      "day": "星期三",
      "date": "2026-11-25",
-     "score": 52.6,
+     "score": 53.5,
      "grade": "D",
-     "kcal": 1533,
-     "protein": 88.8,
+     "kcal": 1548,
+     "protein": 92.3,
      "fiber": 1.0,
      "share": {
-      "fat": 51.3,
-      "carb": 26.0,
-      "protein": 23.2
+      "fat": 50.4,
+      "carb": 26.1,
+      "protein": 23.9
      },
      "gaps": [
       {
@@ -1437,15 +2031,15 @@
     {
      "day": "星期四",
      "date": "2026-11-26",
-     "score": 58.2,
-     "grade": "D",
-     "kcal": 2809,
-     "protein": 154.0,
+     "score": 61.6,
+     "grade": "C",
+     "kcal": 2677,
+     "protein": 159.2,
      "fiber": 5.6,
      "share": {
-      "fat": 48.6,
-      "carb": 30.1,
-      "protein": 21.9
+      "fat": 47.6,
+      "carb": 29.0,
+      "protein": 23.8
      },
      "gaps": [
       {
@@ -1454,7 +2048,7 @@
       },
       {
        "dim": "脂肪",
-       "amount": -18.6
+       "amount": -17.6
       },
       {
        "dim": "钙",
@@ -1465,15 +2059,15 @@
     {
      "day": "星期五",
      "date": "2026-11-27",
-     "score": 66.1,
-     "grade": "C",
-     "kcal": 3029,
-     "protein": 84.8,
+     "score": 71.3,
+     "grade": "B",
+     "kcal": 3022,
+     "protein": 108.2,
      "fiber": 8.8,
      "share": {
-      "fat": 38.4,
-      "carb": 51.1,
-      "protein": 11.2
+      "fat": 28.4,
+      "carb": 57.8,
+      "protein": 14.3
      },
      "gaps": [
       {
@@ -1494,303 +2088,6 @@
   },
   {
    "student": {
-    "id": "S002",
-    "name": "李佳怡",
-    "class_name": "高二(3)班",
-    "card_no": "S2023002",
-    "sex": "女",
-    "age": 16,
-    "archetype": "健身增肌",
-    "dri_basis": "14-17女"
-   },
-   "week": {
-    "days_with_data": 5,
-    "score": 63.3,
-    "grade": [
-     "C",
-     "待改善"
-    ],
-    "avg_intake": {
-     "kcal": 2408.0,
-     "protein": 116.1,
-     "fat": 115.8,
-     "carb": 229.8,
-     "fiber": 5.9,
-     "va": 244.9,
-     "vc": 18.9,
-     "ca": 240.5,
-     "fe": 25.9,
-     "zn": 15.3
-    }
-   },
-   "gaps": [
-    {
-     "dim": "维生素C",
-     "key": "vc",
-     "amount": 81.1,
-     "unit": "mg",
-     "relative": 0.8107,
-     "over": false,
-     "hint": "青椒/菜花/柑橘/番茄"
-    },
-    {
-     "dim": "膳食纤维",
-     "key": "fiber",
-     "amount": 19.1,
-     "unit": "g",
-     "relative": 0.7648,
-     "over": false,
-     "hint": "深色蔬菜/杂粮/水果"
-    },
-    {
-     "dim": "钙",
-     "key": "ca",
-     "amount": 759.5,
-     "unit": "mg",
-     "relative": 0.7595,
-     "over": false,
-     "hint": "奶类/豆制品/芝麻/深绿蔬菜"
-    },
-    {
-     "dim": "维生素A",
-     "key": "va",
-     "amount": 455.1,
-     "unit": "μgRAE",
-     "relative": 0.6502,
-     "over": false,
-     "hint": "胡萝卜/菠菜/南瓜/动物肝脏"
-    },
-    {
-     "dim": "脂肪",
-     "key": "fat",
-     "amount": -13.3,
-     "unit": "%供能",
-     "relative": 0.5312,
-     "over": true,
-     "hint": "减少油炸/肥肉"
-    },
-    {
-     "dim": "碳水化合物",
-     "key": "carb",
-     "amount": 11.8,
-     "unit": "%供能",
-     "relative": 0.2056,
-     "over": false,
-     "hint": "调整主食比例"
-    },
-    {
-     "dim": "蛋白质",
-     "key": "protein",
-     "amount": -56.1,
-     "unit": "g",
-     "relative": 0.0,
-     "over": true,
-     "hint": "肉/蛋/豆制品"
-    },
-    {
-     "dim": "铁",
-     "key": "fe",
-     "amount": -7.9,
-     "unit": "mg",
-     "relative": 0.0,
-     "over": true,
-     "hint": "红肉/动物血/木耳"
-    },
-    {
-     "dim": "锌",
-     "key": "zn",
-     "amount": -4.8,
-     "unit": "mg",
-     "relative": 0.0,
-     "over": true,
-     "hint": "海产/瘦肉/坚果"
-    },
-    {
-     "dim": "能量",
-     "key": "energy",
-     "amount": -408.0,
-     "unit": "kcal",
-     "relative": 0.0,
-     "over": true,
-     "hint": "主食/加餐"
-    }
-   ],
-   "top_gaps": [
-    {
-     "dim": "维生素C",
-     "key": "vc",
-     "amount": 81.1,
-     "unit": "mg",
-     "relative": 0.8107
-    },
-    {
-     "dim": "膳食纤维",
-     "key": "fiber",
-     "amount": 19.1,
-     "unit": "g",
-     "relative": 0.7648
-    },
-    {
-     "dim": "钙",
-     "key": "ca",
-     "amount": 759.5,
-     "unit": "mg",
-     "relative": 0.7595
-    }
-   ],
-   "focus": {
-    "dim": "维生素C",
-    "key": "vc",
-    "amount": 81.1,
-    "unit": "mg",
-    "relative": 0.8107,
-    "hint": "青椒/菜花/柑橘/番茄"
-   },
-   "daily": [
-    {
-     "day": "星期一",
-     "date": "2026-11-23",
-     "score": 57.5,
-     "grade": "D",
-     "kcal": 3117,
-     "protein": 124.5,
-     "fiber": 9.5,
-     "share": {
-      "fat": 43.5,
-      "carb": 41.2,
-      "protein": 16.0
-     },
-     "gaps": [
-      {
-       "dim": "维生素C",
-       "amount": 84.9
-      },
-      {
-       "dim": "钙",
-       "amount": 787.0
-      },
-      {
-       "dim": "膳食纤维",
-       "amount": 15.5
-      }
-     ]
-    },
-    {
-     "day": "星期二",
-     "date": "2026-11-24",
-     "score": 57.9,
-     "grade": "D",
-     "kcal": 3780,
-     "protein": 176.0,
-     "fiber": 10.4,
-     "share": {
-      "fat": 42.7,
-      "carb": 39.7,
-      "protein": 18.6
-     },
-     "gaps": [
-      {
-       "dim": "钙",
-       "amount": 665.8
-      },
-      {
-       "dim": "维生素C",
-       "amount": 63.0
-      },
-      {
-       "dim": "维生素A",
-       "amount": 412.5
-      }
-     ]
-    },
-    {
-     "day": "星期三",
-     "date": "2026-11-25",
-     "score": 69.2,
-     "grade": "C",
-     "kcal": 1987,
-     "protein": 115.1,
-     "fiber": 2.2,
-     "share": {
-      "fat": 46.6,
-      "carb": 30.5,
-      "protein": 23.2
-     },
-     "gaps": [
-      {
-       "dim": "膳食纤维",
-       "amount": 22.8
-      },
-      {
-       "dim": "钙",
-       "amount": 812.7
-      },
-      {
-       "dim": "维生素C",
-       "amount": 76.0
-      }
-     ]
-    },
-    {
-     "day": "星期四",
-     "date": "2026-11-26",
-     "score": 59.1,
-     "grade": "D",
-     "kcal": 1233,
-     "protein": 54.9,
-     "fiber": 3.9,
-     "share": {
-      "fat": 40.7,
-      "carb": 42.9,
-      "protein": 17.8
-     },
-     "gaps": [
-      {
-       "dim": "维生素C",
-       "amount": 92.3
-      },
-      {
-       "dim": "膳食纤维",
-       "amount": 21.1
-      },
-      {
-       "dim": "维生素A",
-       "amount": 502.5
-      }
-     ]
-    },
-    {
-     "day": "星期五",
-     "date": "2026-11-27",
-     "score": 72.6,
-     "grade": "B",
-     "kcal": 1923,
-     "protein": 109.9,
-     "fiber": 3.4,
-     "share": {
-      "fat": 42.4,
-      "carb": 35.4,
-      "protein": 22.9
-     },
-     "gaps": [
-      {
-       "dim": "维生素C",
-       "amount": 89.2
-      },
-      {
-       "dim": "钙",
-       "amount": 872.0
-      },
-      {
-       "dim": "膳食纤维",
-       "amount": 21.6
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "student": {
     "id": "S003",
     "name": "陈子豪",
     "class_name": "高二(3)班",
@@ -1802,16 +2099,16 @@
    },
    "week": {
     "days_with_data": 5,
-    "score": 63.3,
+    "score": 67.7,
     "grade": [
      "C",
      "待改善"
     ],
     "avg_intake": {
-     "kcal": 1936.0,
-     "protein": 73.4,
-     "fat": 84.0,
-     "carb": 225.7,
+     "kcal": 1809.4,
+     "protein": 80.5,
+     "fat": 59.7,
+     "carb": 240.8,
      "fiber": 6.7,
      "va": 148.9,
      "vc": 41.7,
@@ -1858,20 +2155,11 @@
      "hint": "青椒/菜花/柑橘/番茄"
     },
     {
-     "dim": "脂肪",
-     "key": "fat",
-     "amount": -9.0,
-     "unit": "%供能",
-     "relative": 0.362,
-     "over": true,
-     "hint": "减少油炸/肥肉"
-    },
-    {
      "dim": "能量",
      "key": "energy",
-     "amount": 564.0,
+     "amount": 691.0,
      "unit": "kcal",
-     "relative": 0.2256,
+     "relative": 0.2762,
      "over": false,
      "hint": "主食/加餐"
     },
@@ -1885,21 +2173,12 @@
      "hint": "海产/瘦肉/坚果"
     },
     {
-     "dim": "碳水化合物",
-     "key": "carb",
-     "amount": 3.4,
-     "unit": "%供能",
-     "relative": 0.0587,
-     "over": false,
-     "hint": "调整主食比例"
-    },
-    {
      "dim": "蛋白质",
      "key": "protein",
-     "amount": 1.6,
+     "amount": -5.5,
      "unit": "g",
-     "relative": 0.0208,
-     "over": false,
+     "relative": 0.0,
+     "over": true,
      "hint": "肉/蛋/豆制品"
     },
     {
@@ -1910,6 +2189,24 @@
      "relative": 0.0,
      "over": true,
      "hint": "红肉/动物血/木耳"
+    },
+    {
+     "dim": "脂肪",
+     "key": "fat",
+     "amount": 0.0,
+     "unit": "%供能",
+     "relative": 0.0,
+     "over": false,
+     "hint": "减少油炸/肥肉"
+    },
+    {
+     "dim": "碳水化合物",
+     "key": "carb",
+     "amount": 0.0,
+     "unit": "%供能",
+     "relative": 0.0,
+     "over": false,
+     "hint": "调整主食比例"
     }
    ],
    "top_gaps": [
@@ -1947,15 +2244,15 @@
     {
      "day": "星期一",
      "date": "2026-11-23",
-     "score": 87.0,
+     "score": 87.2,
      "grade": "A",
-     "kcal": 2719,
-     "protein": 120.5,
+     "kcal": 2614,
+     "protein": 133.9,
      "fiber": 8.8,
      "share": {
-      "fat": 37.5,
-      "carb": 45.6,
-      "protein": 17.7
+      "fat": 36.1,
+      "carb": 44.0,
+      "protein": 20.5
      },
      "gaps": [
       {
@@ -1975,15 +2272,15 @@
     {
      "day": "星期二",
      "date": "2026-11-24",
-     "score": 35.2,
+     "score": 52.4,
      "grade": "D",
-     "kcal": 1227,
-     "protein": 49.8,
+     "kcal": 802,
+     "protein": 57.0,
      "fiber": 2.0,
      "share": {
-      "fat": 51.3,
-      "carb": 33.0,
-      "protein": 16.2
+      "fat": 23.2,
+      "carb": 48.8,
+      "protein": 28.4
      },
      "gaps": [
       {
@@ -1995,23 +2292,23 @@
        "amount": 892.9
       },
       {
-       "dim": "脂肪",
-       "amount": -21.3
+       "dim": "维生素A",
+       "amount": 679.4
       }
      ]
     },
     {
      "day": "星期三",
      "date": "2026-11-25",
-     "score": 79.9,
+     "score": 83.0,
      "grade": "B",
-     "kcal": 2328,
-     "protein": 105.0,
+     "kcal": 2169,
+     "protein": 99.5,
      "fiber": 8.4,
      "share": {
-      "fat": 39.2,
-      "carb": 43.7,
-      "protein": 18.0
+      "fat": 34.3,
+      "carb": 48.3,
+      "protein": 18.3
      },
      "gaps": [
       {
@@ -2031,15 +2328,15 @@
     {
      "day": "星期四",
      "date": "2026-11-26",
-     "score": 83.2,
+     "score": 81.3,
      "grade": "B",
-     "kcal": 2328,
-     "protein": 55.7,
+     "kcal": 2483,
+     "protein": 77.3,
      "fiber": 9.6,
      "share": {
-      "fat": 29.0,
-      "carb": 62.4,
-      "protein": 9.6
+      "fat": 15.1,
+      "carb": 73.2,
+      "protein": 12.5
      },
      "gaps": [
       {
@@ -2059,15 +2356,15 @@
     {
      "day": "星期五",
      "date": "2026-11-27",
-     "score": 31.4,
+     "score": 34.6,
      "grade": "D",
-     "kcal": 1078,
-     "protein": 36.2,
+     "kcal": 979,
+     "protein": 34.7,
      "fiber": 4.8,
      "share": {
-      "fat": 50.5,
-      "carb": 37.0,
-      "protein": 13.4
+      "fat": 44.7,
+      "carb": 41.6,
+      "protein": 14.2
      },
      "gaps": [
       {
@@ -2075,309 +2372,12 @@
        "amount": 25.2
       },
       {
-       "dim": "脂肪",
-       "amount": -20.5
-      },
-      {
        "dim": "钙",
        "amount": 798.0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "student": {
-    "id": "S007",
-    "name": "吴偲玥",
-    "class_name": "高一(2)班",
-    "card_no": "S2023007",
-    "sex": "女",
-    "age": 15,
-    "archetype": "均衡型",
-    "dri_basis": "14-17女"
-   },
-   "week": {
-    "days_with_data": 5,
-    "score": 63.3,
-    "grade": [
-     "C",
-     "待改善"
-    ],
-    "avg_intake": {
-     "kcal": 1967.4,
-     "protein": 76.4,
-     "fat": 108.1,
-     "carb": 174.7,
-     "fiber": 4.3,
-     "va": 278.7,
-     "vc": 27.5,
-     "ca": 194.8,
-     "fe": 21.1,
-     "zn": 9.5
-    }
-   },
-   "gaps": [
-    {
-     "dim": "膳食纤维",
-     "key": "fiber",
-     "amount": 20.7,
-     "unit": "g",
-     "relative": 0.8296,
-     "over": false,
-     "hint": "深色蔬菜/杂粮/水果"
-    },
-    {
-     "dim": "钙",
-     "key": "ca",
-     "amount": 805.2,
-     "unit": "mg",
-     "relative": 0.8052,
-     "over": false,
-     "hint": "奶类/豆制品/芝麻/深绿蔬菜"
-    },
-    {
-     "dim": "脂肪",
-     "key": "fat",
-     "amount": -19.4,
-     "unit": "%供能",
-     "relative": 0.7777,
-     "over": true,
-     "hint": "减少油炸/肥肉"
-    },
-    {
-     "dim": "维生素C",
-     "key": "vc",
-     "amount": 72.5,
-     "unit": "mg",
-     "relative": 0.7246,
-     "over": false,
-     "hint": "青椒/菜花/柑橘/番茄"
-    },
-    {
-     "dim": "维生素A",
-     "key": "va",
-     "amount": 421.3,
-     "unit": "μgRAE",
-     "relative": 0.6019,
-     "over": false,
-     "hint": "胡萝卜/菠菜/南瓜/动物肝脏"
-    },
-    {
-     "dim": "碳水化合物",
-     "key": "carb",
-     "amount": 14.5,
-     "unit": "%供能",
-     "relative": 0.2518,
-     "over": false,
-     "hint": "调整主食比例"
-    },
-    {
-     "dim": "锌",
-     "key": "zn",
-     "amount": 1.0,
-     "unit": "mg",
-     "relative": 0.0928,
-     "over": false,
-     "hint": "海产/瘦肉/坚果"
-    },
-    {
-     "dim": "能量",
-     "key": "energy",
-     "amount": 33.0,
-     "unit": "kcal",
-     "relative": 0.0163,
-     "over": false,
-     "hint": "主食/加餐"
-    },
-    {
-     "dim": "蛋白质",
-     "key": "protein",
-     "amount": -16.4,
-     "unit": "g",
-     "relative": 0.0,
-     "over": true,
-     "hint": "肉/蛋/豆制品"
-    },
-    {
-     "dim": "铁",
-     "key": "fe",
-     "amount": -3.1,
-     "unit": "mg",
-     "relative": 0.0,
-     "over": true,
-     "hint": "红肉/动物血/木耳"
-    }
-   ],
-   "top_gaps": [
-    {
-     "dim": "膳食纤维",
-     "key": "fiber",
-     "amount": 20.7,
-     "unit": "g",
-     "relative": 0.8296
-    },
-    {
-     "dim": "钙",
-     "key": "ca",
-     "amount": 805.2,
-     "unit": "mg",
-     "relative": 0.8052
-    },
-    {
-     "dim": "维生素C",
-     "key": "vc",
-     "amount": 72.5,
-     "unit": "mg",
-     "relative": 0.7246
-    }
-   ],
-   "focus": {
-    "dim": "膳食纤维",
-    "key": "fiber",
-    "amount": 20.7,
-    "unit": "g",
-    "relative": 0.8296,
-    "hint": "深色蔬菜/杂粮/水果"
-   },
-   "daily": [
-    {
-     "day": "星期一",
-     "date": "2026-11-23",
-     "score": 57.9,
-     "grade": "D",
-     "kcal": 2778,
-     "protein": 126.3,
-     "fiber": 5.9,
-     "share": {
-      "fat": 51.2,
-      "carb": 31.0,
-      "protein": 18.2
-     },
-     "gaps": [
-      {
-       "dim": "脂肪",
-       "amount": -21.2
       },
-      {
-       "dim": "膳食纤维",
-       "amount": 19.1
-      },
-      {
-       "dim": "钙",
-       "amount": 650.9
-      }
-     ]
-    },
-    {
-     "day": "星期二",
-     "date": "2026-11-24",
-     "score": 68.2,
-     "grade": "C",
-     "kcal": 1731,
-     "protein": 40.8,
-     "fiber": 5.4,
-     "share": {
-      "fat": 43.1,
-      "carb": 48.2,
-      "protein": 9.4
-     },
-     "gaps": [
       {
        "dim": "维生素A",
-       "amount": 621.2
-      },
-      {
-       "dim": "钙",
-       "amount": 822.5
-      },
-      {
-       "dim": "膳食纤维",
-       "amount": 19.6
-      }
-     ]
-    },
-    {
-     "day": "星期三",
-     "date": "2026-11-25",
-     "score": 59.8,
-     "grade": "D",
-     "kcal": 2032,
-     "protein": 115.5,
-     "fiber": 2.3,
-     "share": {
-      "fat": 57.9,
-      "carb": 19.8,
-      "protein": 22.7
-     },
-     "gaps": [
-      {
-       "dim": "脂肪",
-       "amount": -27.9
-      },
-      {
-       "dim": "膳食纤维",
-       "amount": 22.7
-      },
-      {
-       "dim": "维生素C",
-       "amount": 90.6
-      }
-     ]
-    },
-    {
-     "day": "星期四",
-     "date": "2026-11-26",
-     "score": 67.8,
-     "grade": "C",
-     "kcal": 1865,
-     "protein": 55.2,
-     "fiber": 4.9,
-     "share": {
-      "fat": 52.6,
-      "carb": 36.2,
-      "protein": 11.8
-     },
-     "gaps": [
-      {
-       "dim": "脂肪",
-       "amount": -22.6
-      },
-      {
-       "dim": "膳食纤维",
-       "amount": 20.1
-      },
-      {
-       "dim": "钙",
-       "amount": 788.0
-      }
-     ]
-    },
-    {
-     "day": "星期五",
-     "date": "2026-11-27",
-     "score": 62.6,
-     "grade": "C",
-     "kcal": 1431,
-     "protein": 44.4,
-     "fiber": 2.8,
-     "share": {
-      "fat": 37.7,
-      "carb": 50.4,
-      "protein": 12.4
-     },
-     "gaps": [
-      {
-       "dim": "维生素C",
-       "amount": 100.0
-      },
-      {
-       "dim": "钙",
-       "amount": 901.4
-      },
-      {
-       "dim": "膳食纤维",
-       "amount": 22.2
+       "amount": 631.2
       }
      ]
     }
@@ -2385,890 +2385,296 @@
   },
   {
    "student": {
-    "id": "S008",
-    "name": "郑一诺",
+    "id": "S009",
+    "name": "冯启航",
     "class_name": "高三(1)班",
-    "card_no": "S2023008",
-    "sex": "女",
+    "card_no": "S2023009",
+    "sex": "男",
     "age": 17,
-    "archetype": "健身增肌",
-    "dri_basis": "14-17女"
+    "archetype": "素食控",
+    "dri_basis": "14-17男"
    },
    "week": {
     "days_with_data": 5,
-    "score": 63.6,
+    "score": 72.9,
     "grade": [
-     "C",
-     "待改善"
+     "B",
+     "良好"
     ],
     "avg_intake": {
-     "kcal": 2424.0,
-     "protein": 118.8,
-     "fat": 120.5,
-     "carb": 219.3,
-     "fiber": 4.9,
-     "va": 242.1,
-     "vc": 15.0,
-     "ca": 251.9,
-     "fe": 26.8,
-     "zn": 15.7
-    }
-   },
-   "gaps": [
-    {
-     "dim": "维生素C",
-     "key": "vc",
-     "amount": 85.0,
-     "unit": "mg",
-     "relative": 0.8496,
-     "over": false,
-     "hint": "青椒/菜花/柑橘/番茄"
-    },
-    {
-     "dim": "膳食纤维",
-     "key": "fiber",
-     "amount": 20.1,
-     "unit": "g",
-     "relative": 0.804,
-     "over": false,
-     "hint": "深色蔬菜/杂粮/水果"
-    },
-    {
-     "dim": "钙",
-     "key": "ca",
-     "amount": 748.1,
-     "unit": "mg",
-     "relative": 0.7481,
-     "over": false,
-     "hint": "奶类/豆制品/芝麻/深绿蔬菜"
-    },
-    {
-     "dim": "维生素A",
-     "key": "va",
-     "amount": 457.9,
-     "unit": "μgRAE",
-     "relative": 0.6541,
-     "over": false,
-     "hint": "胡萝卜/菠菜/南瓜/动物肝脏"
-    },
-    {
-     "dim": "脂肪",
-     "key": "fat",
-     "amount": -14.7,
-     "unit": "%供能",
-     "relative": 0.5896,
-     "over": true,
-     "hint": "减少油炸/肥肉"
-    },
-    {
-     "dim": "碳水化合物",
-     "key": "carb",
-     "amount": 13.8,
-     "unit": "%供能",
-     "relative": 0.2401,
-     "over": false,
-     "hint": "调整主食比例"
-    },
-    {
-     "dim": "蛋白质",
-     "key": "protein",
-     "amount": -58.8,
-     "unit": "g",
-     "relative": 0.0,
-     "over": true,
-     "hint": "肉/蛋/豆制品"
-    },
-    {
-     "dim": "铁",
-     "key": "fe",
-     "amount": -8.8,
-     "unit": "mg",
-     "relative": 0.0,
-     "over": true,
-     "hint": "红肉/动物血/木耳"
-    },
-    {
-     "dim": "锌",
-     "key": "zn",
-     "amount": -5.2,
-     "unit": "mg",
-     "relative": 0.0,
-     "over": true,
-     "hint": "海产/瘦肉/坚果"
-    },
-    {
-     "dim": "能量",
-     "key": "energy",
-     "amount": -424.0,
-     "unit": "kcal",
-     "relative": 0.0,
-     "over": true,
-     "hint": "主食/加餐"
-    }
-   ],
-   "top_gaps": [
-    {
-     "dim": "维生素C",
-     "key": "vc",
-     "amount": 85.0,
-     "unit": "mg",
-     "relative": 0.8496
-    },
-    {
-     "dim": "膳食纤维",
-     "key": "fiber",
-     "amount": 20.1,
-     "unit": "g",
-     "relative": 0.804
-    },
-    {
-     "dim": "钙",
-     "key": "ca",
-     "amount": 748.1,
-     "unit": "mg",
-     "relative": 0.7481
-    }
-   ],
-   "focus": {
-    "dim": "维生素C",
-    "key": "vc",
-    "amount": 85.0,
-    "unit": "mg",
-    "relative": 0.8496,
-    "hint": "青椒/菜花/柑橘/番茄"
-   },
-   "daily": [
-    {
-     "day": "星期一",
-     "date": "2026-11-23",
-     "score": 81.4,
-     "grade": "B",
-     "kcal": 2599,
-     "protein": 131.8,
-     "fiber": 9.8,
-     "share": {
-      "fat": 30.2,
-      "carb": 50.3,
-      "protein": 20.3
-     },
-     "gaps": [
-      {
-       "dim": "维生素C",
-       "amount": 100.0
-      },
-      {
-       "dim": "钙",
-       "amount": 803.5
-      },
-      {
-       "dim": "维生素A",
-       "amount": 500.2
-      }
-     ]
-    },
-    {
-     "day": "星期二",
-     "date": "2026-11-24",
-     "score": 64.9,
-     "grade": "C",
-     "kcal": 2567,
-     "protein": 99.2,
-     "fiber": 6.5,
-     "share": {
-      "fat": 46.5,
-      "carb": 38.8,
-      "protein": 15.5
-     },
-     "gaps": [
-      {
-       "dim": "钙",
-       "amount": 785.2
-      },
-      {
-       "dim": "膳食纤维",
-       "amount": 18.5
-      },
-      {
-       "dim": "维生素A",
-       "amount": 493.9
-      }
-     ]
-    },
-    {
-     "day": "星期三",
-     "date": "2026-11-25",
-     "score": 61.8,
-     "grade": "C",
-     "kcal": 2506,
-     "protein": 129.5,
-     "fiber": 3.1,
-     "share": {
-      "fat": 48.3,
-      "carb": 31.2,
-      "protein": 20.7
-     },
-     "gaps": [
-      {
-       "dim": "维生素C",
-       "amount": 90.3
-      },
-      {
-       "dim": "膳食纤维",
-       "amount": 21.9
-      },
-      {
-       "dim": "钙",
-       "amount": 875.3
-      }
-     ]
-    },
-    {
-     "day": "星期四",
-     "date": "2026-11-26",
-     "score": 53.6,
-     "grade": "D",
-     "kcal": 2878,
-     "protein": 144.1,
-     "fiber": 3.9,
-     "share": {
-      "fat": 48.8,
-      "carb": 31.7,
-      "protein": 20.0
-     },
-     "gaps": [
-      {
-       "dim": "维生素C",
-       "amount": 87.8
-      },
-      {
-       "dim": "膳食纤维",
-       "amount": 21.1
-      },
-      {
-       "dim": "维生素A",
-       "amount": 548.0
-      }
-     ]
-    },
-    {
-     "day": "星期五",
-     "date": "2026-11-27",
-     "score": 56.5,
-     "grade": "D",
-     "kcal": 1570,
-     "protein": 89.2,
-     "fiber": 1.2,
-     "share": {
-      "fat": 52.7,
-      "carb": 24.7,
-      "protein": 22.7
-     },
-     "gaps": [
-      {
-       "dim": "维生素C",
-       "amount": 98.2
-      },
-      {
-       "dim": "膳食纤维",
-       "amount": 23.8
-      },
-      {
-       "dim": "脂肪",
-       "amount": -22.7
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "student": {
-    "id": "S010",
-    "name": "许安琪",
-    "class_name": "高三(2)班",
-    "card_no": "S2023010",
-    "sex": "女",
-    "age": 17,
-    "archetype": "碳水党",
-    "dri_basis": "14-17女"
-   },
-   "week": {
-    "days_with_data": 5,
-    "score": 65.1,
-    "grade": [
-     "C",
-     "待改善"
-    ],
-    "avg_intake": {
-     "kcal": 1664.0,
-     "protein": 60.7,
-     "fat": 72.6,
-     "carb": 192.2,
-     "fiber": 3.6,
-     "va": 92.1,
-     "vc": 20.8,
-     "ca": 180.2,
-     "fe": 18.1,
-     "zn": 9.1
+     "kcal": 1859.8,
+     "protein": 72.4,
+     "fat": 68.5,
+     "carb": 241.2,
+     "fiber": 6.7,
+     "va": 81.1,
+     "vc": 57.7,
+     "ca": 234.2,
+     "fe": 16.0,
+     "zn": 7.4
     }
    },
    "gaps": [
     {
      "dim": "维生素A",
      "key": "va",
-     "amount": 607.9,
+     "amount": 738.9,
      "unit": "μgRAE",
-     "relative": 0.8685,
+     "relative": 0.9011,
      "over": false,
      "hint": "胡萝卜/菠菜/南瓜/动物肝脏"
     },
     {
      "dim": "膳食纤维",
      "key": "fiber",
-     "amount": 21.4,
+     "amount": 23.3,
      "unit": "g",
-     "relative": 0.8568,
+     "relative": 0.7753,
      "over": false,
      "hint": "深色蔬菜/杂粮/水果"
     },
     {
      "dim": "钙",
      "key": "ca",
-     "amount": 819.8,
+     "amount": 765.8,
      "unit": "mg",
-     "relative": 0.8198,
+     "relative": 0.7658,
      "over": false,
      "hint": "奶类/豆制品/芝麻/深绿蔬菜"
     },
     {
      "dim": "维生素C",
      "key": "vc",
-     "amount": 79.2,
+     "amount": 42.3,
      "unit": "mg",
-     "relative": 0.7921,
+     "relative": 0.423,
      "over": false,
      "hint": "青椒/菜花/柑橘/番茄"
     },
     {
-     "dim": "脂肪",
-     "key": "fat",
-     "amount": -9.3,
-     "unit": "%供能",
-     "relative": 0.3707,
-     "over": true,
-     "hint": "减少油炸/肥肉"
-    },
-    {
-     "dim": "能量",
-     "key": "energy",
-     "amount": 336.0,
-     "unit": "kcal",
-     "relative": 0.168,
-     "over": false,
-     "hint": "主食/加餐"
-    },
-    {
      "dim": "锌",
      "key": "zn",
-     "amount": 1.4,
+     "amount": 4.1,
      "unit": "mg",
-     "relative": 0.1331,
+     "relative": 0.3565,
      "over": false,
      "hint": "海产/瘦肉/坚果"
     },
     {
-     "dim": "碳水化合物",
-     "key": "carb",
-     "amount": 3.8,
-     "unit": "%供能",
-     "relative": 0.0662,
+     "dim": "能量",
+     "key": "energy",
+     "amount": 640.0,
+     "unit": "kcal",
+     "relative": 0.2561,
      "over": false,
-     "hint": "调整主食比例"
+     "hint": "主食/加餐"
+    },
+    {
+     "dim": "脂肪",
+     "key": "fat",
+     "amount": -3.2,
+     "unit": "%供能",
+     "relative": 0.1264,
+     "over": true,
+     "hint": "减少油炸/肥肉"
     },
     {
      "dim": "蛋白质",
      "key": "protein",
-     "amount": -0.7,
+     "amount": 2.6,
      "unit": "g",
-     "relative": 0.0,
-     "over": true,
+     "relative": 0.0341,
+     "over": false,
      "hint": "肉/蛋/豆制品"
     },
     {
      "dim": "铁",
      "key": "fe",
-     "amount": -0.1,
+     "amount": 0.0,
      "unit": "mg",
-     "relative": 0.0,
-     "over": true,
+     "relative": 0.002,
+     "over": false,
      "hint": "红肉/动物血/木耳"
+    },
+    {
+     "dim": "碳水化合物",
+     "key": "carb",
+     "amount": 0.0,
+     "unit": "%供能",
+     "relative": 0.0,
+     "over": false,
+     "hint": "调整主食比例"
     }
    ],
    "top_gaps": [
     {
      "dim": "维生素A",
      "key": "va",
-     "amount": 607.9,
+     "amount": 738.9,
      "unit": "μgRAE",
-     "relative": 0.8685
+     "relative": 0.9011
     },
     {
      "dim": "膳食纤维",
      "key": "fiber",
-     "amount": 21.4,
+     "amount": 23.3,
      "unit": "g",
-     "relative": 0.8568
+     "relative": 0.7753
     },
     {
      "dim": "钙",
      "key": "ca",
-     "amount": 819.8,
+     "amount": 765.8,
      "unit": "mg",
-     "relative": 0.8198
+     "relative": 0.7658
     }
    ],
    "focus": {
     "dim": "维生素A",
     "key": "va",
-    "amount": 607.9,
+    "amount": 738.9,
     "unit": "μgRAE",
-    "relative": 0.8685,
+    "relative": 0.9011,
     "hint": "胡萝卜/菠菜/南瓜/动物肝脏"
    },
    "daily": [
     {
      "day": "星期一",
      "date": "2026-11-23",
-     "score": 74.9,
-     "grade": "B",
-     "kcal": 1731,
-     "protein": 68.3,
-     "fiber": 3.5,
+     "score": 60.6,
+     "grade": "C",
+     "kcal": 1411,
+     "protein": 46.2,
+     "fiber": 9.5,
      "share": {
-      "fat": 39.8,
-      "carb": 42.1,
-      "protein": 15.8
+      "fat": 34.2,
+      "carb": 53.1,
+      "protein": 13.1
      },
      "gaps": [
       {
        "dim": "维生素A",
-       "amount": 627.0
+       "amount": 729.4
       },
       {
        "dim": "膳食纤维",
-       "amount": 21.5
+       "amount": 20.5
       },
       {
-       "dim": "维生素C",
-       "amount": 76.0
+       "dim": "钙",
+       "amount": 595.3
       }
      ]
     },
     {
      "day": "星期二",
      "date": "2026-11-24",
-     "score": 44.5,
-     "grade": "D",
-     "kcal": 1274,
-     "protein": 34.6,
-     "fiber": 2.5,
+     "score": 80.5,
+     "grade": "B",
+     "kcal": 2257,
+     "protein": 101.6,
+     "fiber": 5.8,
      "share": {
-      "fat": 48.6,
-      "carb": 40.8,
-      "protein": 10.9
+      "fat": 35.0,
+      "carb": 47.6,
+      "protein": 18.0
      },
      "gaps": [
       {
        "dim": "维生素A",
-       "amount": 682.0
-      },
-      {
-       "dim": "膳食纤维",
-       "amount": 22.5
+       "amount": 756.8
       },
       {
        "dim": "钙",
-       "amount": 855.0
+       "amount": 865.8
+      },
+      {
+       "dim": "维生素C",
+       "amount": 85.8
       }
      ]
     },
     {
      "day": "星期三",
      "date": "2026-11-25",
-     "score": 84.3,
-     "grade": "B",
-     "kcal": 2171,
-     "protein": 65.5,
-     "fiber": 5.1,
-     "share": {
-      "fat": 33.1,
-      "carb": 55.4,
-      "protein": 12.1
-     },
-     "gaps": [
-      {
-       "dim": "钙",
-       "amount": 846.7
-      },
-      {
-       "dim": "维生素A",
-       "amount": 562.8
-      },
-      {
-       "dim": "膳食纤维",
-       "amount": 19.9
-      }
-     ]
-    },
-    {
-     "day": "星期四",
-     "date": "2026-11-26",
-     "score": 70.8,
-     "grade": "B",
-     "kcal": 2216,
-     "protein": 97.9,
-     "fiber": 3.0,
-     "share": {
-      "fat": 46.3,
-      "carb": 36.5,
-      "protein": 17.7
-     },
-     "gaps": [
-      {
-       "dim": "膳食纤维",
-       "amount": 22.0
-      },
-      {
-       "dim": "钙",
-       "amount": 797.9
-      },
-      {
-       "dim": "维生素C",
-       "amount": 76.0
-      }
-     ]
-    },
-    {
-     "day": "星期五",
-     "date": "2026-11-27",
-     "score": 50.8,
-     "grade": "D",
-     "kcal": 928,
-     "protein": 37.2,
-     "fiber": 3.8,
-     "share": {
-      "fat": 23.1,
-      "carb": 62.7,
-      "protein": 16.0
-     },
-     "gaps": [
-      {
-       "dim": "维生素C",
-       "amount": 100.0
-      },
-      {
-       "dim": "维生素A",
-       "amount": 664.0
-      },
-      {
-       "dim": "钙",
-       "amount": 928.0
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "student": {
-    "id": "S006",
-    "name": "周思远",
-    "class_name": "高一(2)班",
-    "card_no": "S2023006",
-    "sex": "男",
-    "age": 15,
-    "archetype": "重口油炸",
-    "dri_basis": "14-17男"
-   },
-   "week": {
-    "days_with_data": 5,
-    "score": 67.1,
-    "grade": [
-     "C",
-     "待改善"
-    ],
-    "avg_intake": {
-     "kcal": 2092.4,
-     "protein": 104.0,
-     "fat": 104.2,
-     "carb": 187.9,
-     "fiber": 4.3,
-     "va": 199.8,
-     "vc": 31.2,
-     "ca": 194.8,
-     "fe": 24.6,
-     "zn": 14.7
-    }
-   },
-   "gaps": [
-    {
-     "dim": "膳食纤维",
-     "key": "fiber",
-     "amount": 25.7,
-     "unit": "g",
-     "relative": 0.858,
-     "over": false,
-     "hint": "深色蔬菜/杂粮/水果"
-    },
-    {
-     "dim": "钙",
-     "key": "ca",
-     "amount": 805.2,
-     "unit": "mg",
-     "relative": 0.8052,
-     "over": false,
-     "hint": "奶类/豆制品/芝麻/深绿蔬菜"
-    },
-    {
-     "dim": "维生素A",
-     "key": "va",
-     "amount": 620.2,
-     "unit": "μgRAE",
-     "relative": 0.7564,
-     "over": false,
-     "hint": "胡萝卜/菠菜/南瓜/动物肝脏"
-    },
-    {
-     "dim": "维生素C",
-     "key": "vc",
-     "amount": 68.8,
-     "unit": "mg",
-     "relative": 0.6875,
-     "over": false,
-     "hint": "青椒/菜花/柑橘/番茄"
-    },
-    {
-     "dim": "脂肪",
-     "key": "fat",
-     "amount": -14.8,
-     "unit": "%供能",
-     "relative": 0.5924,
-     "over": true,
-     "hint": "减少油炸/肥肉"
-    },
-    {
-     "dim": "碳水化合物",
-     "key": "carb",
-     "amount": 14.1,
-     "unit": "%供能",
-     "relative": 0.2447,
-     "over": false,
-     "hint": "调整主食比例"
-    },
-    {
-     "dim": "能量",
-     "key": "energy",
-     "amount": 408.0,
-     "unit": "kcal",
-     "relative": 0.163,
-     "over": false,
-     "hint": "主食/加餐"
-    },
-    {
-     "dim": "蛋白质",
-     "key": "protein",
-     "amount": -29.0,
-     "unit": "g",
-     "relative": 0.0,
-     "over": true,
-     "hint": "肉/蛋/豆制品"
-    },
-    {
-     "dim": "铁",
-     "key": "fe",
-     "amount": -8.6,
-     "unit": "mg",
-     "relative": 0.0,
-     "over": true,
-     "hint": "红肉/动物血/木耳"
-    },
-    {
-     "dim": "锌",
-     "key": "zn",
-     "amount": -3.2,
-     "unit": "mg",
-     "relative": 0.0,
-     "over": true,
-     "hint": "海产/瘦肉/坚果"
-    }
-   ],
-   "top_gaps": [
-    {
-     "dim": "膳食纤维",
-     "key": "fiber",
-     "amount": 25.7,
-     "unit": "g",
-     "relative": 0.858
-    },
-    {
-     "dim": "钙",
-     "key": "ca",
-     "amount": 805.2,
-     "unit": "mg",
-     "relative": 0.8052
-    },
-    {
-     "dim": "维生素A",
-     "key": "va",
-     "amount": 620.2,
-     "unit": "μgRAE",
-     "relative": 0.7564
-    }
-   ],
-   "focus": {
-    "dim": "膳食纤维",
-    "key": "fiber",
-    "amount": 25.7,
-    "unit": "g",
-    "relative": 0.858,
-    "hint": "深色蔬菜/杂粮/水果"
-   },
-   "daily": [
-    {
-     "day": "星期一",
-     "date": "2026-11-23",
-     "score": 65.2,
-     "grade": "C",
-     "kcal": 1911,
-     "protein": 120.0,
-     "fiber": 2.4,
-     "share": {
-      "fat": 43.3,
-      "carb": 32.0,
-      "protein": 25.1
-     },
-     "gaps": [
-      {
-       "dim": "维生素C",
-       "amount": 94.6
-      },
-      {
-       "dim": "膳食纤维",
-       "amount": 27.6
-      },
-      {
-       "dim": "钙",
-       "amount": 861.2
-      }
-     ]
-    },
-    {
-     "day": "星期二",
-     "date": "2026-11-24",
-     "score": 67.0,
-     "grade": "C",
-     "kcal": 1628,
-     "protein": 121.5,
-     "fiber": 3.6,
-     "share": {
-      "fat": 36.9,
-      "carb": 33.7,
-      "protein": 29.9
-     },
-     "gaps": [
-      {
-       "dim": "膳食纤维",
-       "amount": 26.4
-      },
-      {
-       "dim": "维生素A",
-       "amount": 693.9
-      },
-      {
-       "dim": "钙",
-       "amount": 665.7
-      }
-     ]
-    },
-    {
-     "day": "星期三",
-     "date": "2026-11-25",
-     "score": 54.1,
-     "grade": "D",
-     "kcal": 1793,
-     "protein": 63.7,
-     "fiber": 4.1,
-     "share": {
-      "fat": 51.0,
-      "carb": 35.8,
-      "protein": 14.2
-     },
-     "gaps": [
-      {
-       "dim": "维生素A",
-       "amount": 738.4
-      },
-      {
-       "dim": "钙",
-       "amount": 885.3
-      },
-      {
-       "dim": "膳食纤维",
-       "amount": 25.9
-      }
-     ]
-    },
-    {
-     "day": "星期四",
-     "date": "2026-11-26",
-     "score": 86.4,
+     "score": 85.5,
      "grade": "A",
-     "kcal": 2632,
-     "protein": 113.8,
-     "fiber": 7.1,
+     "kcal": 2392,
+     "protein": 85.5,
+     "fiber": 6.4,
      "share": {
-      "fat": 36.3,
-      "carb": 47.3,
-      "protein": 17.3
+      "fat": 33.4,
+      "carb": 52.4,
+      "protein": 14.3
      },
      "gaps": [
       {
-       "dim": "维生素C",
-       "amount": 78.0
-      },
-      {
-       "dim": "钙",
-       "amount": 764.1
+       "dim": "维生素A",
+       "amount": 763.5
       },
       {
        "dim": "膳食纤维",
-       "amount": 22.9
+       "amount": 23.6
+      },
+      {
+       "dim": "钙",
+       "amount": 641.5
+      }
+     ]
+    },
+    {
+     "day": "星期四",
+     "date": "2026-11-26",
+     "score": 59.8,
+     "grade": "D",
+     "kcal": 1314,
+     "protein": 66.9,
+     "fiber": 3.7,
+     "share": {
+      "fat": 32.9,
+      "carb": 47.4,
+      "protein": 20.4
+     },
+     "gaps": [
+      {
+       "dim": "钙",
+       "amount": 919.6
+      },
+      {
+       "dim": "膳食纤维",
+       "amount": 26.3
+      },
+      {
+       "dim": "维生素A",
+       "amount": 698.4
       }
      ]
     },
     {
      "day": "星期五",
      "date": "2026-11-27",
-     "score": 62.8,
-     "grade": "C",
-     "kcal": 2498,
-     "protein": 101.0,
-     "fiber": 4.1,
+     "score": 78.3,
+     "grade": "B",
+     "kcal": 1924,
+     "protein": 62.0,
+     "fiber": 8.3,
      "share": {
-      "fat": 55.6,
-      "carb": 28.6,
-      "protein": 16.2
+      "fat": 30.0,
+      "carb": 58.3,
+      "protein": 12.9
      },
      "gaps": [
       {
-       "dim": "脂肪",
-       "amount": -25.6
-      },
-      {
-       "dim": "膳食纤维",
-       "amount": 25.9
+       "dim": "维生素A",
+       "amount": 746.6
       },
       {
        "dim": "钙",
-       "amount": 849.5
+       "amount": 806.7
+      },
+      {
+       "dim": "膳食纤维",
+       "amount": 21.7
       }
      ]
     }
@@ -3287,16 +2693,16 @@
    },
    "week": {
     "days_with_data": 5,
-    "score": 70.7,
+    "score": 73.6,
     "grade": [
      "B",
      "良好"
     ],
     "avg_intake": {
-     "kcal": 1736.6,
-     "protein": 81.3,
-     "fat": 67.7,
-     "carb": 203.7,
+     "kcal": 1929.2,
+     "protein": 92.0,
+     "fat": 75.9,
+     "carb": 222.1,
      "fiber": 4.8,
      "va": 128.5,
      "vc": 43.9,
@@ -3345,34 +2751,34 @@
     {
      "dim": "能量",
      "key": "energy",
-     "amount": 763.0,
+     "amount": 571.0,
      "unit": "kcal",
-     "relative": 0.3054,
+     "relative": 0.2283,
      "over": false,
      "hint": "主食/加餐"
     },
     {
      "dim": "脂肪",
      "key": "fat",
-     "amount": -5.1,
+     "amount": -5.4,
      "unit": "%供能",
-     "relative": 0.203,
+     "relative": 0.2156,
      "over": true,
      "hint": "减少油炸/肥肉"
     },
     {
      "dim": "碳水化合物",
      "key": "carb",
-     "amount": 3.1,
+     "amount": 3.9,
      "unit": "%供能",
-     "relative": 0.0535,
+     "relative": 0.0687,
      "over": false,
      "hint": "调整主食比例"
     },
     {
      "dim": "蛋白质",
      "key": "protein",
-     "amount": -6.3,
+     "amount": -17.0,
      "unit": "g",
      "relative": 0.0,
      "over": true,
@@ -3432,15 +2838,15 @@
     {
      "day": "星期一",
      "date": "2026-11-23",
-     "score": 66.2,
-     "grade": "C",
-     "kcal": 1585,
-     "protein": 84.4,
+     "score": 72.2,
+     "grade": "B",
+     "kcal": 1647,
+     "protein": 72.5,
      "fiber": 4.6,
      "share": {
-      "fat": 35.4,
-      "carb": 43.9,
-      "protein": 21.3
+      "fat": 31.5,
+      "carb": 51.3,
+      "protein": 17.6
      },
      "gaps": [
       {
@@ -3460,15 +2866,15 @@
     {
      "day": "星期二",
      "date": "2026-11-24",
-     "score": 77.2,
+     "score": 84.0,
      "grade": "B",
-     "kcal": 2030,
-     "protein": 96.5,
+     "kcal": 2331,
+     "protein": 113.4,
      "fiber": 7.8,
      "share": {
-      "fat": 39.5,
-      "carb": 42.5,
-      "protein": 19.0
+      "fat": 36.9,
+      "carb": 44.5,
+      "protein": 19.5
      },
      "gaps": [
       {
@@ -3488,15 +2894,15 @@
     {
      "day": "星期三",
      "date": "2026-11-25",
-     "score": 67.1,
+     "score": 67.8,
      "grade": "C",
-     "kcal": 1708,
-     "protein": 88.8,
+     "kcal": 1955,
+     "protein": 122.4,
      "fiber": 3.2,
      "share": {
-      "fat": 35.8,
-      "carb": 43.8,
-      "protein": 20.8
+      "fat": 38.3,
+      "carb": 36.8,
+      "protein": 25.0
      },
      "gaps": [
       {
@@ -3516,15 +2922,15 @@
     {
      "day": "星期四",
      "date": "2026-11-26",
-     "score": 68.3,
+     "score": 69.1,
      "grade": "C",
-     "kcal": 1623,
-     "protein": 63.7,
+     "kcal": 1952,
+     "protein": 78.2,
      "fiber": 4.5,
      "share": {
-      "fat": 36.5,
-      "carb": 48.4,
-      "protein": 15.7
+      "fat": 43.4,
+      "carb": 41.0,
+      "protein": 16.0
      },
      "gaps": [
       {
@@ -3544,15 +2950,15 @@
     {
      "day": "星期五",
      "date": "2026-11-27",
-     "score": 74.6,
+     "score": 75.1,
      "grade": "B",
-     "kcal": 1737,
-     "protein": 73.1,
+     "kcal": 1760,
+     "protein": 73.3,
      "fiber": 4.1,
      "share": {
-      "fat": 27.6,
-      "carb": 56.6,
-      "protein": 16.8
+      "fat": 24.9,
+      "carb": 59.1,
+      "protein": 16.7
      },
      "gaps": [
       {
@@ -3566,6 +2972,600 @@
       {
        "dim": "钙",
        "amount": 836.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "student": {
+    "id": "S006",
+    "name": "周思远",
+    "class_name": "高一(2)班",
+    "card_no": "S2023006",
+    "sex": "男",
+    "age": 15,
+    "archetype": "重口油炸",
+    "dri_basis": "14-17男"
+   },
+   "week": {
+    "days_with_data": 5,
+    "score": 74.2,
+    "grade": [
+     "B",
+     "良好"
+    ],
+    "avg_intake": {
+     "kcal": 2166.2,
+     "protein": 120.9,
+     "fat": 89.0,
+     "carb": 222.9,
+     "fiber": 4.3,
+     "va": 199.8,
+     "vc": 31.2,
+     "ca": 194.8,
+     "fe": 24.6,
+     "zn": 14.7
+    }
+   },
+   "gaps": [
+    {
+     "dim": "膳食纤维",
+     "key": "fiber",
+     "amount": 25.7,
+     "unit": "g",
+     "relative": 0.858,
+     "over": false,
+     "hint": "深色蔬菜/杂粮/水果"
+    },
+    {
+     "dim": "钙",
+     "key": "ca",
+     "amount": 805.2,
+     "unit": "mg",
+     "relative": 0.8052,
+     "over": false,
+     "hint": "奶类/豆制品/芝麻/深绿蔬菜"
+    },
+    {
+     "dim": "维生素A",
+     "key": "va",
+     "amount": 620.2,
+     "unit": "μgRAE",
+     "relative": 0.7564,
+     "over": false,
+     "hint": "胡萝卜/菠菜/南瓜/动物肝脏"
+    },
+    {
+     "dim": "维生素C",
+     "key": "vc",
+     "amount": 68.8,
+     "unit": "mg",
+     "relative": 0.6875,
+     "over": false,
+     "hint": "青椒/菜花/柑橘/番茄"
+    },
+    {
+     "dim": "脂肪",
+     "key": "fat",
+     "amount": -7.0,
+     "unit": "%供能",
+     "relative": 0.2788,
+     "over": true,
+     "hint": "减少油炸/肥肉"
+    },
+    {
+     "dim": "碳水化合物",
+     "key": "carb",
+     "amount": 8.8,
+     "unit": "%供能",
+     "relative": 0.1537,
+     "over": false,
+     "hint": "调整主食比例"
+    },
+    {
+     "dim": "能量",
+     "key": "energy",
+     "amount": 334.0,
+     "unit": "kcal",
+     "relative": 0.1335,
+     "over": false,
+     "hint": "主食/加餐"
+    },
+    {
+     "dim": "蛋白质",
+     "key": "protein",
+     "amount": -45.9,
+     "unit": "g",
+     "relative": 0.0,
+     "over": true,
+     "hint": "肉/蛋/豆制品"
+    },
+    {
+     "dim": "铁",
+     "key": "fe",
+     "amount": -8.6,
+     "unit": "mg",
+     "relative": 0.0,
+     "over": true,
+     "hint": "红肉/动物血/木耳"
+    },
+    {
+     "dim": "锌",
+     "key": "zn",
+     "amount": -3.2,
+     "unit": "mg",
+     "relative": 0.0,
+     "over": true,
+     "hint": "海产/瘦肉/坚果"
+    }
+   ],
+   "top_gaps": [
+    {
+     "dim": "膳食纤维",
+     "key": "fiber",
+     "amount": 25.7,
+     "unit": "g",
+     "relative": 0.858
+    },
+    {
+     "dim": "钙",
+     "key": "ca",
+     "amount": 805.2,
+     "unit": "mg",
+     "relative": 0.8052
+    },
+    {
+     "dim": "维生素A",
+     "key": "va",
+     "amount": 620.2,
+     "unit": "μgRAE",
+     "relative": 0.7564
+    }
+   ],
+   "focus": {
+    "dim": "膳食纤维",
+    "key": "fiber",
+    "amount": 25.7,
+    "unit": "g",
+    "relative": 0.858,
+    "hint": "深色蔬菜/杂粮/水果"
+   },
+   "daily": [
+    {
+     "day": "星期一",
+     "date": "2026-11-23",
+     "score": 71.3,
+     "grade": "B",
+     "kcal": 1920,
+     "protein": 115.8,
+     "fiber": 2.4,
+     "share": {
+      "fat": 37.7,
+      "carb": 38.5,
+      "protein": 24.1
+     },
+     "gaps": [
+      {
+       "dim": "维生素C",
+       "amount": 94.6
+      },
+      {
+       "dim": "膳食纤维",
+       "amount": 27.6
+      },
+      {
+       "dim": "钙",
+       "amount": 861.2
+      }
+     ]
+    },
+    {
+     "day": "星期二",
+     "date": "2026-11-24",
+     "score": 79.3,
+     "grade": "B",
+     "kcal": 1786,
+     "protein": 118.7,
+     "fiber": 3.6,
+     "share": {
+      "fat": 27.7,
+      "carb": 46.1,
+      "protein": 26.6
+     },
+     "gaps": [
+      {
+       "dim": "膳食纤维",
+       "amount": 26.4
+      },
+      {
+       "dim": "维生素A",
+       "amount": 693.9
+      },
+      {
+       "dim": "钙",
+       "amount": 665.7
+      }
+     ]
+    },
+    {
+     "day": "星期三",
+     "date": "2026-11-25",
+     "score": 55.3,
+     "grade": "D",
+     "kcal": 1835,
+     "protein": 63.5,
+     "fiber": 4.1,
+     "share": {
+      "fat": 50.7,
+      "carb": 36.3,
+      "protein": 13.8
+     },
+     "gaps": [
+      {
+       "dim": "维生素A",
+       "amount": 738.4
+      },
+      {
+       "dim": "钙",
+       "amount": 885.3
+      },
+      {
+       "dim": "膳食纤维",
+       "amount": 25.9
+      }
+     ]
+    },
+    {
+     "day": "星期四",
+     "date": "2026-11-26",
+     "score": 85.5,
+     "grade": "A",
+     "kcal": 2554,
+     "protein": 119.0,
+     "fiber": 7.1,
+     "share": {
+      "fat": 36.5,
+      "carb": 45.5,
+      "protein": 18.6
+     },
+     "gaps": [
+      {
+       "dim": "维生素C",
+       "amount": 78.0
+      },
+      {
+       "dim": "钙",
+       "amount": 764.1
+      },
+      {
+       "dim": "膳食纤维",
+       "amount": 22.9
+      }
+     ]
+    },
+    {
+     "day": "星期五",
+     "date": "2026-11-27",
+     "score": 79.7,
+     "grade": "B",
+     "kcal": 2736,
+     "protein": 187.6,
+     "fiber": 4.1,
+     "share": {
+      "fat": 33.7,
+      "carb": 39.0,
+      "protein": 27.4
+     },
+     "gaps": [
+      {
+       "dim": "膳食纤维",
+       "amount": 25.9
+      },
+      {
+       "dim": "钙",
+       "amount": 849.5
+      },
+      {
+       "dim": "维生素A",
+       "amount": 682.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "student": {
+    "id": "S007",
+    "name": "吴偲玥",
+    "class_name": "高一(2)班",
+    "card_no": "S2023007",
+    "sex": "女",
+    "age": 15,
+    "archetype": "均衡型",
+    "dri_basis": "14-17女"
+   },
+   "week": {
+    "days_with_data": 5,
+    "score": 76.1,
+    "grade": [
+     "B",
+     "良好"
+    ],
+    "avg_intake": {
+     "kcal": 1914.1,
+     "protein": 86.6,
+     "fat": 76.1,
+     "carb": 222.2,
+     "fiber": 4.3,
+     "va": 278.7,
+     "vc": 27.5,
+     "ca": 194.8,
+     "fe": 21.1,
+     "zn": 9.5
+    }
+   },
+   "gaps": [
+    {
+     "dim": "膳食纤维",
+     "key": "fiber",
+     "amount": 20.7,
+     "unit": "g",
+     "relative": 0.8296,
+     "over": false,
+     "hint": "深色蔬菜/杂粮/水果"
+    },
+    {
+     "dim": "钙",
+     "key": "ca",
+     "amount": 805.2,
+     "unit": "mg",
+     "relative": 0.8052,
+     "over": false,
+     "hint": "奶类/豆制品/芝麻/深绿蔬菜"
+    },
+    {
+     "dim": "维生素C",
+     "key": "vc",
+     "amount": 72.5,
+     "unit": "mg",
+     "relative": 0.7246,
+     "over": false,
+     "hint": "青椒/菜花/柑橘/番茄"
+    },
+    {
+     "dim": "维生素A",
+     "key": "va",
+     "amount": 421.3,
+     "unit": "μgRAE",
+     "relative": 0.6019,
+     "over": false,
+     "hint": "胡萝卜/菠菜/南瓜/动物肝脏"
+    },
+    {
+     "dim": "脂肪",
+     "key": "fat",
+     "amount": -5.8,
+     "unit": "%供能",
+     "relative": 0.232,
+     "over": true,
+     "hint": "减少油炸/肥肉"
+    },
+    {
+     "dim": "锌",
+     "key": "zn",
+     "amount": 1.0,
+     "unit": "mg",
+     "relative": 0.0928,
+     "over": false,
+     "hint": "海产/瘦肉/坚果"
+    },
+    {
+     "dim": "碳水化合物",
+     "key": "carb",
+     "amount": 3.6,
+     "unit": "%供能",
+     "relative": 0.0619,
+     "over": false,
+     "hint": "调整主食比例"
+    },
+    {
+     "dim": "能量",
+     "key": "energy",
+     "amount": 86.0,
+     "unit": "kcal",
+     "relative": 0.0429,
+     "over": false,
+     "hint": "主食/加餐"
+    },
+    {
+     "dim": "蛋白质",
+     "key": "protein",
+     "amount": -26.6,
+     "unit": "g",
+     "relative": 0.0,
+     "over": true,
+     "hint": "肉/蛋/豆制品"
+    },
+    {
+     "dim": "铁",
+     "key": "fe",
+     "amount": -3.1,
+     "unit": "mg",
+     "relative": 0.0,
+     "over": true,
+     "hint": "红肉/动物血/木耳"
+    }
+   ],
+   "top_gaps": [
+    {
+     "dim": "膳食纤维",
+     "key": "fiber",
+     "amount": 20.7,
+     "unit": "g",
+     "relative": 0.8296
+    },
+    {
+     "dim": "钙",
+     "key": "ca",
+     "amount": 805.2,
+     "unit": "mg",
+     "relative": 0.8052
+    },
+    {
+     "dim": "维生素C",
+     "key": "vc",
+     "amount": 72.5,
+     "unit": "mg",
+     "relative": 0.7246
+    }
+   ],
+   "focus": {
+    "dim": "膳食纤维",
+    "key": "fiber",
+    "amount": 20.7,
+    "unit": "g",
+    "relative": 0.8296,
+    "hint": "深色蔬菜/杂粮/水果"
+   },
+   "daily": [
+    {
+     "day": "星期一",
+     "date": "2026-11-23",
+     "score": 88.9,
+     "grade": "A",
+     "kcal": 2348,
+     "protein": 113.1,
+     "fiber": 5.9,
+     "share": {
+      "fat": 29.9,
+      "carb": 51.0,
+      "protein": 19.3
+     },
+     "gaps": [
+      {
+       "dim": "膳食纤维",
+       "amount": 19.1
+      },
+      {
+       "dim": "钙",
+       "amount": 650.9
+      },
+      {
+       "dim": "维生素C",
+       "amount": 64.5
+      }
+     ]
+    },
+    {
+     "day": "星期二",
+     "date": "2026-11-24",
+     "score": 82.7,
+     "grade": "B",
+     "kcal": 1723,
+     "protein": 57.8,
+     "fiber": 5.4,
+     "share": {
+      "fat": 22.7,
+      "carb": 64.4,
+      "protein": 13.4
+     },
+     "gaps": [
+      {
+       "dim": "维生素A",
+       "amount": 621.2
+      },
+      {
+       "dim": "钙",
+       "amount": 822.5
+      },
+      {
+       "dim": "膳食纤维",
+       "amount": 19.6
+      }
+     ]
+    },
+    {
+     "day": "星期三",
+     "date": "2026-11-25",
+     "score": 59.8,
+     "grade": "D",
+     "kcal": 2158,
+     "protein": 108.5,
+     "fiber": 2.3,
+     "share": {
+      "fat": 56.1,
+      "carb": 24.2,
+      "protein": 20.1
+     },
+     "gaps": [
+      {
+       "dim": "脂肪",
+       "amount": -26.1
+      },
+      {
+       "dim": "膳食纤维",
+       "amount": 22.7
+      },
+      {
+       "dim": "维生素C",
+       "amount": 90.6
+      }
+     ]
+    },
+    {
+     "day": "星期四",
+     "date": "2026-11-26",
+     "score": 86.2,
+     "grade": "A",
+     "kcal": 1958,
+     "protein": 103.4,
+     "fiber": 4.9,
+     "share": {
+      "fat": 30.3,
+      "carb": 48.8,
+      "protein": 21.1
+     },
+     "gaps": [
+      {
+       "dim": "膳食纤维",
+       "amount": 20.1
+      },
+      {
+       "dim": "钙",
+       "amount": 788.0
+      },
+      {
+       "dim": "维生素A",
+       "amount": 456.5
+      }
+     ]
+    },
+    {
+     "day": "星期五",
+     "date": "2026-11-27",
+     "score": 62.7,
+     "grade": "C",
+     "kcal": 1383,
+     "protein": 50.0,
+     "fiber": 2.8,
+     "share": {
+      "fat": 38.3,
+      "carb": 47.6,
+      "protein": 14.5
+     },
+     "gaps": [
+      {
+       "dim": "维生素C",
+       "amount": 100.0
+      },
+      {
+       "dim": "钙",
+       "amount": 901.4
+      },
+      {
+       "dim": "膳食纤维",
+       "amount": 22.2
       }
      ]
     }
