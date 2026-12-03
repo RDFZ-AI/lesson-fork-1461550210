@@ -5,28 +5,28 @@
   },
   "slots": [
     {
-      "id": "queue",
-      "name": "排队拥堵监控",
-      "owner": "CV 组",
-      "status": "预留中",
+      "id": "forecast",
+      "name": "客流预测",
+      "owner": "预测组",
+      "status": "已接入",
       "type": "模块",
-      "hint": "客流模型 → 窗口等待分钟，写入 data/forecast.json"
+      "hint": "刷卡流水 → 5 分钟桶 → 未来 30 分钟到达人数与等待分钟，写入 data/forecast.json"
     },
     {
-      "id": "floors",
-      "name": "楼层分流建议",
-      "owner": "硬件组",
-      "status": "预留中",
+      "id": "coldchain",
+      "name": "冷链温控预警",
+      "owner": "边缘计算组",
+      "status": "已接入",
       "type": "模块",
-      "hint": "窗口预测 + 座位模型 → 楼层人流 / 座位占用，写入 data/floors.json"
+      "hint": "USB 温度传感器 → 滤波 → SQLite → 阈值告警，写入 data/coldchain.json"
     },
     {
       "id": "nutrition",
       "name": "营养健康分析",
       "owner": "数据组",
-      "status": "预留中",
+      "status": "已接入",
       "type": "模块",
-      "hint": "餐卡流水 → 六维营养，写入 data/nutrition.json"
+      "hint": "菜谱营养库 → 六维评分 → 缺口与推荐，写入 data/nutrition.json"
     },
     {
       "id": "slot-a",
@@ -57,7 +57,7 @@
     {
       "title": "2. JS 数据源（实时）",
       "lines": [
-        "在 assets/js/modules/*.js 里调用 Platform.registerDataSource('queue', fn)",
+        "在 assets/js/modules/*.js 里调用 Platform.registerDataSource('forecast', fn)",
         "fn 返回与 JSON 同构的对象，平台会用它覆盖 mock 数据",
         "适合：已有后端 / WebSocket / 行空板串口转发"
       ]

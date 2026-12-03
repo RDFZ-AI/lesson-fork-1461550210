@@ -13,19 +13,14 @@
       "icon": "grid"
     },
     {
-      "id": "queue",
-      "label": "窗口排队参考",
-      "icon": "queue"
+      "id": "forecast",
+      "label": "客流预测",
+      "icon": "trend"
     },
     {
-      "id": "floors",
-      "label": "楼层分流建议",
-      "icon": "layers"
-    },
-    {
-      "id": "advice",
-      "label": "缺口与推荐",
-      "icon": "target"
+      "id": "coldchain",
+      "label": "冷链温控预警",
+      "icon": "flame"
     },
     {
       "id": "nutrition",
@@ -33,9 +28,9 @@
       "icon": "nutrition"
     },
     {
-      "id": "coldchain",
-      "label": "冷链温控预警",
-      "icon": "flame"
+      "id": "advice",
+      "label": "缺口与推荐",
+      "icon": "target"
     },
     {
       "id": "extensions",
@@ -45,22 +40,13 @@
   ],
   "modules": [
     {
-      "id": "queue",
-      "name": "窗口排队参考",
-      "owner": "数据组",
+      "id": "forecast",
+      "name": "客流预测",
+      "owner": "预测组",
       "status": "mock",
       "dataFile": "data/forecast.json",
-      "schema": "docs/INTERFACE.md#排队模块-queuejson",
-      "hint": "按窗口菜品结构与出餐速度估算参考等待，不采集任何现场数据"
-    },
-    {
-      "id": "floors",
-      "name": "楼层分流建议",
-      "owner": "硬件组",
-      "status": "planned",
-      "dataFile": "data/floors.json",
-      "schema": "docs/INTERFACE.md#楼层模块-floorsjson",
-      "hint": "按窗口预测推算楼层人流与座位占用"
+      "schema": "docs/INTERFACE.md#客流预测-forecastjson",
+      "hint": "刷卡流水 → 5 分钟聚合 → 未来 30 分钟到达人数与等待分钟（M/M/1）"
     },
     {
       "id": "nutrition",

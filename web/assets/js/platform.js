@@ -9,7 +9,7 @@
    3) 渲染：统一 UI 组件（hero / kpi / panel / table / badge …）
    ============================================================ */
 (function (global) {
-  const DATA_FILES = ['manifest', 'overview', 'floors', 'nutrition', 'recommend', 'forecast', 'extensions', 'coldchain'];
+  const DATA_FILES = ['manifest', 'overview', 'nutrition', 'recommend', 'forecast', 'extensions', 'coldchain'];
 
   const Platform = {
     version: '1.0.0',

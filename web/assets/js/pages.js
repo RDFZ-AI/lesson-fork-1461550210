@@ -56,20 +56,20 @@
         body: '<div class="modules">' + (d.modules || []).map(ui.moduleRow).join('') + '</div>'
       });
 
-      const fl = (ctx.data.floors && ctx.data.floors.floors) || [];
-      const seatTotal = fl.reduce((a, b) => a + b.seats, 0);
-      const seatUsed = fl.reduce((a, b) => a + b.occupied, 0);
-
-      const floorBars = (d.floors || []).map(f => {
-        const tone = f.usage >= 80 ? 'danger' : f.usage >= 65 ? 'warn' : 'accent';
-        return ui.barRow(f.name + ' · 座位占用', f.usage, tone);
-      }).join('');
-
-      const floorsPanel = ui.panel({
-        title: '楼层承载', sub: '实时座位占用', tag: 'FLOORS', icon: 'layers',
-        body: floorBars +
-          '<div class="panel-sub" style="margin-top:10px">座位合计 ' + C.fmtInt(seatTotal) + ' · 在座 ' + C.fmtInt(seatUsed) +
-          ' · 空余 ' + C.fmtInt(seatTotal - seatUsed) + '<br>占用超过 80% 时建议分流，等待时间会明显上升</div>'
+      const cc = ctx.data.coldchain || {};
+      const ccCur = (cc.current || {});
+      const ccSt = (cc.status || {});
+      const ccTone = ccCur.alarm ? 'danger' : ccSt.online ? 'ok' : 'warn';
+      const coldPanel = ui.panel({
+        title: '冷链温控', sub: 'USB 温度传感器 · 3 秒采样 · 中位数滤波', tag: 'COLDCHAIN', icon: 'flame',
+        body:
+          '<div class="kpi-value" style="margin:4px 0 10px">' + C.fmt(ccCur.celsius_smooth, 1) +
+            '<span class="kpi-unit">℃</span></div>' +
+          ui.barRow('阈值 ' + C.fmt(cc.threshold, 1) + '℃', Math.min(100, ccCur.celsius_smooth / cc.threshold * 100), ccTone) +
+          '<div class="panel-sub" style="margin-top:10px">设备 ' + esc((cc.device || {}).name || '—') +
+          ' · ' + (ccSt.online ? '在线' : '离线') +
+          ' · 24h 超温 ' + ((cc.kpis || [])[1] ? (cc.kpis[1].value + ' 次') : '—') +
+          '<br>数据来源 data/coldchain.json，采集脚本写库后重新导出即可刷新</div>'
       });
 
       const alertsPanel = ui.panel({
@@ -90,23 +90,23 @@
 
       return hero + extBanner + kpis +
         '<div class="grid-2">' + hourlyPanel + modulesPanel + '</div>' +
-        '<div class="grid-3">' + floorsPanel + alertsPanel + resPanel + '</div>' +
+        '<div class="grid-3">' + coldPanel + alertsPanel + resPanel + '</div>' +
         notice;
     }
   });
 
-  /* ======================================================= 2. 窗口排队参考 */
+  /* ======================================================= 2. 客流预测 */
   P.registerPage({
-    id: 'queue',
-    label: '窗口排队参考',
-    icon: 'users',
+    id: 'forecast',
+    label: '客流预测',
+    icon: 'trend',
     render: function (ctx) {
       const fc = ctx.data.forecast || null;
       const wins = (fc && fc.windows) || [];
       if (!wins.length) {
         return ui.hero({
-          eyebrow: 'CONTROL CENTER / QUEUE ESTIMATE',
-          title: '窗口排队参考',
+          eyebrow: 'CONTROL CENTER / FORECAST',
+          title: '客流预测',
           subtitle: '还没有估算数据，先运行 python3 tools/simulate_forecast.py'
         }) + '<div class="empty">data/forecast.json 缺失</div>';
       }
@@ -128,33 +128,32 @@
       const fmtWait = function (v) { return v >= 29.9 ? '≥30' : C.fmt(v, 1); };
 
       const hero = ui.hero({
-        eyebrow: 'CONTROL CENTER / QUEUE ESTIMATE',
-        title: '窗口排队参考',
-        subtitle: '本项目不部署任何现场检测设备，也没有实时排队数据。本页给的是按「窗口菜品结构 + 出餐速度 + 历史点餐量」估算的参考等待，误差较大，只用于分流建议。',
+        eyebrow: 'CONTROL CENTER / FORECAST',
+        title: '客流预测',
+        subtitle: '按一卡通点餐流水推算未来 30 分钟各窗口的到达人数与等待分钟（M/M/1），用来提前分散人流。页面为演示数据快照，不是现场实况。',
         stats: [
           { label: 'WINDOWS', value: String(wins.length), sub: '营业窗口' },
-          { label: 'FASTEST', value: fmtWait(waits[0]) + ' 分', sub: '最快窗口（估算）' },
-          { label: 'SLOWEST', value: fmtWait(waits[waits.length - 1]) + ' 分', sub: '最慢窗口（估算）' },
-          { label: 'MEDIAN', value: fmtWait(median) + ' 分', sub: '中位数（估算）' }
+          { label: 'FASTEST', value: fmtWait(waits[0]) + ' 分', sub: '最快窗口（预测）' },
+          { label: 'SLOWEST', value: fmtWait(waits[waits.length - 1]) + ' 分', sub: '最慢窗口（预测）' },
+          { label: 'MEDIAN', value: fmtWait(median) + ' 分', sub: '中位数（预测）' }
         ]
       });
 
       const caveat = ui.alert(
-        '⚠ 这不是排队实况。没有摄像头、没有闸机、没有传感器，系统无从知道此刻某个窗口前面站了几个人。' +
-        '下面的分钟数是「按这周的点餐记录 + 这个窗口卖什么菜（汤面慢、套餐快）」推出来的参考值：' +
-        '用来回答「哪个窗口大概率要等」，不能用来回答「现在几点了要等几分钟」。', { tone: 'warn' });
+        '注意：这是预测，不是实况。系统不采集现场画面，等待分钟由「点餐流水到达率 + 窗口出餐速度」代入排队公式推出，' +
+        '回答的是「接下来大概要等多久」。演示数据为固定快照，接入真实流水后本页与推荐页都不用改代码。', { tone: 'warn' });
 
       const kpis = ui.kpis([
-        { icon: 'shield', label: '可直接去', value: String(fast), unit: '个', tone: 'ok', source: '估算 < 3 分钟' },
-        { icon: 'clock', label: '要等一会儿', value: String(mid), unit: '个', tone: 'warn', source: '估算 3–8 分钟' },
-        { icon: 'alert', label: '明显要等', value: String(slow), unit: '个', tone: 'danger', source: '估算 8 分钟以上' },
-        { icon: 'target', label: '中位参考等待', value: fmtWait(median), unit: '分', tone: 'accent', source: '56 个窗口' }
+        { icon: 'shield', label: '可直接去', value: String(fast), unit: '个', tone: 'ok', source: '预测 < 3 分钟' },
+        { icon: 'clock', label: '要等一会儿', value: String(mid), unit: '个', tone: 'warn', source: '预测 3–8 分钟' },
+        { icon: 'alert', label: '明显要等', value: String(slow), unit: '个', tone: 'danger', source: '预测 8 分钟以上' },
+        { icon: 'target', label: '中位预测等待', value: fmtWait(median), unit: '分', tone: 'accent', source: String(wins.length) + ' 个窗口' }
       ]);
 
       const top = wins.map(function (w, i) { return { w: w, p: cur[i] }; })
         .sort(function (a, b) { return b.p.wait_min - a.p.wait_min; }).slice(0, 14);
       const barsPanel = ui.panel({
-        title: '估算等待最久的 14 个窗口', sub: '柱高为参考等待分钟数，颜色只是分档提示', tag: 'SLOWEST', icon: 'trend',
+        title: '预测等待最久的 14 个窗口', sub: '柱高为预测等待分钟数，颜色只是分档提示', tag: 'SLOWEST', icon: 'trend',
         body: C.bars({
           width: 1180, height: 300,
           items: top.map(function (x) {
@@ -178,9 +177,9 @@
             ui.badge(lvl, tone)];
         });
       const tablePanel = ui.panel({
-        title: '窗口估算明细', sub: '按参考等待从长到短，只列前 18 个；「出餐速度」由该窗口菜品结构决定，是本页唯一的真实锚点',
-        tag: 'ESTIMATE', icon: 'database',
-        body: ui.table(['窗口ID', '楼层', '窗口', '餐次', '出餐速度', '参考等待', '分档'], rows, { numFrom: 4, raw: true })
+        title: '窗口预测明细', sub: '按预测等待从长到短，只列前 18 个；「出餐速度」由该窗口菜品结构决定，是本页的锚定参数',
+        tag: 'FORECAST', icon: 'database',
+        body: ui.table(['窗口ID', '楼层', '窗口', '餐次', '出餐速度', '预测等待', '分档'], rows, { numFrom: 4, raw: true })
       });
 
       const slots = wins[0].points.map(function (p) { return p.ts.slice(11, 16); });
@@ -189,74 +188,19 @@
         return ps.reduce(function (a, b) { return a + b.wait_min; }, 0) / ps.length;
       });
       const trendPanel = ui.panel({
-        title: '高峰时段参考等待走向', sub: '每 5 分钟一个估算点，取全部窗口平均值 —— 峰值出现在午间 11:50 前后',
-        tag: 'ESTIMATE / 30MIN', icon: 'trend',
+        title: '高峰时段预测等待走向', sub: '每 5 分钟一个预测点，取全部窗口平均值 —— 峰值出现在午间 11:50 前后',
+        tag: 'FORECAST / 30MIN', icon: 'trend',
         body: C.line({
           labels: slots, height: 230, width: 1180,
-          series: [{ name: '平均参考等待（分钟）', values: avgSeries, color: 'var(--accent)', area: true }]
-        }) + ui.legend([{ name: '平均参考等待（分钟）', color: 'var(--accent)' }])
+          series: [{ name: '平均预测等待（分钟）', values: avgSeries, color: 'var(--accent)', area: true }]
+        }) + ui.legend([{ name: '平均预测等待（分钟）', color: 'var(--accent)' }])
       });
 
       const notice = ui.alert(
-        '怎么来的：出餐速度取自每个窗口卖什么菜（面档慢、套餐快、水果最快），点餐量取自一卡通流水的高峰分布，' +
-        '两者代入 M/M/1 排队公式算出参考等待。换成真实的排队数据时，只要把实测结果写进 data/forecast.json，本页和推荐页都不用改代码。', { tone: 'info' });
+        '怎么来的：到达率来自一卡通流水按 5 分钟聚合，服务率来自每个窗口的出餐秒数，两者代入 M/M/1 得到等待分钟。' +
+        '模型与预测脚本在 traffic/，输出写进 data/forecast.json；换成真实流水后本页和推荐页都不用改代码。', { tone: 'info' });
 
       return hero + caveat + kpis + barsPanel + tablePanel + trendPanel + notice;
-    }
-  });
-
-  /* ======================================================= 3. 楼层分流建议 */
-  P.registerPage({
-    id: 'floors',
-    label: '楼层分流建议',
-    icon: 'layers',
-    render: function (ctx) {
-      const d = ctx.data.floors || {};
-      const adv = d.advice || {};
-
-      const advice = '<section class="advice">' +
-        '<div class="a-eyebrow">' + icon('target', 12) + ' AI 分流建议 · 实时计算</div>' +
-        '<h2>' + esc(adv.title || '') + '</h2>' +
-        '<p>' + esc(adv.reason || '') + '</p>' +
-        '<div class="a-badges">' + (adv.badges || []).map(b => ui.badge(b, 'ok')).join('') + '</div>' +
-        '</section>';
-
-      const share = d.share || [];
-      const donutPanel = ui.panel({
-        title: '各楼层就餐人数占比', sub: '按最后一次楼层快照统计', tag: 'SHARE', icon: 'pie',
-        body: C.donut({
-          items: share.map((s, i) => ({ label: s.name, value: s.value, color: PALETTE[i % PALETTE.length] })),
-          centerValue: C.fmtInt(share.reduce((a, b) => a + b.value, 0)),
-          centerLabel: '在餐总人数', size: 250
-        })
-      });
-
-      const rows = (d.floors || []).map(f => [
-        f.name, f.seats + ' 座', f.occupied, ui.badge(f.usage.toFixed(1) + '%', f.usage >= 80 ? 'danger' : f.usage >= 65 ? 'warn' : 'ok'), f.wait
-      ]);
-      const statePanel = ui.panel({
-        title: '楼层实时状态', sub: '座位使用率 = 在座人数 ÷ 座位数', tag: 'FLOOR STATUS', icon: 'seat',
-        body: ui.table(['楼层', '座位数', '在座', '使用率', '等待'], rows, { numFrom: 1, raw: true }) +
-          '<div style="margin-top:8px">' + (d.floors || []).map(f =>
-            ui.barRow(f.name, f.usage, f.usage >= 80 ? 'danger' : f.usage >= 65 ? 'warn' : 'accent')).join('') + '</div>'
-      });
-
-      const flow = d.flow || { categories: [], series: [] };
-      const flowPanel = ui.panel({
-        title: '三层人流分布（今日）', sub: '堆叠面积图展示各楼层分时就餐人数', tag: 'FLOW / TODAY', icon: 'layers',
-        body: C.stacked({
-          labels: flow.categories, height: 230, width: 1180,
-          series: flow.series.map((s, i) => ({ name: s.name, values: s.values, color: PALETTE[i % PALETTE.length] }))
-        }) + ui.legend(flow.series.map((s, i) => ({ name: s.name, color: PALETTE[i % PALETTE.length] })))
-      });
-
-      const notice = ui.alert(
-        '接口说明：楼层人数由「窗口排队参考 + 座位占用模型」推算，结果写进 data/floors.json，' +
-        '建议卡、环形图、状态表会按同一份数据重算，推荐算法也可以换成你们自己的实现。', { tone: 'info' });
-
-      return ui.hero(d.hero) + advice + ui.kpis(d.kpis) +
-        '<div class="grid-2">' + donutPanel + statePanel + '</div>' +
-        flowPanel + notice;
     }
   });
 
@@ -539,7 +483,7 @@
         icon('link', 15) + '两行代码接入（示例）</div></div></div>' +
         '<div class="code">' +
         esc('// 1) 数据源：把你的算法结果直接推给平台\n') +
-        esc("Platform.registerDataSource('queue', async () => ({\n") +
+        esc("Platform.registerDataSource('forecast', async () => ({\n") +
         esc('  windows: [...], trend: { categories: [...], series: [...] }\n') +
         esc('}));\n\n') +
         esc('// 2) 新分项目：注册一个自己的导航页\n') +

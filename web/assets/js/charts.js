@@ -20,6 +20,11 @@
   }
 
   // 让刻度落在整数上：返回 { max, step }
+  function axisLabel(v, step) {
+    if (step >= 1) return fmtInt(Math.round(v));
+    return String(Math.round(v * 10) / 10);
+  }
+
   function niceScale(maxValue, ticks) {
     ticks = ticks || 4;
     const raw = Math.max(maxValue, 1) / ticks;
@@ -58,7 +63,7 @@
       const vy = pad.t + (innerH * k) / 4;
       g += '<line x1="' + pad.l + '" y1="' + vy + '" x2="' + (W - pad.r) + '" y2="' + vy + '" stroke="var(--grid)"/>';
       g += '<text x="' + (pad.l - 8) + '" y="' + (vy + 4) + '" text-anchor="end" font-size="11" fill="var(--dim)">' +
-        fmtInt(yMax - (yMax * k) / 4) + '</text>';
+        axisLabel(yMax - (yMax * k) / 4, yMax / 4) + '</text>';
     }
 
     series.forEach((s, si) => {
@@ -126,7 +131,7 @@
       const vy = pad.t + (innerH * k) / 4;
       g += '<line x1="' + pad.l + '" y1="' + vy + '" x2="' + (W - pad.r) + '" y2="' + vy + '" stroke="var(--grid)"/>';
       g += '<text x="' + (pad.l - 8) + '" y="' + (vy + 4) + '" text-anchor="end" font-size="11" fill="var(--dim)">' +
-        fmtInt(yMax - (yMax * k) / 4) + '</text>';
+        axisLabel(yMax - (yMax * k) / 4, yMax / 4) + '</text>';
     }
 
     items.forEach((it, i) => {
@@ -275,7 +280,7 @@
       const vy = pad.t + (innerH * k) / 3;
       g += '<line x1="' + pad.l + '" y1="' + vy + '" x2="' + (W - pad.r) + '" y2="' + vy + '" stroke="var(--grid)"/>';
       g += '<text x="' + (pad.l - 8) + '" y="' + (vy + 4) + '" text-anchor="end" font-size="11" fill="var(--dim)">' +
-        fmtInt(yMax - (yMax * k) / 3) + '</text>';
+        axisLabel(yMax - (yMax * k) / 3, yMax / 3) + '</text>';
     }
 
     const base = labels.map(() => 0);
@@ -320,9 +325,9 @@
       const vy = pad.t + (innerH * k) / 3;
       g += '<line x1="' + pad.l + '" y1="' + vy + '" x2="' + (W - pad.r) + '" y2="' + vy + '" stroke="var(--grid)"/>';
       g += '<text x="' + (pad.l - 8) + '" y="' + (vy + 4) + '" text-anchor="end" font-size="11" fill="var(--dim)">' +
-        fmtInt(s1.max - (s1.max * k) / 3) + '</text>';
+        axisLabel(s1.max - (s1.max * k) / 3, s1.max / 3) + '</text>';
       g += '<text x="' + (W - pad.r + 8) + '" y="' + (vy + 4) + '" font-size="11" fill="var(--dim)">' +
-        fmtInt(s2.max - (s2.max * k) / 3) + '</text>';
+        axisLabel(s2.max - (s2.max * k) / 3, s2.max / 3) + '</text>';
     }
 
     labels.forEach((lb, i) => {
