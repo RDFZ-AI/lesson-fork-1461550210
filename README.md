@@ -10,6 +10,41 @@
 
 ---
 
+## 〇、课堂演示站点（Vite 多页工程）
+
+课堂发布用的是根目录这套 Vite 工程，构建出三个入口：
+
+```bash
+pnpm install --frozen-lockfile     # 只需第一次；pnpm 由 corepack 提供
+pnpm run build                     # 产物在 dist-web/
+```
+
+产物目录 `dist-web/`：
+
+```
+dist-web/
+├── index.html            首页（两张卡片）
+├── dashboard/index.html  总控大屏
+├── nutrition/index.html  学生营养
+├── data/*.json           随站发布的脱敏样例
+└── legacy/               大屏与营养页的原生脚本（由 React 外壳按序加载）
+```
+
+- 首页两张卡片分别指向 `./dashboard/index.html` 与 `./nutrition/index.html`，两个子页左上/左下都有「返回首页」。
+- `base: './'`，整个 `dist-web/` 扔到任意子目录路径下都能打开（相对路径，不依赖站点根）。
+- 图表数据走 `data/*.json`；`file://` 打开时自动回落到内联数据，不会白屏。
+- 六窗口预测样例是 `data/forecast_model6.json`（预测模型 `traffic/` 的输出），与首页的 56 窗口大屏样例 `data/forecast.json` **分开存放**。
+- 串口采集（`coldchain/`）、SQLite 监控、Python 预测（`traffic/`）作为独立工具保留，不参与前端构建。
+
+本地开发预览：
+
+```bash
+pnpm run dev       # 热更新
+pnpm run preview   # 预览构建产物
+```
+
+---
+
 ## 一、从这里开始
 
 > 想看这个项目**讲的是什么、为什么做、怎么招人**？→ 读 [**项目说明 PROJECT_INTRO.md**](PROJECT_INTRO.md)

@@ -27,3 +27,12 @@ archived/traffic_before_weighted_2026-11-27/
 
 # 本地留档（不入库）
 菜谱/
+node_modules/
+dist-web/
+
+# 构建中间产物（由 scripts/sync-assets.mjs 生成）
+public/legacy/
+public/data/
+
+# 课堂材料（不随代码提交）
+学生互动课件操作指引*.pdf

@@ -30,7 +30,8 @@
       const canFetch = location.protocol === 'http:' || location.protocol === 'https:';
       if (canFetch) {
         try {
-          const res = await fetch('data/' + name + '.json', { cache: 'no-store' });
+          const base = global.__DATA_BASE__ || 'data/';
+          const res = await fetch(base + name + '.json', { cache: 'no-store' });
           if (res.ok) payload = await res.json();
         } catch (e) {
           // http 下取不到就退回内联数据

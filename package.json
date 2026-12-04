@@ -1,0 +1,22 @@
+{
+  "name": "smart-canteen-classroom",
+  "private": true,
+  "version": "1.0.0",
+  "description": "人大附中智慧食堂 · 课堂演示站点（Vite + React 多页）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "predev": "node scripts/sync-assets.mjs",
+    "build": "vite build",
+    "prebuild": "node scripts/sync-assets.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}
